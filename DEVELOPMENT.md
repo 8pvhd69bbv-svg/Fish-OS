@@ -1,3 +1,13 @@
+# Fish OS — FISH-092 GT artwork ready (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner approved the Giant Trevally hub artwork
+(from the Fishing Destinations hub) for the fish-art library. Embedded as
+256px WebP card (~3.6KB) + 128px thumb data URIs in
+assets/fish-art/registry.js; Giant Trevally status ready (2/195 with Brown
+Trout/Rio); resolver shows it on Species Tracker row + species detail via
+existing decoration (alias GT). No other species art generated — owner
+approves each. SW cache fishos-pwa-v8. Version stays V1.0795.
+
 # Fish OS — FISH-092 fish artwork asset library v1 + Rio favicon (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner: "Can we update the fav icon? ... I need to build a library of fish artwork so I can reference it and it's used throughout the site, for instance when [it says] brown trout, then you get the brown trout asset in that page on the card." Additive layer only; no functionality/data/auth/RLS changes; SW cache fishos-pwa-v7.

@@ -24,9 +24,11 @@ the style anchor. Related: FISH-033 (icon pack), FISH-035 (section photos).
 
 ## Current state (v1)
 
-- **Ready: 1 / 195** — Brown Trout (Rio), embedded 256px WebP card +
-  128px thumb as data URIs in the registry, because the GitHub connector
-  push is UTF-8 text only. The same rendering is the favicon (64px PNG
+- **Ready: 2 / 195** — Brown Trout (Rio) and Giant Trevally (owner-approved
+  GT hub artwork, Dec 18, 2026), embedded 256px WebP card + 128px thumb
+  as data URIs in the registry, because the GitHub connector push is
+  UTF-8 text only. No other species art is generated without owner
+  approval of each species. The same rendering is the favicon (64px PNG
   data URI), apple-touch-icon (180px PNG data URI), and header mascot.
 - **Home-screen app icon is separate:** the PWA manifest still points at
   `icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`,

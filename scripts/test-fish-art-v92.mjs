@@ -68,7 +68,20 @@ test('registry, resolver, styles wired last; SW v7 precaches them', () => {
   const resolver = html.indexOf('assets/fishos-fish-art-v1.js');
   assert.ok(dedupe > -1 && registry > dedupe && resolver > registry);
   assert.match(html, /assets\/fishos-fish-art-v1\.css/);
-  assert.match(sw, /fishos-pwa-v7/);
+  assert.match(sw, /fishos-pwa-v\d+/);
   assert.match(sw, /assets\/fish-art\/registry\.js/);
   assert.match(sw, /assets\/fishos-fish-art-v1\.js/);
+});
+
+test('giant trevally resolves to owner-approved GT hub artwork', () => {
+  for (const name of ['Giant Trevally', 'giant-trevally', 'GT', 'gt']) {
+    const entry = c.FishArt.resolve(name);
+    assert.ok(entry, name);
+    assert.equal(entry.key, 'giant-trevally');
+    assert.match(entry.asset, /^data:image\/webp;base64,/);
+    assert.match(entry.thumb, /^data:image\/webp;base64,/);
+    assert.ok(entry.asset.length < 20000 && entry.thumb.length < 10000);
+  }
+  const ready = c.FISH_ART_REGISTRY.species.filter((s) => s.status === 'ready').map((s) => s.key).sort();
+  assert.equal(ready.join(','), 'brown-trout,giant-trevally');
 });

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79c900"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>FISH OS — FLYS FOR FISH</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#79c900"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>FISH OS — FLYS FOR FISH</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="icons/brown-trout-favicon.svg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fish OS">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -112,6 +112,13 @@ const fishStorage = (() => {
     removeItem(key){
       if(publicKeys.has(key)){localStorage.removeItem(key);return}
       if(scope)localStorage.removeItem(keyFor(key));else guest.delete(key);
+    },
+    // FISH-091: read-only peek at pre-account-scoping legacy keys so a
+    // signed-out local copy can be surfaced/exported. Never writes,
+    // deletes, or merges these keys.
+    legacyGet(key){
+      const legacy=['fishos_data','fishos_packing','fishos_packing_by_trip','fishos_fish_custom','fishos_fish_caught','fishos_profile'];
+      return legacy.includes(key)?localStorage.getItem(key):null;
     }
   };
 })();
@@ -2132,4 +2139,6 @@ setTimeout(tools,60);
 <script src="assets/fishos-pwa-v1-0795.js"></script>
 <link rel="stylesheet" href="assets/fishos-design-pass-v1.css">
 <script src="assets/fishos-design-pass-v1.js"></script>
+<link rel="stylesheet" href="assets/fishos-app-feel-v1.css">
+<script src="assets/fishos-dedupe-v1.js"></script>
 </body></html>

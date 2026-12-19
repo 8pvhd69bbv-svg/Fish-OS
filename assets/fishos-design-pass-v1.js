@@ -1,26 +1,23 @@
 /* FISH-090 design pass v1 — Rio the brown trout mascot in the brand slot.
-   Presentation only: injects one decorative SVG; no data/handlers touched. */
+   Owner Dec 18, 2026: "Yeah real copy forsure!" — real Rio rendering
+   replaces the SVG. Primary source icons/icon-192.png (manual PNG upload
+   still pending); onerror falls back to an embedded 128px WebP data URI
+   (1528 bytes) so the real Rio shows either way. After the PNG
+   upload lands, the file path serves it and the data URI is only a
+   fallback. Presentation only; no data/handlers touched. */
 (function () {
-  var TROUT =
-    '<svg viewBox="0 0 64 64" role="img" aria-label="Rio the brown trout">' +
-    '<path d="M6 38c8-11 20-17 32-16 8 .6 14 4 20 10-6 6-12 10-20 11C26 44 14 45 6 38Z" fill="#b5762f"/>' +
-    '<path d="M6 38c8-11 20-17 32-16 3 .2 6 1 9 2-4 8-12 13-22 14-7 .7-14 1-19 0Z" fill="#d99a45"/>' +
-    '<path d="M8 37 2 28c5 1 9 4 11 8-2 4-6 7-11 8Z" fill="#8a5a24"/>' +
-    '<path d="M26 24c2-5 7-8 12-8-1 5-4 9-8 11Z" fill="#8a5a24"/>' +
-    '<path d="M30 42c1 5 5 8 10 9 0-5-2-9-6-11Z" fill="#a86e2c"/>' +
-    '<circle cx="48" cy="33" r="3.2" fill="#14100a"/>' +
-    '<circle cx="49.2" cy="31.8" r="1.1" fill="#f4e8c8"/>' +
-    '<circle cx="24" cy="30" r="2" fill="#5c3d16"/><circle cx="33" cy="27" r="1.7" fill="#5c3d16"/>' +
-    '<circle cx="38" cy="34" r="1.8" fill="#7a1f1f"/><circle cx="28" cy="36" r="1.6" fill="#7a1f1f"/>' +
-    '<circle cx="18" cy="35" r="1.5" fill="#5c3d16"/><circle cx="43" cy="28" r="1.4" fill="#5c3d16"/>' +
-    '<path d="M52 38c2 1 4 1 6 0" stroke="#5c3d16" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-    '</svg>';
+  var FALLBACK = 'data:image/webp;base64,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';
   function mount() {
     var brand = document.querySelector('.brand');
     if (!brand || brand.querySelector('.rio-mascot')) return;
     var span = document.createElement('span');
     span.className = 'rio-mascot';
-    span.innerHTML = TROUT;
+    var img = document.createElement('img');
+    img.alt = 'Rio the brown trout';
+    img.width = 40; img.height = 40;
+    img.onerror = function () { img.onerror = null; img.src = FALLBACK; };
+    img.src = 'icons/icon-192.png';
+    span.appendChild(img);
     brand.prepend(span);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });

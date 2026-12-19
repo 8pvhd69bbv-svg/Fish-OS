@@ -11,6 +11,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
 | FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; V1.0725 artwork, keyboard controls and viewport improvements; breeding/growth remains planned |
+| FISH-091 | Duplicates major fix + signed-out read-only + app-feel (extends FISH-079) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v6); awaiting owner review — not accepted. Signed-out read-only (Option A), stable source IDs, dedupe-on-save/import merge, dedupe report tooling (cleanup of existing data still needs export + report review + owner approval), no pinch-zoom/glass-off/login-button app-feel fixes |
 | FISH-090 | Design revamp pass v1 (additive design layer, Rio mascot) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base; iPhone login-unreachable hotfix same day (safe-area/scroll fix, SW v4); glass-opacity + duplicate header fish fix same day (SW v5); awaiting owner review — not accepted |
 | FISH-067 | Fly recipes linked to material availability | Large | Planned from user vision |
 | FISH-021 | Resource classification | Medium | PARTIAL |
@@ -153,7 +154,7 @@ The prior local candidate reused FISH-068–073. Those IDs remain assigned to th
 | Ticket | Feature | Size | Status |
 |---|---|---|---|
 | FISH-078 | Reference page layouts and consistent UI across every existing page | Large | Implemented V1.068; awaiting owner review |
-| FISH-079 | Duplicate resources | Medium | One card per resource; Combine Copies preserves unique notes; Remove Resource removes its copies; awaiting acceptance. Owner note Dec 18, 2026: "sources" = his links + fishing info; needs stable IDs, dedupe enforced on save/import, references linked by ID (not string match); signed-out local-mode merge is a duplicate generator — scope before any data cleanup, backup + owner approval first |
+| FISH-079 | Duplicate resources | Medium | One card per resource; Combine Copies preserves unique notes; Remove Resource removes its copies; awaiting acceptance. Owner note Dec 18, 2026: "sources" = his links + fishing info; needs stable IDs, dedupe enforced on save/import, references linked by ID (not string match); signed-out local-mode merge is a duplicate generator — addressed by FISH-091 (signed-out read-only, stable IDs, dedupe-on-save); existing-duplicate cleanup still needs export + dedupe-report review + owner approval first |
 | FISH-080 | Shared country atlas and geographic references | Medium | 193 existing entries mapped; private overlays retained |
 | FISH-081 | Inventory line brands, reel colors and retail cost | Medium | Implemented; synthetic save verified |
 | FISH-082 | Estimated resale with current online listings | Medium | Planning estimate and manual comparables implemented; automatic listings/brand model OPEN |

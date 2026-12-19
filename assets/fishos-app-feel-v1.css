@@ -1,0 +1,89 @@
+/* FISH-091 app-feel layer. Loaded AFTER fishos-design-pass-v1.css.
+   Owner requests Dec 18, 2026: no webpage pinch-zoom in the installed
+   PWA, glass transparency off on the app too, sign-in button not cut off.
+   Presentation only. */
+
+/* No rubber-band background reveal, no double-tap zoom delay/zoom. */
+html,body{
+  overscroll-behavior:none;
+  touch-action:manipulation;
+  -webkit-text-size-adjust:100%;
+  background:#070e0d;
+}
+body .app{background-color:#070e0d;min-height:100dvh}
+button,a,input,select,textarea,label{touch-action:manipulation}
+
+/* Glass transparency OFF on mobile/app too (desktop fix is in the design
+   pass; this layer loads after it and pins every surface near-opaque so
+   text stays readable over the backdrop on small screens as well). */
+body .app .top{
+  background:linear-gradient(180deg,rgba(21,34,23,.98),rgba(13,22,15,.98))!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+body #side{
+  background:linear-gradient(180deg,rgba(16,26,18,.98),rgba(7,14,13,.97))!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+body #main :is(.card,.door,.stat,.country,.linkitem,.empty,.flycard,.dashsection,.dashboard-next,.row,.f41-record),
+.ui68-card,.ui68-item,.ui68-pattern{
+  background:linear-gradient(180deg,rgba(24,40,26,.98),rgba(16,26,18,.99))!important;
+}
+body .mobilebar{
+  background:rgba(13,22,15,.98)!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+body #fishModal>div,body .modalbox{background:#101a12!important}
+
+/* Sign-in card/button fully visible: extra safe-area + top spacing so
+   nothing sits under the notch/status bar, and enough bottom padding
+   that the last button scrolls fully above the mobile bar / home
+   indicator instead of being ~15% cut off.
+   Layout math (CSS px): header min 60 + safe-top; login margin-top
+   28 + safe-top; scroll-padding 96 + safe-top; main bottom padding
+   128 + safe-bottom > mobile bar (~64 + safe-bottom). At 390x844 and
+   375x667 the whole card is reachable by scrolling with the SIGN IN
+   button clear of both bars. */
+html{scroll-padding-top:calc(96px + env(safe-area-inset-top,0px))}
+body .app .top{
+  height:auto!important;min-height:60px;
+  padding-top:calc(6px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:6px!important;
+}
+body #main .loginbox{
+  margin:calc(28px + env(safe-area-inset-top,0px)) auto 32px!important;
+  max-width:min(480px,100%);
+  scroll-margin-top:calc(96px + env(safe-area-inset-top,0px));
+  scroll-margin-bottom:calc(128px + env(safe-area-inset-bottom,0px));
+}
+body #main .loginbox .card{padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))!important}
+body #main .loginbox .form{display:grid;gap:10px}
+body #main .loginbox .form :is(button,input){
+  width:100%;min-height:48px;box-sizing:border-box;
+}
+body #main{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
+body .mobilebar{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:799px){
+  body #main{padding-top:16px!important}
+  body #main .loginbox{margin:calc(20px + env(safe-area-inset-top,0px)) auto 28px!important}
+  /* 16px inputs stop iOS focus-zoom trapping the form (kept from hotfix) */
+  body #main :is(input,select,textarea){font-size:16px!important}
+}
+
+/* FISH-091 signed-out read-only banner + disabled editing affordances. */
+.fishos91-banner{
+  margin:0 0 14px;padding:12px 14px;border-radius:10px;
+  background:rgba(24,40,26,.98)!important;color:#eef5e4!important;
+  border:1px solid rgba(232,182,76,.55)!important;border-left:4px solid #e8b64c!important;
+}
+.fishos91-banner .btn{margin-top:8px;min-height:44px}
+body.fishos-readonly #main :is(button,input,textarea,select)[disabled]{
+  opacity:.45;cursor:not-allowed;
+}
+body.fishos-readonly #main .loginbox :is(button,input,textarea,select){
+  opacity:1;cursor:auto;
+}
+body.fishos-readonly #main .loginbox button{cursor:pointer}
+
+/* Real Rio header badge: rounded crop of the rendering. */
+.rio-mascot{overflow:hidden}
+.rio-mascot img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}

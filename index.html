@@ -133,7 +133,7 @@ const PUBLIC_DATA_BASELINE = JSON.parse(JSON.stringify(DATA));
 const FISH_CATALOG={"Trout & salmonids":["Brown Trout","Rainbow Trout","Redband Trout","Cutthroat Trout","Coastal Cutthroat Trout","Westslope Cutthroat Trout","Yellowstone Cutthroat Trout","Lahontan Cutthroat Trout","Greenback Cutthroat Trout","Bonneville Cutthroat Trout","Rio Grande Cutthroat Trout","Marble Trout","Softmouth Trout","Sevan Trout","Formosan Landlocked Salmon","Bull Trout","Brook Trout","Lake Trout","Arctic Char","Dolly Varden","White-Spotted Char","Yellowmouth Char","Stone Char","Tiger Trout","Golden Trout","Apache Trout","Gila Trout","Little Kern Golden Trout","Paiute Cutthroat Trout","Brown Trout x Rainbow Hybrid","Grayling","Arctic Grayling","European Grayling","Atlantic Salmon","Landlocked Atlantic Salmon","Chinook Salmon","King Salmon","Coho Salmon","Silver Salmon","Sockeye Salmon","Kokanee","Chum Salmon","Dog Salmon","Pink Salmon","Humpback Salmon","Masu Salmon","Cherry Salmon","Steelhead","Sea-Run Brown Trout","Sea Trout","Danube Salmon (Huchen)"],"Warmwater & freshwater predators":["Smallmouth Bass","Largemouth Bass","Spotted Bass","Striped Bass","White Bass","Hybrid Striped Bass","Rock Bass","Yellow Bass","Black Crappie","White Crappie","Bluegill","Green Sunfish","Pumpkinseed","Redear Sunfish","Warmouth","Carp","Common Carp","Grass Carp","Mirror Carp","Leather Carp","Buffalo","Walleye","Sauger","Northern Pike","Muskellunge","Chain Pickerel","Redfin Pickerel","Bowfin","Gar","Longnose Gar","Shortnose Gar","Alligator Gar","Freshwater Drum","Lake Whitefish","Mountain Whitefish","Peacock Bass","Golden Dorado","Payara","Tigerfish","Nile Perch","Snakehead","Murray Cod","Golden Mahseer","Mahseer","Taimen","Amur Pike","Asp","Barbel","Vundu Catfish","Catfish"],"Coastal & flats":["Bonefish","Permit","Tarpon","Snook","Common Snook","Atlantic Tarpon","Pacific Tarpon","Roosterfish","Jack Crevalle","Horse-eye Jack","Giant Trevally","Bluefin Trevally","Golden Trevally","Bigeye Trevally","Blue Trevally","Yellow Trevally","Indo-Pacific Permit","Tripletail","Cobia","Barracuda","Great Barracuda","Pacific Barracuda","Needlefish","Houndfish","Ladyfish","Crevalle Jack","Blue Runner","Rainbow Runner","African Pompano","Florida Pompano","Triggerfish","Titan Triggerfish","Queenfish","Milkfish","Parrotfish","Bumphead Parrotfish","Bonefish (Indo-Pacific)","Redfish","Red Drum","Black Drum","Weakfish","Speckled Trout / Spotted Seatrout","Striped Mullet"],"Pelagic & offshore":["Yellowfin Tuna","Bluefin Tuna","Blackfin Tuna","Skipjack Tuna","Longtail Tuna","Albacore","Dogtooth Tuna","Wahoo","Mahi-Mahi","Dorado","Blue Marlin","Black Marlin","Striped Marlin","White Marlin","Sailfish","Swordfish","Almaco Jack","Amberjack","Greater Amberjack","Yellowtail Amberjack","Kingfish","Spanish Mackerel","King Mackerel","Cero Mackerel","Bonito","False Albacore","Little Tunny","Bluefish","Giant Trevally"],"Inshore & reef":["Snapper","Cubera Snapper","Bohar Snapper","Mangrove Snapper","Lane Snapper","Mutton Snapper","Red Snapper","Grouper","Gag Grouper","Black Grouper","Nassau Grouper","Coral Trout","Peacock Grouper","Jobfish","Humpback Red Snapper","Emperor","Bream","Seabass","Sea Bass","Roosterfish","Dentex","Triggerfish","Pompano","Jacks","Bluefin Trevally","Blue Runner","Shark (fly-caught)","Bonito","False Albacore"]};
 const FISH_SEED_CAUGHT=[];
 let state={page:'home',stack:[],profile:{loggedIn:false,name:'',email:'',mode:'Local'},fishCustom:JSON.parse(fishStorage.getItem('fishos_fish_custom')||'[]'),fishCaught:JSON.parse(fishStorage.getItem('fishos_fish_caught')||JSON.stringify([...FISH_SEED_CAUGHT])),packing:JSON.parse(fishStorage.getItem('fishos_packing')||'null'),packingByTrip:JSON.parse(fishStorage.getItem('fishos_packing_by_trip')||'{}'),packTripId:fishStorage.getItem('fishos_pack_trip')||'GENERAL',supabase:JSON.parse(fishStorage.getItem('fishos_supabase')||'{}')};
-/* V1.085 Steelhead: let/const globals are lexical, NOT window props.
+/* V1.086 Steelhead: let/const globals are lexical, NOT window props.
    External modules reading window.state/DATA/fishStorage got undefined
    -> signedIn() always false (permanent banner), chip never painted.
    Expose them, seed Supabase config deterministically before first
@@ -1980,12 +1980,12 @@ let render0=window.render;window.render=function(...a){let res=render0.apply(thi
 <script id="fishos-v53-core">
 (function(){
 'use strict';
-const VER='V60', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
+const VER='V1.086', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const array=x=>Array.isArray(x)?x:[];
 function boot(){const old=state.supabase||{};if(old.url!==SUPA_URL||!old.key){state.supabase={url:SUPA_URL,key:PUB};fishStorage.setItem('fishos_supabase',JSON.stringify(state.supabase));}}
 boot();
-function version(){const main=document.getElementById('main');if(!main||state.page!=='home')return;let el=main.querySelector('#fishos-v53-version');if(!el){el=document.createElement('div');el.id='fishos-v53-version';el.style.margin='4px 0 12px';main.prepend(el)}el.textContent='FISH OS '+VER+' · RELEASE 2026-10-08 · '+(state.profile?.loggedIn?'ACCOUNT':'SIGN IN TO SYNC');}
+function version(){const main=document.getElementById('main');if(!main||state.page!=='home')return;let el=main.querySelector('#fishos-v53-version');if(!el){el=document.createElement('div');el.id='fishos-v53-version';el.style.margin='4px 0 12px';main.prepend(el)}el.textContent='FISH OS '+VER+' · '+(state.profile?.loggedIn?'ACCOUNT':'SIGN IN TO SYNC');}
 function iconAdd(){const side=document.getElementById('side');if(!side)return;for(const [key,url] of [['fish','icons/fish.svg'],['map','icons/map.svg'],['gear','icons/rod.svg']]){side.querySelectorAll('.ico').forEach(el=>{if(el.dataset.f53icon)return;const parent=el.parentElement;if(!parent)return;const label=parent.textContent.toLowerCase();if((key==='fish'&&/fish tracker|fish list/.test(label))||(key==='map'&&/maps|locations/.test(label))||(key==='gear'&&/gear|rod/.test(label))){el.innerHTML='<img alt="" src="'+url+'" width="18" height="18">';el.dataset.f53icon='1'}})}}
 function loginPage(){
 const current=state.profile?.loggedIn,mail=esc(state.profile?.email||'');
@@ -2035,7 +2035,7 @@ function release(){
  const main=document.getElementById('main');if(!main||state.page!=='home')return;
  let chip=document.getElementById('fishos-release-chip');
  if(!chip){chip=document.createElement('div');chip.id='fishos-release-chip';const hero=main.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',chip);else main.prepend(chip)}
- chip.textContent='FISH OS V55  /  UPDATED OCT 8, 2026';
+ chip.textContent='FISH OS V1.086';
 }
 function pond(){
  if(document.getElementById('stillwater-game'))return;
@@ -2122,7 +2122,7 @@ setTimeout(tools,60);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',registerBackup,{once:true});else registerBackup();
  setTimeout(()=>{build();backupCard()},150);
 })();
-</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.085';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
+</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.086';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
 (() => {
   /* FISH-014 session 1 (Dec 18, 2026): this signed-out notice was a legacy
      window.render wrapper; consolidated onto the shared fishosRender725
@@ -2166,7 +2166,7 @@ setTimeout(tools,60);
 <script src="assets/fishos-calendar-v1-0725.js"></script>
 <script src="assets/fishos-details-v1-0725.js"></script>
 <script src="assets/fishos-account-v1-0725.js"></script>
-<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.085';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.085')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
+<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.086';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.086')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-074.css">
 <script src="assets/fishos-navigation-v1-074.js"></script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-075.css">
@@ -2180,14 +2180,14 @@ setTimeout(tools,60);
 <link rel="stylesheet" href="assets/fishos-refinements-v1-079.css">
 <script src="assets/fishos-species-v1-0795.js"></script>
 <script src="assets/fishos-knots-v1-079.js"></script>
-<script src="assets/fishos-pwa-v1-0795.js?v=27"></script>
+<script src="assets/fishos-pwa-v1-0795.js?v=28"></script>
 <link rel="stylesheet" href="assets/fishos-design-pass-v1.css">
 <script src="assets/fishos-design-pass-v1.js"></script>
 <link rel="stylesheet" href="assets/fishos-app-feel-v1.css"><link rel="stylesheet" href="assets/fishos-fish-art-v1.css">
-<script src="assets/fishos-dedupe-v1.js?v=27"></script><script src="assets/fish-art/registry.js"></script><script src="assets/fishos-fish-art-v1.js"></script>
+<script src="assets/fishos-dedupe-v1.js?v=28"></script><script src="assets/fish-art/registry.js"></script><script src="assets/fishos-fish-art-v1.js"></script>
 <script src="assets/fishos-recipes-v1.js"></script>
 <script src="assets/fishos-warranty-v1.js"></script>
-<script src="assets/fishos-shell-v1.js?v=27"></script>
+<script src="assets/fishos-shell-v1.js?v=28"></script>
 <script src="assets/fishos-pins-v1.js"></script>
-<script src="assets/fishos-auth-persist-v1.js?v=27"></script><script src="assets/fishos-backend-v1.js?v=27"></script><script src="assets/fishos-diag-v1.js?v=27"></script>
+<script src="assets/fishos-auth-persist-v1.js?v=28"></script><script src="assets/fishos-backend-v1.js?v=28"></script><script src="assets/fishos-diag-v1.js?v=28"></script>
 </body></html>

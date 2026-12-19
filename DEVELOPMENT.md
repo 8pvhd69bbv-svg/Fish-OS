@@ -391,3 +391,11 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Trips: window.safe defined (trips() called undefined safe());
   go() same-page now re-renders instead of early-returning.
 - SW v27. Awaiting Austin review; tickets not closed.
+
+## V1.086 (Dec 18, 2026, Cutthroat) — legacy version flash removed
+- Source fix: `VER='V60'` home banner and `FISH OS V55` chip in
+  index.html now read V1.086; loaded modules that repainted stale
+  release/PAGE versions (artwork, cleanup, partial, review, update,
+  workspace, design, maintenance) updated at source. No overlay swap,
+  no brief legacy label on load.
+- SW v28 internal. Awaiting Austin review; tickets not closed.

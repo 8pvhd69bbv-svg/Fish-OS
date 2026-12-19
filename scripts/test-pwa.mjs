@@ -36,7 +36,7 @@ assert.match(html, /assets\/fishos-pwa-v1-0795\.js/);
 assert.equal(html, read('Fish_OS_V1.0795.html'), 'entry files stay identical');
 
 const register = read('assets/fishos-pwa-v1-0795.js');
-assert.match(register, /serviceWorker\.register\('sw\.js'\)/);
+assert.match(register, /serviceWorker\.register\('sw\.js', \{ updateViaCache: 'none' \}\)/);
 assert.match(register, /beforeinstallprompt/);
 
 console.log('PWA checks passed.');

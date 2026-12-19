@@ -3,7 +3,7 @@
 // GET requests for the public app shell and static assets are cached.
 // Supabase (auth, database, storage) and every other cross-origin request
 // go straight to the network, untouched. Non-GET requests are never handled.
-const CACHE = 'fishos-pwa-v18';
+const CACHE = 'fishos-pwa-v19';
 const SHELL = [
   './',
   './index.html',
@@ -23,7 +23,8 @@ const SHELL = [
   './assets/fishos-recipes-v1.js',
   './assets/fishos-warranty-v1.js',
   './assets/fishos-shell-v1.js',
-  './assets/fishos-pins-v1.js', './assets/fishos-auth-persist-v1.js'
+  './assets/fishos-pins-v1.js', './assets/fishos-auth-persist-v1.js',
+  './assets/fishos-diag-v1.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -66,21 +67,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets (assets/, icons/, manifest): cache-first,
-  // refreshed in the background. Versioned asset filenames make this safe.
+  // Same-origin static assets: NETWORK-FIRST (v19). Cache-first with
+  // unversioned filenames served stale shell/auth code for launches
+  // after a fix shipped — owner kept hitting fixed bugs. Network-first
+  // with cache fallback: fixes land on relaunch, offline still works.
   if (/\/(assets|icons)\//.test(url.pathname) || url.pathname.endsWith('.webmanifest')) {
     event.respondWith(
-      caches.match(req).then((hit) => {
-        const network = fetch(req).then((res) => {
-          if (res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        }).catch(() => hit);
-        return hit || network;
-      })
+      fetch(req).then((res) => {
+        if (res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }))
     );
+    return;
   }
+
   // Anything else same-origin: default network behavior.
 });

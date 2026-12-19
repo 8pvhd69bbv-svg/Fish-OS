@@ -3,10 +3,30 @@
 // (/Fish-OS/) and alternate hosts alike. No data is read or stored here.
 (() => {
   if ('serviceWorker' in navigator) {
+    // v19: force update checks. iOS standalone otherwise sits on an old
+    // worker (and its stale cache-first assets) across relaunches.
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading) return;
+      try {
+        if (sessionStorage.getItem('fishos-sw-reloaded') === 'v19') return;
+        sessionStorage.setItem('fishos-sw-reloaded', 'v19');
+      } catch (e) {}
+      reloading = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {
-        // Offline/install is an enhancement; the app must work without it.
-      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          const check = () => { try { reg.update(); } catch (e) {} };
+          check();
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') check();
+          });
+        })
+        .catch(() => {
+          // Offline/install is an enhancement; the app must work without it.
+        });
     });
   }
 

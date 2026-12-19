@@ -1,3 +1,26 @@
+# Fish OS — SW v19 stale-build fix (awaiting owner review)
+
+December 18, 2026 (Pacific), late. Owner: "Still the same app issues"
+(signed-out after sign-in, session not persisting, left-menu taps)
+after SW v16-v18 fixes. Diagnosis: Pages/GitHub were current
+(bff5c14), but the installed iOS PWA could sit on a mixed old build —
+SW served same-name assets cache-first, registration had no
+updateViaCache/update() forcing, and no controllerchange reload.
+CSP audited: connect-src allows https/wss *.supabase.co, script-src
+allows jsdelivr/unpkg — CSP was not blocking auth.
+
+- sw.js v19: assets network-first with cache fallback (offline kept).
+- Registration: updateViaCache 'none', reg.update() on load + return
+  to foreground, one guarded reload on controllerchange.
+- Cache-busted (?v=19) shell/auth/dedupe/pwa/diag script tags so even
+  the old worker fetches fresh copies.
+- Diagnostic chip (assets/fishos-diag-v1.js): always-visible
+  "FISH OS SW19 · AUTH IN/OUT/RESTORING · APP/BROWSER".
+- Auth: stored-token refresh recovery on launch (600ms/2.5s) when
+  INITIAL_SESSION resolves null but a Supabase token is stored.
+- Drawer scrim visibility:hidden when closed; header above scrim.
+- Tests: 262 pass, check 88 scripts 0 issues.
+
 # Fish OS — FISH-093 map pins + drawer/visibility/wording fixes (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner sent two pin files (Google Earth

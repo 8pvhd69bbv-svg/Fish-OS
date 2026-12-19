@@ -36,9 +36,10 @@
       'body.side-open #side{transform:translateX(0);' +
       'box-shadow:18px 0 44px rgba(0,0,0,.55)}' +
       '#side-scrim{display:block;position:fixed;inset:0;z-index:1290;' +
-      'background:rgba(0,0,0,.55);opacity:0;pointer-events:none;' +
+      'background:rgba(0,0,0,.55);opacity:0;pointer-events:none;visibility:hidden;' +
       'transition:opacity .22s ease}' +
-      'body.side-open #side-scrim{opacity:1;pointer-events:auto}' +
+      'body.side-open #side-scrim{opacity:1;pointer-events:auto;visibility:visible}' +
+      'body .top{z-index:1400!important}' +
       'body.side-open{overflow:hidden}' +
       'body #side button.nav{min-height:48px;pointer-events:auto;touch-action:manipulation}' +
       '}';

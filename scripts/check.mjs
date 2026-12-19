@@ -4,7 +4,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 let count=0, failures=0;
 for(const match of html.matchAll(/<script src="(assets\/[^\"]+)"/g)){
   count++;
-  try{new vm.Script(readFileSync(new URL('../'+match[1],import.meta.url),'utf8'));}
+  try{new vm.Script(readFileSync(new URL('../'+match[1].split('?')[0],import.meta.url),'utf8'));}
   catch(e){failures++;console.error(match[1]+': '+e.message);}
 }
 for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {

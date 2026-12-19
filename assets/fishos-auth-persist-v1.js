@@ -18,7 +18,23 @@
   function isRestoring(state) {
     return !!(state && state.authRestoring);
   }
-  var api = { shouldRecover: shouldRecover, shouldAttemptRefresh: shouldAttemptRefresh, isRestoring: isRestoring };
+  // A stored Supabase token with no live session/logged-in state means
+  // restore failed (iOS standalone storage/timer quirks) — refresh once
+  // before ever declaring signed out.
+  function hasStoredToken(storage) {
+    try {
+      if (!storage) return false;
+      for (var i = 0; i < storage.length; i++) {
+        var k = storage.key(i);
+        if (k && /^sb-.*-auth-token$/.test(k) && storage.getItem(k)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function shouldRefreshStored(loggedIn, session, stored) {
+    return !loggedIn && !session && !!stored;
+  }
+  var api = { shouldRecover: shouldRecover, shouldAttemptRefresh: shouldAttemptRefresh, isRestoring: isRestoring, hasStoredToken: hasStoredToken, shouldRefreshStored: shouldRefreshStored };
   global.FishAuthPersist = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
@@ -47,7 +63,9 @@
       var loggedIn = !!(global.state && global.state.profile && global.state.profile.loggedIn);
       if (shouldRecover(loggedIn, session)) {
         if (typeof global.fishosAcceptSession === 'function') global.fishosAcceptSession(session);
-      } else if (shouldAttemptRefresh(loggedIn, session) && !global.__fishosExplicitSignOut) {
+      } else if ((shouldAttemptRefresh(loggedIn, session) ||
+                  shouldRefreshStored(loggedIn, session, hasStoredToken(global.localStorage))) &&
+                 !global.__fishosExplicitSignOut) {
         return client.auth.refreshSession().then(function (rr) {
           var s2 = rr && rr.data && rr.data.session;
           if (s2 && typeof global.fishosAcceptSession === 'function') global.fishosAcceptSession(s2);
@@ -57,6 +75,10 @@
   }
   api.recover = recover;
 
+  // Recover on launch too, not only on app-switch return: INITIAL_SESSION
+  // can resolve null while a stored token still exists.
+  setTimeout(recover, 600);
+  setTimeout(recover, 2500);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') recover();
     else {

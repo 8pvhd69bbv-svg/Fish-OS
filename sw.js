@@ -3,7 +3,7 @@
 // GET requests for the public app shell and static assets are cached.
 // Supabase (auth, database, storage) and every other cross-origin request
 // go straight to the network, untouched. Non-GET requests are never handled.
-const CACHE = 'fishos-pwa-v2';
+const CACHE = 'fishos-pwa-v3';
 const SHELL = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const SHELL = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/fish.svg'
+  './icons/fish.svg',
+  './assets/fishos-design-pass-v1.css',
+  './assets/fishos-design-pass-v1.js'
 ];
 
 self.addEventListener('install', (event) => {

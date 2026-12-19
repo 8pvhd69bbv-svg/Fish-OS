@@ -1,0 +1,137 @@
+/* FISH-090 design pass v1 — additive elevation layer.
+   Loaded last; overrides presentation only. No layout contracts, handlers,
+   data paths, or legacy renderer behavior are changed. Foundation kept:
+   deep green-black base, lime #79c900 accent, gold secondary, dense info. */
+:root{
+  --bg:#070e0d;--panel:#101a12;--panel2:#152217;--panel3:#18281a;
+  --line:#263a26;--text:#eef5e4;--muted:#9db08c;--gold:#e8b64c;
+  --lime:#79c900;--lime-hi:#d6ff7a;--teal:#1d4a42;--hot:#ff9b8a;
+  --shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.35);
+  --radius:14px;--radius-sm:10px;
+}
+::selection{background:#79c900;color:#070e0d}
+html{scroll-behavior:smooth}
+body,body .app{
+  background:
+    radial-gradient(1100px 520px at 85% -10%,rgba(121,201,0,.14),transparent 60%),
+    radial-gradient(900px 600px at -10% 110%,rgba(29,74,66,.35),transparent 60%),
+    #070e0d!important;
+}
+/* contour rings, subtle, behind everything */
+body .app::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    repeating-radial-gradient(circle at 92% -6%,transparent 0 46px,rgba(121,201,0,.05) 46px 47px,transparent 47px 92px),
+    repeating-radial-gradient(circle at -6% 108%,transparent 0 54px,rgba(232,182,76,.04) 54px 55px,transparent 55px 108px);
+}
+body .top,body .shell,body .mobilebar{position:relative;z-index:1}
+/* header */
+body .app .top{
+  background:linear-gradient(180deg,rgba(21,34,23,.92),rgba(13,22,15,.88))!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(121,201,0,.25)!important;
+  box-shadow:0 6px 24px rgba(0,0,0,.35);
+}
+body .brand{letter-spacing:.01em}
+body .brand small{color:var(--gold)}
+.rio-mascot{width:40px;height:40px;flex:none;border-radius:12px;
+  background:radial-gradient(circle at 30% 25%,#2a4a2e,#0d1a10 70%);
+  border:1px solid rgba(121,201,0,.45);display:grid;place-items:center;
+  box-shadow:0 0 0 3px rgba(121,201,0,.12),var(--shadow-sm)}
+.rio-mascot svg{width:30px;height:30px}
+body #fishos-release-global{background:linear-gradient(90deg,#79c900,#a8e63a)!important;color:#0a1405!important;font-weight:700}
+/* sidebar */
+body #side{background:linear-gradient(180deg,rgba(16,26,18,.7),rgba(7,14,13,.4))!important}
+body #side .nav{border-radius:10px;transition:background .15s ease,transform .15s ease,color .15s ease}
+body #side .nav:hover{transform:translateX(2px)}
+body #side .nav.active{
+  background:linear-gradient(90deg,rgba(121,201,0,.28),rgba(121,201,0,.08))!important;
+  color:var(--lime-hi)!important;box-shadow:inset 3px 0 0 var(--lime);
+}
+body #side .navlabel{color:var(--gold)!important;opacity:.85}
+/* hero */
+body #main .hero{
+  position:relative;overflow:hidden;border-radius:18px!important;
+  padding:26px 24px!important;margin-bottom:18px!important;
+  background:
+    radial-gradient(620px 260px at 88% -30%,rgba(232,182,76,.22),transparent 60%),
+    radial-gradient(700px 320px at 0% 120%,rgba(121,201,0,.20),transparent 60%),
+    linear-gradient(135deg,#16281a,#0c1a14 55%,#0a201c)!important;
+  border:1px solid rgba(121,201,0,.30)!important;box-shadow:var(--shadow);
+}
+body #main .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-radial-gradient(circle at 96% 130%,transparent 0 38px,rgba(214,255,122,.07) 38px 39px,transparent 39px 76px);
+}
+body #main .hero>*{position:relative;z-index:1}
+body #main .hero h1{font-size:44px;letter-spacing:-.01em;
+  background:linear-gradient(92deg,#f4f9e8 20%,#d6ff7a 65%,#e8b64c);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important}
+body #main .hero p{color:#c3d4ae!important;max-width:62ch}
+body #main .hero .eyebrow{display:block!important;color:var(--gold)!important;
+  font:600 11px 'Instrument Sans',system-ui;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+/* cards & stats */
+body #main :is(.card,.door,.stat,.country,.linkitem,.empty,.flycard,.dashsection,.dashboard-next,.row,.f41-record),
+.ui68-card,.ui68-item,.ui68-pattern{
+  background:linear-gradient(180deg,rgba(24,40,26,.92),rgba(16,26,18,.94))!important;
+  border:1px solid rgba(121,201,0,.18)!important;border-radius:var(--radius)!important;
+  box-shadow:var(--shadow-sm)!important;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+body #main :is(.door,.stat.link,.flycard,.linkitem):hover,.ui68-pattern:hover{
+  transform:translateY(-2px);border-color:rgba(121,201,0,.55)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)!important;
+}
+body #main .stat{position:relative;overflow:hidden}
+body #main .stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--lime),var(--gold))}
+body #main .stat b{color:var(--lime-hi)!important}
+body #main :is(h2,h3){color:#f0f6e2}
+.ui68-track{background:#1c2c1c!important;border-radius:99px}
+.ui68-track i{background:linear-gradient(90deg,var(--lime),var(--lime-hi))!important;border-radius:99px}
+/* buttons & inputs */
+body #main :is(.btn,.flytab),body #fishModal .btn{
+  border-radius:10px!important;transition:transform .12s ease,border-color .12s ease,background .12s ease;
+}
+body #main .btn:hover{transform:translateY(-1px)}
+body #main .btn:active{transform:translateY(0) scale(.99)}
+body #main :is(.btn.gold,.flytab.active),body #fishModal .btn.gold{
+  background:linear-gradient(135deg,#8fe000,#5da300)!important;border-color:transparent!important;
+  color:#0a1405!important;box-shadow:0 6px 18px rgba(121,201,0,.35)!important;
+}
+body #main :is(input,select,textarea),body #fishModal :is(input,select,textarea){
+  border-radius:10px!important;transition:border-color .15s ease,box-shadow .15s ease;
+}
+body #main :is(input,select,textarea):focus,body #fishModal :is(input,select,textarea):focus{
+  border-color:var(--lime)!important;box-shadow:0 0 0 3px rgba(121,201,0,.22)!important;outline:none!important;
+}
+body .search,body .topbtn,body .topclock{border-radius:10px!important}
+body .search:focus{border-color:var(--lime)!important;box-shadow:0 0 0 3px rgba(121,201,0,.22)!important;outline:none!important}
+/* chips, tables, notices */
+.ui68-chip,body #main .tag{background:rgba(121,201,0,.16)!important;color:var(--lime-hi)!important;
+  border:1px solid rgba(121,201,0,.35)!important}
+body #main .table{border-collapse:separate;border-spacing:0}
+body #main .table th{background:linear-gradient(180deg,#1d3120,#16281a)!important;color:var(--lime-hi)!important}
+body #main .table tr:nth-child(even) td{background:rgba(121,201,0,.04)}
+body #main :is(.notice,.statusbar,.titlebar){border-radius:var(--radius-sm)!important;
+  border-left:4px solid var(--gold)!important}
+.ui68-notice.danger{border-left-color:var(--hot)!important}
+/* modal, mobile bar, scrollbars */
+body #fishModal>div,body .modalbox{border-radius:18px!important;box-shadow:var(--shadow)!important;
+  border-color:rgba(121,201,0,.35)!important}
+body .mobilebar{background:rgba(13,22,15,.92)!important;backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(121,201,0,.30)!important}
+body .mobilebar button.active{color:var(--lime-hi)!important;text-shadow:0 0 12px rgba(121,201,0,.6)}
+*{scrollbar-width:thin;scrollbar-color:#3a5a2a transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:#3a5a2a;border-radius:99px}
+@media(max-width:799px){
+  body #main .hero{padding:20px 16px!important;border-radius:16px!important}
+  body #main .hero h1{font-size:34px}
+  .rio-mascot{width:34px;height:34px;border-radius:10px}
+  .rio-mascot svg{width:25px;height:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}

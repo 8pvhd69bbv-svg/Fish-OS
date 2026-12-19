@@ -1,3 +1,7 @@
+# Fish OS — FISH-090 design revamp pass v1 (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner directed design may progress beyond prior density constraints; foundation kept, visuals elevated. Additive layer only: assets/fishos-design-pass-v1.css loaded last + assets/fishos-design-pass-v1.js (Rio brown-trout mascot SVG in brand slot). No functionality, data, auth, RLS, backup, or legacy renderer changes; 25 wrappers untouched (FISH-014 remains incremental). Deep green-black base, lime #79c900, gold secondary; contour-ring backdrop, glass header, gradient hero with gold eyebrow, stat accent bars, card hover lift, focus glow, zebra tables, glass mobile bar, reduced-motion respected. index.html and Fish_OS_V1.0795.html byte-identical; no release promotion. SW cache bumped fishos-pwa-v3, design assets precached.
+
 # Fish OS — FISH-038 PWA (published, icons pending)
 
 December 18, 2026 (Pacific). Owner acceptance remains pending. Text files pushed to main (317e6db); the 4 PNG icons could not be pushed through the connector (UTF-8 only) and remain a manual upload via the GitHub web UI into icons/: icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png. Until then the service worker precaches shell files individually (missing PNGs never fail install) and the manifest falls back to icons/fish.svg.

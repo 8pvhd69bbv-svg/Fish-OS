@@ -15,7 +15,12 @@
   function shouldCloseOnSwipe(dx, dy) {
     return dx < -48 && Math.abs(dx) > Math.abs(dy) * 1.4;
   }
-  var api = { isDrawerWidth: isDrawerWidth, shouldCloseOnSwipe: shouldCloseOnSwipe };
+  function routeFromOnclick(oc) {
+    var m = /go\('([^']+)'\)/.exec(String(oc || ''));
+    return m ? m[1] : null;
+  }
+  var api = { isDrawerWidth: isDrawerWidth, shouldCloseOnSwipe: shouldCloseOnSwipe,
+    routeFromOnclick: routeFromOnclick };
   global.FishShell = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
@@ -41,7 +46,7 @@
       'body.side-open #side-scrim{opacity:1;pointer-events:auto;visibility:visible}' +
       'body .top{z-index:1400!important}' +
       'body.side-open{overflow:hidden}' +
-      'body #side button.nav{min-height:48px;pointer-events:auto;touch-action:manipulation}' +
+      'body #side button.nav{min-height:48px;pointer-events:auto;touch-action:manipulation;position:relative;z-index:2}' +
       '}';
     document.head.appendChild(st);
   }
@@ -97,9 +102,19 @@
     var side = document.getElementById('side');
     if (side && !side.__fishosShellWired) {
       side.__fishosShellWired = true;
+      /* V1.083: delegated nav taps. Inline onclick alone was not
+         reliably firing in the drawer (owner: menu opens, items
+         unclickable). Capture the tap, navigate, close drawer. */
       side.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('button.nav')) closeDrawer();
-      });
+        var btn = e.target.closest && e.target.closest('button.nav');
+        if (!btn) return;
+        var route = routeFromOnclick(btn.getAttribute('onclick'));
+        closeDrawer();
+        if (route && typeof global.go === 'function') {
+          e.preventDefault();
+          global.go(route);
+        }
+      }, true);
       var startX = null, startY = null;
       side.addEventListener('touchstart', function (e) {
         var t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY;

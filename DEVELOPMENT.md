@@ -363,3 +363,12 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 
 - Dec 18, 2026 (GT crew, SW v20): header Rio rotated -90deg (swims horizontal facing left, source art vertical); FISH-014 session 2 backup/export wrapper -> dispatcher (24->23); backend v1 asset: FISH-009 country sources by source_id + VERIFY fallback, FISH-030 isolation harness/checklist (live tester still required), JSON schema versioning/migration guard, backup export validate/round-trip integrity. 267 tests pass. Awaiting owner review; no prod schema/data changes.
 - Dec 18, 2026 (Steelhead crew, SW v21): deep auth debug — owner still signed out on SW20. Fixes: single-flight session recovery + 30s refresh cooldown (visibility/focus/pageshow triple-fire + SDK auto-refresh could concurrently rotate refresh token and trip reuse revocation); manual stopAutoRefresh removed (SDK owns visibility); sign-in verifies live session and surfaces error on login form; FORGOT PASSWORD reset flow added (resetPasswordForEmail, redirect origin+pathname, PASSWORD_RECOVERY prompts set-password) — none existed before; diagnostic chip is now a tap target opening no-secrets auth debug panel (last events, session expiry, stored-token Y/N, cloud error). 272 tests pass. Awaiting owner review; if still failing, chip panel screenshot identifies exact failure. Dashboard check if reset link fails: Supabase Auth URL Configuration Site URL + redirect allowlist must include https://8pvhd69bbv-svg.github.io/Fish-OS/
+
+
+## V1.083 (Dec 18, 2026, Steelhead)
+- Auth-UI sync: live session vs UI flag reconciled on poll; read-only
+  banner repaints on auth flip (stale "Signed out" banner fix).
+- Drawer nav: delegated tap handling (menu opens, items navigate).
+- Chip simplified to version only: FISH OS V1.083 · AUTH IN/OUT · APP.
+  SW build (SW25) internal to debug panel.
+- Tests 276/276, check.mjs clean.

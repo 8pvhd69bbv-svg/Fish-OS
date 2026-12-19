@@ -1,9 +1,10 @@
-/* Diagnostic chip + tap panel (V1.082 SW24): build/auth state always visible;
+/* Diagnostic chip + tap panel (V1.083): build/auth state always visible;
    tap chip for auth debug (last events, session expiry, stored-token
    present Y/N, last error). No tokens/secrets ever displayed. */
 (function (global) {
   'use strict';
-  var BUILD = 'V1.082 SW24';
+  var BUILD = 'V1.083';
+  var SW_BUILD = 'SW25'; // internal only: debug panel, not chip
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';
@@ -35,7 +36,7 @@
   function panelText(session) {
     var st = global.state || {};
     var rows = (global.FishAuthDebug && global.FishAuthDebug.read()) || [];
-    var lines = ['FISH OS ' + BUILD + ' AUTH DEBUG',
+    var lines = ['FISH OS ' + BUILD + ' ' + SW_BUILD + ' AUTH DEBUG',
       'UI: ' + authLabel(st) + ' · ' + modeLabel(global.navigator, global),
       'Stored token: ' + (storedTokenPresent(global.localStorage) ? 'YES' : 'NO'),
       'Session: ' + (session ? 'ACTIVE exp ' +

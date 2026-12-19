@@ -411,6 +411,13 @@
   document.addEventListener('DOMContentLoaded', paint);
   paint();
   setTimeout(paint, 300);
+  /* V1.083: banner must follow auth state even if sign-in path
+     does not trigger a render. Poll the flag, repaint on flip. */
+  var lastSignedIn = signedIn();
+  setInterval(function () {
+    var now = signedIn();
+    if (now !== lastSignedIn) { lastSignedIn = now; paint(); }
+  }, 500);
 
   /* App feel: no double-tap zoom, no pinch zoom in the installed PWA.
      (Viewport meta carries maximum-scale=1,user-scalable=no per owner.) */

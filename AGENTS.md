@@ -28,7 +28,7 @@
 
 - Ticket housekeeping: responsive/iOS/session/release checks are recurring release practice, not FISH-012 issue work. Keep user-accepted tickets current for three published releases, then preserve their status and descriptions in TICKET_HISTORY.md; never phase out pending work.
 
-- VERSION RULE (Austin, Dec 18, 2026): every live push bumps the version (patch per push: V1.081, V1.082...; minor for feature batches at Rio/Austin call). Live build = new version. Ticket closure still requires Austin's acceptance. index.html == current Fish_OS_V<version>.html byte-identical; archive oldest + 10 previous + current. Diagnostic chip shows version + SW build.
+- VERSION RULE (Austin, Dec 18, 2026): every live push bumps the version (patch per push: V1.081, V1.082...; minor for feature batches at Rio/Austin call). Live build = new version. Ticket closure still requires Austin's acceptance. index.html == current Fish_OS_V<version>.html byte-identical; archive oldest + 10 previous + current. Diagnostic chip shows version only (Austin Dec 18); SW build internal to debug panel.
 
 ## Release workflow (Austin, Dec 18, 2026)
 - Push LARGER updates: batch features/fixes into one substantial
@@ -43,4 +43,4 @@
 - Ticket closure still requires Austin's acceptance; version
   tracks live builds, acceptance tracks tickets.
 - index.html == current Fish_OS_V<version>.html byte-identical;
-  archive oldest + 10 previous + current. Chip shows version + SW.
+  archive oldest + 10 previous + current. Chip shows version only; SW internal.

@@ -133,6 +133,29 @@
   api.recover = recover;
   api._resetForTest = function () { inFlight = null; lastRefreshAt = 0; };
 
+  /* V1.083 auth-UI sync: banner/nav key off state.profile.loggedIn.
+     If a live session exists but UI says OUT (or vice versa after
+     explicit sign-out), reconcile instead of leaving stale banner. */
+  function syncUi(source) {
+    var client = global.supabaseClient;
+    if (!client || !client.auth || !client.auth.getSession) return;
+    client.auth.getSession().then(function (r) {
+      var session = r && r.data && r.data.session;
+      var loggedIn = !!(global.state && global.state.profile &&
+        global.state.profile.loggedIn);
+      if (session && session.user && !loggedIn &&
+          typeof global.fishosAcceptSession === 'function') {
+        log('sync-ui-in', source || '');
+        global.fishosAcceptSession(session);
+        if (typeof global.render === 'function') global.render();
+      } else if (session && session.user && loggedIn &&
+          global.fishosDedupe91 && global.fishosDedupe91.paint) {
+        global.fishosDedupe91.paint(); // clear any stale banner
+      }
+    }).catch(function () {});
+  }
+  api.syncUi = syncUi;
+  setInterval(function () { syncUi('poll'); }, 4000);
   setTimeout(function () { recover('launch-600'); }, 600);
   setTimeout(function () { recover('launch-2500'); }, 2500);
   document.addEventListener('visibilitychange', function () {

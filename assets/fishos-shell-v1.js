@@ -4,8 +4,9 @@
    display — no overlay, no scrim, so tapping outside it did nothing
    and only the hamburger could close it.
    Fix: on narrow screens the sidebar becomes a proper drawer over a
-   scrim. Tap the scrim, swipe it left, tap the close button, press
-   Escape, or pick a destination — all close it. Desktop collapse
+   scrim. Tap the scrim, swipe it left, press Escape, or pick a
+   destination — all close it (owner Dec 18: no close-menu button).
+   Desktop collapse
    behavior is unchanged. Presentation/navigation only. */
 (function (global) {
   'use strict';
@@ -25,7 +26,6 @@
     st.id = 'fishos-shell-style';
     st.textContent =
       '#side-scrim{display:none}' +
-      '#side-close{display:none}' +
       '@media(max-width:799px){' +
       'body #side{position:fixed!important;top:0;left:0;bottom:0;' +
       'width:min(300px,86vw);height:100dvh;z-index:1300;display:block!important;' +
@@ -40,10 +40,6 @@
       'transition:opacity .22s ease}' +
       'body.side-open #side-scrim{opacity:1;pointer-events:auto}' +
       'body.side-open{overflow:hidden}' +
-      '#side-close{display:flex;align-items:center;justify-content:center;' +
-      'width:100%;min-height:48px;margin:0 0 10px;border-radius:10px;' +
-      'border:1px solid rgba(121,201,0,.5);background:rgba(24,40,26,.98);' +
-      'color:#eef5e4;font-weight:800;letter-spacing:.06em;cursor:pointer}' +
       '}';
     document.head.appendChild(st);
   }
@@ -64,7 +60,7 @@
   function menuBtn() { return document.getElementById('menuBtn'); }
   function isOpen() { return document.body.classList.contains('side-open'); }
   function openDrawer() {
-    ensureStyles(); scrim(); ensureCloseButton();
+    ensureStyles(); scrim();
     document.body.classList.add('side-open');
     var b = menuBtn(); if (b) b.setAttribute('aria-expanded', 'true');
   }
@@ -72,18 +68,6 @@
     document.body.classList.remove('side-open');
     var b = menuBtn(); if (b) b.setAttribute('aria-expanded', 'false');
   }
-  function ensureCloseButton() {
-    var side = document.getElementById('side');
-    if (!side || document.getElementById('side-close')) return;
-    var btn = document.createElement('button');
-    btn.id = 'side-close';
-    btn.type = 'button';
-    btn.textContent = 'CLOSE MENU';
-    btn.setAttribute('aria-label', 'Close menu');
-    btn.onclick = closeDrawer;
-    side.prepend(btn);
-  }
-
   function wire() {
     ensureStyles(); scrim();
     var btn = menuBtn();
@@ -123,7 +107,6 @@
         startX = startY = null;
       }, { passive: true });
     }
-    ensureCloseButton();
   }
 
   document.addEventListener('keydown', function (e) {

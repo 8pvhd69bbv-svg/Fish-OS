@@ -86,3 +86,5 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - **2026-11-01:** Established backend-first `DEVELOPMENT_QUEUE.md` for ChatGPT development sessions; blocked tasks remain pending until prerequisites are available. No application code changed.
 - **2026-10-25:** V1.074 library deletion safety, file-owner database index, ticket refresh and verified private intake receipt. Existing HTML archives preserved; 14 retained, above the minimum target.
 - **2026-10-24:** Established central project state documentation and README separation. Documentation-only change; no new application features or tests claimed.
+
+- Dec 18, 2026: mobile drawer close button removed (owner); SW v16.

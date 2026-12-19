@@ -265,3 +265,5 @@ November 10, 2026 (Pacific). Owner acceptance remains pending.
 Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; dependency audit has no failures. Current HTML and Fish_OS_V1.0795.html match. Signed-out synthetic browser checks verify trip and journal title clicks and river controls. Live account photo persistence, actual iOS and second-account verification remain outstanding. No production private records or schema changed. Deployment results are recorded in local STATUS.md and HANDOFF.md.
 
 - Dec 18, 2026 owner feedback folded into FISH-093 push: header Rio badge horizontal pill crop; pins upload broad accept (*/*, iOS greys unknown .kml/.gpx) + big CHOOSE FILE button + visible input; SW v15.
+
+- Dec 18, 2026 (owner): removed CLOSE MENU button from mobile drawer; tap-outside/swipe/Escape/destination still close. SW v16.

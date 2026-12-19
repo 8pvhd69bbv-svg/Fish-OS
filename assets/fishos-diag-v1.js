@@ -1,9 +1,9 @@
-/* Diagnostic chip + tap panel (V1.081 SW23): build/auth state always visible;
+/* Diagnostic chip + tap panel (V1.082 SW24): build/auth state always visible;
    tap chip for auth debug (last events, session expiry, stored-token
    present Y/N, last error). No tokens/secrets ever displayed. */
 (function (global) {
   'use strict';
-  var BUILD = 'V1.081 SW23';
+  var BUILD = 'V1.082 SW24';
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';

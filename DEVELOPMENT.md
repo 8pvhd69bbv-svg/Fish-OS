@@ -58,6 +58,9 @@ All tickets awaiting owner review; none closed by this release.
 - index.html == current Fish_OS_V<version>.html byte-identical;
   archive oldest + 10 previous + current. Chip shows version + SW.
 
+## V1.082 (Dec 18, 2026)
+Header Rio framing fix: contain + zoomed-out pill (104x48 desktop, 88x42 mobile) so full trout visible horizontal facing left; was mega-cropped by cover. iOS home-screen icon still pending manual PNG upload (note only).
+
 ## V1.081 (Dec 18, 2026)
 Docs-only: release workflow encoded (batch larger updates, backend tests green, then push/publish, version bump per live push).
 

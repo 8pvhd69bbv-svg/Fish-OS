@@ -85,11 +85,13 @@ body.fishos-readonly #main .loginbox :is(button,input,textarea,select){
 body.fishos-readonly #main .loginbox button{cursor:pointer}
 
 /* Real Rio header badge: rounded crop of the rendering. */
-.rio-mascot{overflow:hidden}
+.rio-mascot{overflow:hidden;width:104px;height:48px}
 /* Rio source art is vertical (head up); rotate -90deg so he swims
-   horizontal facing LEFT in the pill badge (owner Dec 18, 2026). */
-.rio-mascot img{width:76px;height:76px;flex:none;object-fit:cover;object-position:center;border-radius:999px;display:block;transform:rotate(-90deg)}
-@media(max-width:640px){.rio-mascot img{width:64px;height:64px}}
+   horizontal facing LEFT (owner Dec 18, 2026). Framing fix
+   V1.082: contain + pill-height box so the FULL trout is visible,
+   never mega-cropped by cover. */
+.rio-mascot img{width:48px;height:48px;flex:none;object-fit:contain;object-position:center;display:block;transform:rotate(-90deg) scale(1.6)}
+@media(max-width:640px){.rio-mascot{width:88px;height:42px}.rio-mascot img{width:42px;height:42px}}
 /* mobile upload: big tappable file inputs, 16px stops iOS zoom */
 input[type=file]{min-height:48px;font-size:16px;width:100%;padding:10px 0}
 .pins-file-btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;cursor:pointer;text-align:center}

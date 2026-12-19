@@ -74,6 +74,6 @@ test('header Rio swims horizontal facing left', () => {
   const css = fs.readFileSync(new URL('../assets/fishos-app-feel-v1.css', import.meta.url), 'utf8');
   assert.match(css, /\.rio-mascot img\{[^}]*transform:rotate\(-90deg\)/);
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /fishos-backend-v1\.js\?v=23/);
+  assert.match(html, /fishos-backend-v1\.js\?v=24/);
   assert.match(html, /FISH-014 session 2/);
 });

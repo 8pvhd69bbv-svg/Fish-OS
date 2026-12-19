@@ -7,7 +7,7 @@ Last documentation update: 2026-12-18 (Pacific time). This is the first-read han
 - **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
 - **Live app:** https://8pvhd69bbv-svg.github.io/Fish-OS/
 - **Entry files:** `index.html` and `Fish_OS_V1.0795.html`, documented as identical.
-- **Last reported tests:** 222 synthetic tests passing (204 + 12 FISH-091 + 6 FISH-092); FISH-090 design pass v1 implemented Dec 18, 2026 (+ login hotfix SW v4, glass/header fix SW v5) and FISH-091 duplicates/signed-out-read-only/app-feel implemented Dec 18, 2026 (SW v6), FISH-092 fish artwork library v1 + Rio favicon implemented Dec 18, 2026 (SW v7), GT artwork added Dec 18 (SW v8, 2/195 ready), all awaiting owner review, 82 script syntax checks, dependency audit clean (see `DEVELOPMENT.md`).
+- **Last reported tests:** 230 synthetic tests passing (204 + 12 FISH-091 + 7 FISH-092 incl. GT + 7 FISH-067); FISH-090 design pass v1 implemented Dec 18, 2026 (+ login hotfix SW v4, glass/header fix SW v5) and FISH-091 duplicates/signed-out-read-only/app-feel implemented Dec 18, 2026 (SW v6), FISH-092 fish artwork library v1 + Rio favicon implemented Dec 18, 2026 (SW v7), GT artwork added Dec 18 (SW v8, 2/195 ready), all awaiting owner review, 82 script syntax checks, dependency audit clean (see `DEVELOPMENT.md`).
 - **Owner acceptance:** No additional tickets accepted in V1.074.
 
 ## Source of truth
@@ -37,7 +37,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - FISH-005: alternate-host authentication verification.
 - FISH-009: verified private research integration (blocked pending source verification).
 - FISH-034: integrated media library.
-- FISH-067: fly recipes/material availability.
+- FISH-067: fly recipes/material availability — implemented Dec 18, 2026 (SW v9), awaiting owner review.
 - FISH-036: warranty wizard.
 - FISH-038: installable PWA — implemented locally on V1.0795 Dec 18, 2026, awaiting owner review/publish.
 - FISH-037: friend-code sharing/messaging with permissions.

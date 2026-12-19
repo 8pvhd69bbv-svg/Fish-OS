@@ -1,3 +1,22 @@
+# Fish OS — FISH-067 fly recipes linked to material availability (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner: "067 I need to" / GO. Additive layer
+assets/fishos-recipes-v1.js, route fly-recipes (entry button RECIPES +
+MATERIAL CHECK on Fly Patterns / Tying Materials). Recipes in private
+DATA.fly_recipes (added to privatePayload/applyPrivate/backup copy list in
+index.html + Fish_OS_V1.0795.html, byte-identical), linked to DATA.flies by
+pattern name and checked against existing DATA.fly_tying_inventory +
+DATA.material_inventory. Per-material HAVE / OUT (qty 0) / SUBSTITUTE /
+MISSING, TIEABLE NOW flag, aggregated gap list -> existing Buy List
+(DATA.buy_items, category Fly tying materials, price left $0, open
+duplicates skipped). Draft-from-pattern pre-fills from saved materials
+text for owner review; JSON import/export hooks. NOTHING seeded: no
+invented recipes/materials/prices; empty state explains the flow.
+Signed-out read-only applies (persistData blocked + controls disabled).
+SW cache fishos-pwa-v9, recipes asset precached. Version stays V1.0795.
+Verification: 230 Node tests (223 + 7 scripts/test-recipes-v67.mjs),
+83 scripts parse, audit failures [].
+
 # Fish OS — FISH-092 GT artwork ready (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner approved the Giant Trevally hub artwork

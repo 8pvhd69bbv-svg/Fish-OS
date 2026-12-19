@@ -3,8 +3,8 @@
    present Y/N, last error). No tokens/secrets ever displayed. */
 (function (global) {
   'use strict';
-  var BUILD = 'V1.084';
-  var SW_BUILD = 'SW26'; // internal only: debug panel, not chip
+  var BUILD = 'V1.085';
+  var SW_BUILD = 'SW27'; // internal only: debug panel, not chip
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';
@@ -78,7 +78,8 @@
   function paint() {
     /* Austin Dec 18: diagnostics on SIGN-IN page only; no chip
        clutter in app interior. Desktop version pill unchanged. */
-    var onSignIn = global.state && global.state.page === 'account';
+    var onSignIn = (global.state && global.state.page === 'account') ||
+      (global.location && global.location.hash === '#account');
     if (!onSignIn) {
       var old = document.getElementById('fishos-diag');
       if (old) old.remove();

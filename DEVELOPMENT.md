@@ -376,3 +376,18 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 ## V1.084 (Dec 18, 2026)
 - Diagnostics chip on sign-in page only; removed from app interior.
 - Desktop version presentation unchanged. SW26 internal.
+
+## V1.085 (Dec 18, 2026, Steelhead) — lexical-globals root cause
+- `let state`/`const DATA`/`const fishStorage` are lexical globals, not
+  window properties. External modules reading `window.state` got
+  undefined: dedupe signedIn() always false (permanent signed-out
+  banner + read-only), diag chip never painted, auth sync blind.
+  Fix: expose window.state/DATA/fishStorage early in index.html.
+- Supabase config seeded before first render; connection panel hidden
+  on configured builds (no first-load "not connected" flash).
+- Drawer: scrim offset to content area only (left:min(300px,86vw)),
+  drawer z-index 1300!important above scrim 1290.
+- Chip: sign-in detection via state.page OR #account hash.
+- Trips: window.safe defined (trips() called undefined safe());
+  go() same-page now re-renders instead of early-returning.
+- SW v27. Awaiting Austin review; tickets not closed.

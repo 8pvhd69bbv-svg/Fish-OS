@@ -92,6 +92,9 @@ body.fishos-readonly #main .loginbox button{cursor:pointer}
    never mega-cropped by cover. */
 .rio-mascot img{width:48px;height:48px;flex:none;object-fit:contain;object-position:center;display:block;transform:rotate(-90deg) scale(1.6)}
 @media(max-width:640px){.rio-mascot{width:88px;height:42px}.rio-mascot img{width:42px;height:42px}}
+/* V1.085: configured build never shows Supabase connection panel */
+body.fishos-supabase-configured #main :is(#sburl,#sbkey){display:none!important}
+body.fishos-supabase-configured #main button[onclick*="saveSupabase"]{display:none!important}
 /* mobile upload: big tappable file inputs, 16px stops iOS zoom */
 input[type=file]{min-height:48px;font-size:16px;width:100%;padding:10px 0}
 .pins-file-btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;cursor:pointer;text-align:center}

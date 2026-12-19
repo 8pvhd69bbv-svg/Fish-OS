@@ -137,6 +137,7 @@
      If a live session exists but UI says OUT (or vice versa after
      explicit sign-out), reconcile instead of leaving stale banner. */
   function syncUi(source) {
+    if (global.state && global.state.supabase && global.state.supabase.url && document.body) document.body.classList.add('fishos-supabase-configured');
     var client = global.supabaseClient;
     if (!client || !client.auth || !client.auth.getSession) return;
     client.auth.getSession().then(function (r) {

@@ -399,3 +399,22 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
   workspace, design, maintenance) updated at source. No overlay swap,
   no brief legacy label on load.
 - SW v28 internal. Awaiting Austin review; tickets not closed.
+
+## V1.087 (Dec 19, 2026, Cutthroat) — Rio icon option A embedded
+- Austin picked icon option A (head left, back up) Dec 19 after the
+  first horizontal set was upside down. Embedded data-URI icons in
+  index.html were still the old sky-facing/head-up Rio, so manual
+  PNG upload alone would not fix the iPhone home-screen icon:
+  embedded apple-touch (180) replaced with option A
+  apple-touch-icon.png byte-for-byte, embedded favicon (64) replaced
+  with a 64x64 downscale of the same A rendering. No new art.
+- Manifest PNGs (icons/icon-192.png, icon-512.png,
+  icon-maskable-512.png, apple-touch-icon.png file) still need
+  Austin's manual GitHub upload from
+  workspace/your_files/fishos-rio-icons-A/ (connector is text-only).
+- Version bump V1.086 -> V1.087 at source (diag BUILD, release pill,
+  PAGE tags, VER, tests); stale-tag regex in cleanup/maintenance
+  restored to V1.08[34] (prior blind bump had mangled it to
+  V1.086[34]). SW v29 internal, cache-busters ?v=29.
+- Prepared locally only; NOT pushed — awaiting Austin approval tap.
+  Tickets not closed.

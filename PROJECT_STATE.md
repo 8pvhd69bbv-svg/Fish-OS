@@ -95,3 +95,18 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 
 - Dec 18, 2026: backend hardening SW v20 (GT crew): header Rio horizontal facing left; FISH-014 23 wrappers; FISH-009 country sources by source_id; FISH-030 harness ready, tester required; schema guard + backup round-trip. 267 tests. Awaiting owner review.
 - Dec 18, 2026 (Steelhead crew, SW v21): deep auth debug — owner still signed out on SW20. Fixes: single-flight session recovery + 30s refresh cooldown (visibility/focus/pageshow triple-fire + SDK auto-refresh could concurrently rotate refresh token and trip reuse revocation); manual stopAutoRefresh removed (SDK owns visibility); sign-in verifies live session and surfaces error on login form; FORGOT PASSWORD reset flow added (resetPasswordForEmail, redirect origin+pathname, PASSWORD_RECOVERY prompts set-password) — none existed before; diagnostic chip is now a tap target opening no-secrets auth debug panel (last events, session expiry, stored-token Y/N, cloud error). 272 tests pass. Awaiting owner review; if still failing, chip panel screenshot identifies exact failure. Dashboard check if reset link fails: Supabase Auth URL Configuration Site URL + redirect allowlist must include https://8pvhd69bbv-svg.github.io/Fish-OS/
+
+## Release workflow (Austin, Dec 18, 2026)
+- Push LARGER updates: batch features/fixes into one substantial
+  release instead of many tiny pushes. Progress matters; don't
+  break things to get it.
+- Test on the backend as much as possible BEFORE publishing:
+  full test suite + check.mjs + audit green locally first.
+- Then push and publish live (GitHub Pages), verify deployment.
+- Every live push bumps the version: patch per push
+  (V1.081, V1.082, ...), minor for larger feature batches at
+  Rio/Austin call. Live build = new version.
+- Ticket closure still requires Austin's acceptance; version
+  tracks live builds, acceptance tracks tickets.
+- index.html == current Fish_OS_V<version>.html byte-identical;
+  archive oldest + 10 previous + current. Chip shows version + SW.

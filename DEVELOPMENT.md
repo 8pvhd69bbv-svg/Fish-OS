@@ -43,6 +43,24 @@ unchanged as Fish_OS_V1.0795.html; Fish_OS_V1.08.html is current).
 - FISH-009 country pages list owner sources by stable source_id.
 All tickets awaiting owner review; none closed by this release.
 
+## Release workflow (Austin, Dec 18, 2026)
+- Push LARGER updates: batch features/fixes into one substantial
+  release instead of many tiny pushes. Progress matters; don't
+  break things to get it.
+- Test on the backend as much as possible BEFORE publishing:
+  full test suite + check.mjs + audit green locally first.
+- Then push and publish live (GitHub Pages), verify deployment.
+- Every live push bumps the version: patch per push
+  (V1.081, V1.082, ...), minor for larger feature batches at
+  Rio/Austin call. Live build = new version.
+- Ticket closure still requires Austin's acceptance; version
+  tracks live builds, acceptance tracks tickets.
+- index.html == current Fish_OS_V<version>.html byte-identical;
+  archive oldest + 10 previous + current. Chip shows version + SW.
+
+## V1.081 (Dec 18, 2026)
+Docs-only: release workflow encoded (batch larger updates, backend tests green, then push/publish, version bump per live push).
+
 # Fish OS — SW v19 stale-build fix (awaiting owner review)
 
 December 18, 2026 (Pacific), late. Owner: "Still the same app issues"

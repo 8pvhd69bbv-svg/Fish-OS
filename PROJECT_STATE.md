@@ -33,7 +33,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 
 **Requires attention:**
 - FISH-030: second-account sign-in, upload and isolation test; requires tester.
-- FISH-014: incremental legacy renderer consolidation (25 inherited wrappers remain in the current static audit).
+- FISH-014: incremental legacy renderer consolidation (24 inherited wrappers remain after Dec 18, 2026 session 1 consolidation).
 - FISH-005: alternate-host authentication verification.
 - FISH-009: verified private research integration (blocked pending source verification).
 - FISH-034: integrated media library.

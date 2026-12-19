@@ -1,3 +1,21 @@
+# Fish OS — FISH-014 renderer consolidation session 1 (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner priority. ONE legacy wrapper
+consolidated, lowest risk first: the signed-out privateSessionNotice
+window.render wrapper now registers {after} on the shared
+fishosRender725 dispatcher (deferred registration; partial-v1-0725 loads
+later in the page). Same notice text/conditions (signed-out, not
+fishing-game, idempotent); FISH-091 paint still removes/replaces it with
+the read-only banner, so zero visible change. Legacy inline render
+wrappers 25 -> 24 (scripts/audit.mjs). Remaining 24 stay incremental:
+next candidates are pure post-render decorators (V33 mapLinks/addImport
+setTimeout wrapper, V46 addStats) once their ordering vs outer wrappers
+is regression-covered; route-owning wrappers (fly-patterns, trips,
+upload, locations...) are higher risk and untouched.
+SW cache fishos-pwa-v11. Version stays V1.0795.
+Verification: 238 Node tests (236 + 2 scripts/test-renderer-v14.mjs),
+84 scripts parse, audit failures [].
+
 # Fish OS — FISH-036 personal gear warranty wizard (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner: FISH-036 yes — personal gear warranty

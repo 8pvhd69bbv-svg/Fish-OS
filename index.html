@@ -2087,9 +2087,12 @@ setTimeout(tools,60);
 })();
 </script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.0795';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
 (() => {
-  const previousRender=window.render;
-  window.render=function(){
-    const result=previousRender.apply(this,arguments);
+  /* FISH-014 session 1 (Dec 18, 2026): this signed-out notice was a legacy
+     window.render wrapper; consolidated onto the shared fishosRender725
+     dispatcher (registered deferred, since partial-v1-0725 loads later).
+     Zero visible change: same notice, same conditions; FISH-091 paint
+     still removes/replaces it with the read-only banner. */
+  function signedOutNotice(){
     const main=document.getElementById('main');
     if(main&&state.page!=='fishing-game'&&!state.profile.loggedIn&&!document.getElementById('privateSessionNotice')){
       const notice=document.createElement('div');
@@ -2097,9 +2100,13 @@ setTimeout(tools,60);
       notice.textContent='Sign in before adding records you want to keep. Signed-out changes are temporary and are cleared when you sign in or reload.';
       main.prepend(notice);
     }
-    return result;
-  };
-  window.render();
+  }
+  function registerNotice(){
+    if(window.fishosRender725)window.fishosRender725.register({after:signedOutNotice});
+    signedOutNotice();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',registerNotice,{once:true});
+  else registerNotice();
 })();
 </script>
 <script src="assets/fishos-geography-v62.js"></script><script src="assets/fishos-collections-v62.js"></script><script src="assets/fishos-workspace-v63.js"></script><script src="assets/fishos-packing-v1-075.js"></script><script src="assets/fishos-journal-catches-v64.js"></script><script src="assets/fishos-maintenance-v64.js"></script><script src="assets/fishos-cleanup-v1-065.js"></script><script src="assets/fishos-records-v1-065.js"></script><script src="assets/fishos-master-v1-065.js"></script><script src="assets/fishos-workspace-v1-066.js"></script>

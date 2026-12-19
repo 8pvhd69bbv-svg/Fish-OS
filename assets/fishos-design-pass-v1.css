@@ -4,7 +4,7 @@
    deep green-black base, lime #79c900 accent, gold secondary, dense info. */
 :root{
   --bg:#070e0d;--panel:#101a12;--panel2:#152217;--panel3:#18281a;
-  --line:#263a26;--text:#eef5e4;--muted:#9db08c;--gold:#e8b64c;
+  --line:#263a26;--text:#eef5e4;--muted:#b7c9a4;--gold:#e8b64c;
   --lime:#79c900;--lime-hi:#d6ff7a;--teal:#1d4a42;--hot:#ff9b8a;
   --shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.35);
   --radius:14px;--radius-sm:10px;
@@ -13,13 +13,13 @@
 html{scroll-behavior:smooth}
 body,body .app{
   background:
-    radial-gradient(1100px 520px at 85% -10%,rgba(121,201,0,.14),transparent 60%),
-    radial-gradient(900px 600px at -10% 110%,rgba(29,74,66,.35),transparent 60%),
+    radial-gradient(1100px 520px at 85% -10%,rgba(121,201,0,.08),transparent 60%),
+    radial-gradient(900px 600px at -10% 110%,rgba(29,74,66,.20),transparent 60%),
     #070e0d!important;
 }
 /* contour rings, subtle, behind everything */
 body .app::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
   background:
     repeating-radial-gradient(circle at 92% -6%,transparent 0 46px,rgba(121,201,0,.05) 46px 47px,transparent 47px 92px),
     repeating-radial-gradient(circle at -6% 108%,transparent 0 54px,rgba(232,182,76,.04) 54px 55px,transparent 55px 108px);
@@ -27,12 +27,14 @@ body .app::before{
 body .top,body .shell,body .mobilebar{position:relative;z-index:1}
 /* header */
 body .app .top{
-  background:linear-gradient(180deg,rgba(21,34,23,.92),rgba(13,22,15,.88))!important;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(121,201,0,.25)!important;
+  background:linear-gradient(180deg,rgba(21,34,23,.97),rgba(13,22,15,.97))!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(121,201,0,.40)!important;
   box-shadow:0 6px 24px rgba(0,0,0,.35);
 }
-body .brand{letter-spacing:.01em}
+body .brand{letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+/* FISH-090: one fish only — Rio mascot replaces legacy lime logo */
+body .brand .ui68-logo{display:none!important}
 body .brand small{color:var(--gold)}
 .rio-mascot{width:40px;height:40px;flex:none;border-radius:12px;
   background:radial-gradient(circle at 30% 25%,#2a4a2e,#0d1a10 70%);
@@ -41,7 +43,9 @@ body .brand small{color:var(--gold)}
 .rio-mascot svg{width:30px;height:30px}
 body #fishos-release-global{background:linear-gradient(90deg,#79c900,#a8e63a)!important;color:#0a1405!important;font-weight:700}
 /* sidebar */
-body #side{background:linear-gradient(180deg,rgba(16,26,18,.7),rgba(7,14,13,.4))!important}
+body #side{background:linear-gradient(180deg,rgba(16,26,18,.96),rgba(7,14,13,.94))!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-right:1px solid rgba(121,201,0,.30)!important}
 body #side .nav{border-radius:10px;transition:background .15s ease,transform .15s ease,color .15s ease}
 body #side .nav:hover{transform:translateX(2px)}
 body #side .nav.active{
@@ -67,14 +71,14 @@ body #main .hero>*{position:relative;z-index:1}
 body #main .hero h1{font-size:44px;letter-spacing:-.01em;
   background:linear-gradient(92deg,#f4f9e8 20%,#d6ff7a 65%,#e8b64c);
   -webkit-background-clip:text;background-clip:text;color:transparent!important}
-body #main .hero p{color:#c3d4ae!important;max-width:62ch}
+body #main .hero p{color:#d3e2bd!important;max-width:62ch}
 body #main .hero .eyebrow{display:block!important;color:var(--gold)!important;
   font:600 11px 'Instrument Sans',system-ui;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
 /* cards & stats */
 body #main :is(.card,.door,.stat,.country,.linkitem,.empty,.flycard,.dashsection,.dashboard-next,.row,.f41-record),
 .ui68-card,.ui68-item,.ui68-pattern{
-  background:linear-gradient(180deg,rgba(24,40,26,.92),rgba(16,26,18,.94))!important;
-  border:1px solid rgba(121,201,0,.18)!important;border-radius:var(--radius)!important;
+  background:linear-gradient(180deg,rgba(24,40,26,.97),rgba(16,26,18,.98))!important;
+  border:1px solid rgba(121,201,0,.28)!important;border-radius:var(--radius)!important;
   box-shadow:var(--shadow-sm)!important;
   transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
@@ -119,7 +123,7 @@ body #main :is(.notice,.statusbar,.titlebar){border-radius:var(--radius-sm)!impo
 /* modal, mobile bar, scrollbars */
 body #fishModal>div,body .modalbox{border-radius:18px!important;box-shadow:var(--shadow)!important;
   border-color:rgba(121,201,0,.35)!important}
-body .mobilebar{background:rgba(13,22,15,.92)!important;backdrop-filter:blur(14px);
+body .mobilebar{background:rgba(13,22,15,.97)!important;backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(121,201,0,.30)!important}
 body .mobilebar button.active{color:var(--lime-hi)!important;text-shadow:0 0 12px rgba(121,201,0,.6)}
 *{scrollbar-width:thin;scrollbar-color:#3a5a2a transparent}

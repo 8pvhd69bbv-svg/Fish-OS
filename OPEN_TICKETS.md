@@ -10,7 +10,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 | FISH-034 | Integrated photo/video library, viewer and upload | Large | PARTIAL — V1.073 protects attached files during deletion; full media library remains planned |
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
-| FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; V1.0725 artwork, keyboard controls and viewport improvements; breeding/growth remains planned |
+| FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; PS2 pass Dec 18, 2026 (SW v13): 5 species (cutthroat/steelhead), XP/levels, pond growth+breeding, feeding AI, drag/jumps/wind, parallax/particles/day-cycle; awaiting owner review |
 | FISH-092 | Fish artwork asset library + Rio favicon | Large | IMPLEMENTED v1 Dec 18, 2026 on V1.0795 base (SW v7); awaiting owner review — not accepted. Registry for 195 species, Brown Trout (Rio) + Giant Trevally (owner-approved GT hub art, Dec 18) ready (2/195), resolver on species rows/detail, favicon/apple-touch embedded real Rio; home-screen icon still needs manual PNG upload; batches continue under this ticket |
 | FISH-091 | Duplicates major fix + signed-out read-only + app-feel (extends FISH-079) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v6); awaiting owner review — not accepted. Signed-out read-only (Option A), stable source IDs, dedupe-on-save/import merge, dedupe report tooling (cleanup of existing data still needs export + report review + owner approval), no pinch-zoom/glass-off/login-button app-feel fixes |
 | FISH-090 | Design revamp pass v1 (additive design layer, Rio mascot) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base; iPhone login-unreachable hotfix same day (safe-area/scroll fix, SW v4); glass-opacity + duplicate header fish fix same day (SW v5); awaiting owner review — not accepted |
@@ -129,7 +129,7 @@ Installable FishOS app (PWA first). Implemented locally Dec 18, 2026 on the V1.0
 
 ### FISH-039 — Stillwater fishing adventure, collection and growth
 
-The current Stillwater game is FISH-039. V1.0725 applies the supplied artwork direction, Wyatt, readable typography and keyboard controls. Existing fishing, quests, lodge service, collection and save behavior remain. Rare-fish breeding and growth are still planned. FISH-040 was removed at the owner’s request; it is not a separate game project.
+The current Stillwater game is FISH-039. V1.0725 applies the supplied artwork direction, Wyatt, readable typography and keyboard controls. Existing fishing, quests, lodge service, collection and save behavior remain. Dec 18, 2026 PS2 pass: 5 species, XP/levels, lodge-pond growth and pair breeding, feeding-window AI, splash spook, adjustable drag, jumping fish, daily wind, parallax/hatch particles/splash rings/day-cycle tint/vignette with frame-time perf guardrail; save migration from 3-species journal. Awaiting owner review; not accepted. FISH-040 was removed at the owner’s request; it is not a separate game project.
 
 ### FISH-056 — Back navigation
 

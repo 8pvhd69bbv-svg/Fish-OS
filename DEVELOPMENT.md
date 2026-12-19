@@ -1,3 +1,32 @@
+# Fish OS — FISH-039 Stillwater PS2 pass (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner: progress Stillwater substantially
+toward a PS2-level fishing game. Existing canvas game (cast/drift/bite/
+fight, 3 zones, quests, lodge dinner service, shop, journal, local save)
+extended in place, isolated module assets/stillwater-game.{html,js,css}:
+- Species 3 -> 5: Cutthroat trout (Alder Bend), Steelhead (Copper Gorge,
+  jumps, 110cm cap); journal/save migration pads old 3-species saves.
+- Progression: XP + levels/titles (First Cast -> Stillwater Legend),
+  level-up coin bonus, LV/XP in the ledger.
+- Collection/growth/breeding: released fish stock the lodge pond, grow
+  ~1.5cm/day to species cap, pairs may produce fry overnight; pond
+  shown in species journal.
+- Fish AI/fight: feeding windows (interest builds faster on the rise),
+  splash spook radius, adjustable drag ([ ] keys / Drag button) trading
+  tension vs progress, jumping species slack window, daily wind
+  affecting drift (shown in weather line).
+- Presentation: parallax pine row, hatch particles, splash/take rings,
+  dawn/dusk day-cycle tint, vignette. Mobile perf guardrail: particles
+  auto-skip when frame time degrades; fixed 960x540 canvas, no new
+  assets/network; save stays localStorage-only, separate from account.
+Controls: A/D wade, arrows/click aim, hold/release SPACE cast, Q/E or
+arrows depth, M mend, [ ] drag, 1-3 fly, 4-6 zone, J journal, H help,
+L lodge, P pause, touch: tap water to aim, hold action button.
+SW cache fishos-pwa-v13. Version stays V1.0795.
+Verification: 248 Node tests (243 + 5 scripts/test-stillwater-v39.mjs;
+existing 11 Stillwater tests still pass), 84 scripts parse, audit
+failures [], wrappers 24.
+
 # Fish OS — security review Dec 18, 2026 (complete, code+docs; no prod changes)
 
 Scope: auth/RLS/storage from code+docs, repo secrets scan, CSP/headers,

@@ -41,7 +41,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - FISH-036: warranty wizard — implemented Dec 18, 2026 (SW v10, personal gear), awaiting owner review.
 - FISH-038: installable PWA — implemented locally on V1.0795 Dec 18, 2026, awaiting owner review/publish.
 - FISH-037: friend-code sharing/messaging with permissions.
-- FISH-039: Stillwater collection/breeding/growth.
+- FISH-039: Stillwater — PS2 pass implemented Dec 18, 2026 (SW v13): 5 species, XP/levels, pond growth/breeding, AI/fight/presentation upgrades; awaiting owner review.
 
 **Other ongoing or awaiting acceptance:** FISH-011, 013, 015, 017, 021, 024, 025, 026, 029, 033, 035, 056, 063, 066, and 078–085. For precise implementation status, see `OPEN_TICKETS.md`; some are implemented or synthetically verified but **not owner-accepted**. Automatic market-listing valuations remain unfinished (FISH-082).
 

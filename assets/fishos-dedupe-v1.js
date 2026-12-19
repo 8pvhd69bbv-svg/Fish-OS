@@ -343,7 +343,7 @@
   }
 
   function paint() {
-    var ro = !signedIn();
+    var ro = !signedIn() && !(global.state && global.state.authRestoring);
     document.body.classList.toggle('fishos-readonly', ro);
     var main = document.getElementById('main');
     if (!main) return;

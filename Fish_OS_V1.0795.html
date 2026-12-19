@@ -758,7 +758,10 @@ function home(){return shell('Fish OS','Fishing command center.','<div class="em
       if(!window.supabase){if(++authSdkAttempts<12)setTimeout(initPrivateAuth,250);state.cloudStatus='SDK unavailable';render();return}
       if(!window.supabaseClient)window.supabaseClient=window.supabase.createClient(state.supabase.url,state.supabase.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
       const client=window.supabaseClient;
-      const acceptSession=(session)=>{
+      state.authRestoring=true;
+      const acceptSession=(session,event)=>{
+        if(event==='SIGNED_OUT'&&!window.__fishosExplicitSignOut&&state.profile.loggedIn&&client.auth.refreshSession){client.auth.refreshSession().then(r=>{const s2=r?.data?.session;if(s2)acceptSession(s2,'TOKEN_REFRESHED');else{state.authRestoring=false;acceptSession(null,'SIGNED_OUT_CONFIRMED')}}).catch(()=>{state.authRestoring=false});return}
+        state.authRestoring=false;
         if(initGeneration!==authInitGeneration||client!==window.supabaseClient)return;
         const changed=state.profile.userId!==(session?.user?.id||'');
         if(!selectPrivateAccount(session?.user))return;
@@ -769,13 +772,15 @@ function home(){return shell('Fish OS','Fishing command center.','<div class="em
           },0);
         }else{state.privateHydrated=true;state.cloudStatus='Ready — sign in';render()}
       };
+      window.fishosAcceptSession=(session)=>acceptSession(session,'RECOVERED');
       // Subscribe first; INITIAL_SESSION restores identity without a racing getSession result.
       privateAuthSubscription=client.auth.onAuthStateChange((event,session)=>{
-        if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED','USER_UPDATED','PASSWORD_RECOVERY'].includes(event))acceptSession(session);
+        if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED','USER_UPDATED','PASSWORD_RECOVERY'].includes(event))acceptSession(session,event);
       }).data.subscription;
     }catch(e){state.cloudStatus='Auth error';state.cloudError=e.message||String(e);topAuth();render()}
   }
   window.logoutSupabase=async function(){
+    window.__fishosExplicitSignOut=true;
     try{
       const client=window.supabaseClient;
       const result=client?await client.auth.signOut():{};
@@ -2154,4 +2159,5 @@ setTimeout(tools,60);
 <script src="assets/fishos-warranty-v1.js"></script>
 <script src="assets/fishos-shell-v1.js"></script>
 <script src="assets/fishos-pins-v1.js"></script>
+<script src="assets/fishos-auth-persist-v1.js"></script>
 </body></html>

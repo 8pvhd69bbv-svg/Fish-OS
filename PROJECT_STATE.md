@@ -88,3 +88,5 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - **2026-10-24:** Established central project state documentation and README separation. Documentation-only change; no new application features or tests claimed.
 
 - Dec 18, 2026: mobile drawer close button removed (owner); SW v16.
+
+- Dec 18, 2026: auth persistence fix, SW v17.

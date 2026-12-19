@@ -225,3 +225,5 @@ No tickets closed without owner acceptance. Salmon consolidation is a display pr
 Species Tracker rename now preserves case-insensitive caught references, notes and removal state. FISH-014 removes the duplicate release-identity wrapper and retains shared-dispatcher marking, including delayed startup. Both remain awaiting owner acceptance. The in-app ticket list now includes FISH-086–089; previously accepted FISH-032/058 move to history without changing their acceptance. Live photo persistence, actual iOS and second-account checks remain unverified.
 
 - Dec 18, 2026: drawer CLOSE MENU button removed per owner; FISH-093 remains awaiting owner review.
+
+- Dec 18, 2026: keep-signed-in fix shipped (SW v17), awaiting owner verification on device.

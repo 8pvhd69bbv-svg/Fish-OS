@@ -11,6 +11,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
 | FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; V1.0725 artwork, keyboard controls and viewport improvements; breeding/growth remains planned |
+| FISH-092 | Fish artwork asset library + Rio favicon | Large | IMPLEMENTED v1 Dec 18, 2026 on V1.0795 base (SW v7); awaiting owner review — not accepted. Registry for 195 species, Brown Trout (Rio) ready, resolver on species rows/detail, favicon/apple-touch embedded real Rio; home-screen icon still needs manual PNG upload; batches continue under this ticket |
 | FISH-091 | Duplicates major fix + signed-out read-only + app-feel (extends FISH-079) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v6); awaiting owner review — not accepted. Signed-out read-only (Option A), stable source IDs, dedupe-on-save/import merge, dedupe report tooling (cleanup of existing data still needs export + report review + owner approval), no pinch-zoom/glass-off/login-button app-feel fixes |
 | FISH-090 | Design revamp pass v1 (additive design layer, Rio mascot) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base; iPhone login-unreachable hotfix same day (safe-area/scroll fix, SW v4); glass-opacity + duplicate header fish fix same day (SW v5); awaiting owner review — not accepted |
 | FISH-067 | Fly recipes linked to material availability | Large | Planned from user vision |
@@ -163,6 +164,10 @@ The prior local candidate reused FISH-068–073. Those IDs remain assigned to th
 | FISH-085 | Cancel backup exports across account changes | Medium | Implemented; delayed-query regression tests pass |
 
 FISH-014 audit: removed conflicting cosmetic layers and superseded UI candidate; established one current design renderer and stylesheet. Current/historical static dependencies have no missing or unreferenced assets. The current inline renderer-wrapper count is reported in DEVELOPMENT.md; inherited wrappers remain; four designed pages now bypass that chain. Further consolidation must preserve existing account/import/backup/trip behavior through incremental tests.
+
+### FISH-092 — Fish artwork asset library + Rio favicon
+
+Owner Dec 18, 2026: build a library of fish artwork referenced throughout the site (species named → that species' asset on its card/page); update favicon to real Rio. Implemented v1 Dec 18, 2026, awaiting owner review: registry manifest for all 195 unique catalog species (assets/fish-art/registry.js + README plan/style guide), resolver decorating Species Tracker rows, species detail hero and [data-fish-art] surfaces, Brown Trout (Rio) ready as embedded WebP, 35 priority-1 species queued, proposed next batch of 12 in README. Favicon + apple-touch-icon embedded real Rio; home-screen PWA icon still needs owner's manual 4-PNG upload (see FISH-038). Related: FISH-033 icon pack, FISH-035 section photos. Only owner acceptance closes; artwork batches continue under this ticket until filled or reprioritized.
 
 ## Release practice
 

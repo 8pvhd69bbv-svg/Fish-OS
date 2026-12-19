@@ -7,7 +7,7 @@ Last documentation update: 2026-12-18 (Pacific time). This is the first-read han
 - **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
 - **Live app:** https://8pvhd69bbv-svg.github.io/Fish-OS/
 - **Entry files:** `index.html` and `Fish_OS_V1.0795.html`, documented as identical.
-- **Last reported tests:** 216 synthetic tests passing (204 + 12 FISH-091); FISH-090 design pass v1 implemented Dec 18, 2026 (+ login hotfix SW v4, glass/header fix SW v5) and FISH-091 duplicates/signed-out-read-only/app-feel implemented Dec 18, 2026 (SW v6), both awaiting owner review, 80 script syntax checks, dependency audit clean (see `DEVELOPMENT.md`).
+- **Last reported tests:** 222 synthetic tests passing (204 + 12 FISH-091 + 6 FISH-092); FISH-090 design pass v1 implemented Dec 18, 2026 (+ login hotfix SW v4, glass/header fix SW v5) and FISH-091 duplicates/signed-out-read-only/app-feel implemented Dec 18, 2026 (SW v6), FISH-092 fish artwork library v1 + Rio favicon implemented Dec 18, 2026 (SW v7), all awaiting owner review, 82 script syntax checks, dependency audit clean (see `DEVELOPMENT.md`).
 - **Owner acceptance:** No additional tickets accepted in V1.074.
 
 ## Source of truth

@@ -1,10 +1,10 @@
-/* Diagnostic chip + tap panel (V1.083): build/auth state always visible;
+/* Diagnostic chip + tap panel (V1.084): build/auth state always visible;
    tap chip for auth debug (last events, session expiry, stored-token
    present Y/N, last error). No tokens/secrets ever displayed. */
 (function (global) {
   'use strict';
-  var BUILD = 'V1.083';
-  var SW_BUILD = 'SW25'; // internal only: debug panel, not chip
+  var BUILD = 'V1.084';
+  var SW_BUILD = 'SW26'; // internal only: debug panel, not chip
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';
@@ -76,6 +76,15 @@
     }
   }
   function paint() {
+    /* Austin Dec 18: diagnostics on SIGN-IN page only; no chip
+       clutter in app interior. Desktop version pill unchanged. */
+    var onSignIn = global.state && global.state.page === 'account';
+    if (!onSignIn) {
+      var old = document.getElementById('fishos-diag');
+      if (old) old.remove();
+      open = false; paintPanel();
+      return;
+    }
     var el = document.getElementById('fishos-diag');
     if (!el) {
       el = document.createElement('button');

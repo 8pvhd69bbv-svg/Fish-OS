@@ -8,7 +8,7 @@ c.window = c; c.globalThis = c;
 vm.runInContext(fs.readFileSync(new URL('../assets/fishos-warranty-v1.js', import.meta.url), 'utf8'), c);
 const W = c.FishWarranty;
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.083.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.084.html', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const NOW = Date.UTC(2026, 11, 18);
 

@@ -372,3 +372,7 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Chip simplified to version only: FISH OS V1.083 · AUTH IN/OUT · APP.
   SW build (SW25) internal to debug panel.
 - Tests 276/276, check.mjs clean.
+
+## V1.084 (Dec 18, 2026)
+- Diagnostics chip on sign-in page only; removed from app interior.
+- Desktop version presentation unchanged. SW26 internal.

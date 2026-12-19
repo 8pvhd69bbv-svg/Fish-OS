@@ -11,7 +11,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
 | FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; V1.0725 artwork, keyboard controls and viewport improvements; breeding/growth remains planned |
-| FISH-090 | Design revamp pass v1 (additive design layer, Rio mascot) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base; awaiting owner review — not accepted |
+| FISH-090 | Design revamp pass v1 (additive design layer, Rio mascot) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base; iPhone login-unreachable hotfix same day (safe-area/scroll fix, SW v4); awaiting owner review — not accepted |
 | FISH-067 | Fly recipes linked to material availability | Large | Planned from user vision |
 | FISH-021 | Resource classification | Medium | PARTIAL |
 | FISH-024 | Persistent manually editable resource categories | Medium | IN PROGRESS |

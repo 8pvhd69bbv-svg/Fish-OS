@@ -135,3 +135,27 @@ body .mobilebar button.active{color:var(--lime-hi)!important;text-shadow:0 0 12p
   *{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
 }
+/* FISH-090 hotfix Dec 18, 2026 — iPhone login unreachable.
+   Cause: viewport-fit=cover + black-translucent status bar (FISH-038 PWA)
+   with no safe-area padding: in standalone mode the sticky header and the
+   top of the login card sat under the notch/status bar and could not be
+   scrolled into view. Fix is presentation-only. */
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body .app{min-height:100dvh}
+body .app .top{
+  height:auto!important;min-height:60px;
+  padding-top:env(safe-area-inset-top,0px)!important;
+}
+body #main .loginbox{margin:16px auto!important;max-width:min(480px,100%);
+  scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+body .mobilebar{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:799px){
+  html,body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  body #main{padding-top:14px!important;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+  body #main .hero{padding:16px 14px!important;margin-bottom:12px!important}
+  body #main .hero h1{font-size:28px}
+  body #main .loginbox{margin:8px auto 24px!important}
+  /* 16px inputs stop iOS focus-zoom, which traps the login form mid-scroll */
+  body #main :is(input,select,textarea){font-size:16px!important}
+}

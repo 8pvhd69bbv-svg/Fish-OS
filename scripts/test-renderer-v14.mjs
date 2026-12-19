@@ -7,9 +7,10 @@ import vm from 'node:vm';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const versioned = fs.readFileSync(new URL('../Fish_OS_V1.0795.html', import.meta.url), 'utf8');
 
-test('legacy inline render wrapper count drops 25 -> 24', () => {
-  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 24);
+test('legacy inline render wrapper count drops 25 -> 23 (sessions 1+2)', () => {
+  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 23);
   assert.match(html, /FISH-014 session 1/);
+  assert.match(html, /FISH-014 session 2/);
   assert.equal(html, versioned);
 });
 

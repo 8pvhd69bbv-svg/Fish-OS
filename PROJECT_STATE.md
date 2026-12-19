@@ -92,3 +92,5 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - Dec 18, 2026: auth persistence fix, SW v17.
 
 - Dec 18, 2026: nav tap fix, SW v18.
+
+- Dec 18, 2026: backend hardening SW v20 (GT crew): header Rio horizontal facing left; FISH-014 23 wrappers; FISH-009 country sources by source_id; FISH-030 harness ready, tester required; schema guard + backup round-trip. 267 tests. Awaiting owner review.

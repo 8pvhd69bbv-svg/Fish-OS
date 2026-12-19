@@ -6,7 +6,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 
 | Ticket | Feature | Size | Status |
 |---|---|---|---|
-| FISH-009 | Connect verified private research to country pages | Large | BLOCKED / NOT COMPLETE |
+| FISH-009 | Connect verified private research to country pages | Large | PARTIAL Dec 18, 2026 (SW v20, GT crew): country pages list owner sources resolved by stable source_id (FISH-091), text-match fallback flagged VERIFY, unresolved flagged; no research content invented; awaiting owner review — not accepted |
 | FISH-034 | Integrated photo/video library, viewer and upload | Large | PARTIAL — V1.073 protects attached files during deletion; full media library remains planned |
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
@@ -36,14 +36,14 @@ Largest to smallest within each group. Accepted work remains current for three p
 
 | Ticket | Feature | Size | Status |
 |---|---|---|---|
-| FISH-014 | Safely consolidate legacy renderers | Large | PARTIAL — current renderer isolated; new page hooks share one dispatcher; legacy inline chain remains (24 wrappers after Dec 18, 2026 session 1: signed-out notice wrapper consolidated onto shared dispatcher, zero visible change, SW v11; awaiting owner review) |
+| FISH-014 | Safely consolidate legacy renderers | Large | PARTIAL — current renderer isolated; new page hooks share one dispatcher; legacy inline chain remains (23 wrappers after Dec 18, 2026 sessions 1-2: signed-out notice + backup/export card wrappers consolidated onto shared dispatcher, zero visible change, SW v20; awaiting owner review) |
 | FISH-015 | Automatic current master and future updates | Large | Implemented; master/revision triggers and live snapshot/manifest parity rechecked October 25; awaiting acceptance |
 | FISH-017 | Historical record reconciliation | Large | Available historical sources reconciled; ambiguous source records retained; awaiting acceptance |
 | FISH-005 | Hosting portability | Medium | Public-only hosting bundle and migration runbook implemented; alternate-host sign-in verification pending |
 | FISH-013 | Account persistence | Medium | RLS and snapshot parity verified; isolation regressions pass; live two-account test remains FISH-030 |
 | FISH-026 | Recurring recovery checks | Medium | Automatic parity/download checks implemented; live snapshot and file-manifest parity rechecked October 25; offline recovery tests pass |
 | FISH-029 | Streamlined FishOS-branded login | Medium | Branded login, inline feedback, duplicate-submit guard, password visibility and keyboard submit implemented; live tester review pending |
-| FISH-030 | Invite and test second user safely | Medium | REQUIRES TESTER — only one account has saved data; second-user sign-in/upload/isolation verification remains |
+| FISH-030 | Invite and test second user safely | Medium | PREP DONE Dec 18, 2026 (SW v20): isolation harness (mock RLS partition tests) + live checklist in fishos-backend-v1.js; REQUIRES TESTER for live second-account sign-in/upload/isolation run |
 
 ## Recently accepted
 

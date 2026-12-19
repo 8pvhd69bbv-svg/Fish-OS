@@ -3,7 +3,7 @@
    Always-visible build + auth state so owner can report exactly. */
 (function (global) {
   'use strict';
-  var BUILD = 'SW19';
+  var BUILD = 'SW20';
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';

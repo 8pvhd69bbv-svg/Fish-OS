@@ -294,3 +294,5 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Dec 18, 2026: auth persistence fix — restoring flag suppresses signed-out UI, session recovery on visibility/focus/pageshow, spurious SIGNED_OUT recovery, explicit sign-out only. SW v17.
 
 - Dec 18, 2026: nav tap fix — drawer scrim moved inside shell stacking context (was intercepting nav taps); 48px nav targets; double-tap guard exempts interactive elements. SW v18.
+
+- Dec 18, 2026 (GT crew, SW v20): header Rio rotated -90deg (swims horizontal facing left, source art vertical); FISH-014 session 2 backup/export wrapper -> dispatcher (24->23); backend v1 asset: FISH-009 country sources by source_id + VERIFY fallback, FISH-030 isolation harness/checklist (live tester still required), JSON schema versioning/migration guard, backup export validate/round-trip integrity. 267 tests pass. Awaiting owner review; no prod schema/data changes.

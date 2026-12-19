@@ -1,4 +1,4 @@
-/* Dedicated private collections; retain existing hubs, Upload and record controls. */
+/* Dedicated collections; retain existing hubs, Upload and record controls. */
 (function(){
 'use strict';
 const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,7 +15,7 @@ function auth(){if(!state.profile?.loggedIn||!state.profile.userId||!state.priva
 function active(uid,t){return state.profile?.userId===uid&&epoch===t}
 function goButton(page,label){return '<button class="btn" data-v62-go="'+E(page)+'">'+E(label)+'</button>'}
 function notesPage(route){const [title,sub]=sections[route],notes=A(DATA.section_notes).filter(x=>x.section===route);return shell(title,sub,
- '<div class="toolbar">'+goButton(route==='tying-knowledge'?'fly-tying':'casting','BACK TO HUB')+goButton('resources','REFERENCE LINKS')+goButton('gear','GEAR')+'<button class="btn gold" id="v62-add-note">+ ADD NOTE</button></div><div class="grid g2">'+notes.map(n=>'<article class="card"><h3>'+E(n.title)+'</h3><p style="white-space:pre-wrap">'+E(n.body)+'</p><button class="btn" data-v62-note="'+E(n.id)+'">EDIT NOTE</button></article>').join('')+'</div>'+(!notes.length?'<div class="empty">No notes yet. Add a private note to start this collection.</div>':'')+
+ '<div class="toolbar">'+goButton(route==='tying-knowledge'?'fly-tying':'casting','BACK TO HUB')+goButton('resources','REFERENCE LINKS')+goButton('gear','GEAR')+'<button class="btn gold" id="v62-add-note">+ ADD NOTE</button></div><div class="grid g2">'+notes.map(n=>'<article class="card"><h3>'+E(n.title)+'</h3><p style="white-space:pre-wrap">'+E(n.body)+'</p><button class="btn" data-v62-note="'+E(n.id)+'">EDIT NOTE</button></article>').join('')+'</div>'+(!notes.length?'<div class="empty">No notes yet. Add a note to start this collection.</div>':'')+
  (route==='tying-knowledge'?'<div class="card"><h3>Saved pattern knowledge</h3>'+A(DATA.flies).filter(x=>x&&typeof x==='object'&&(x.notes||x.materials||x.recipe)).map(x=>'<details><summary>'+E(x.name||x.title||'Pattern')+'</summary><p style="white-space:pre-wrap">'+E([x.materials||x.recipe,x.notes].filter(Boolean).join('\n\n'))+'</p></details>').join('')+'</div>':''));}
 function editNote(id){
  try{auth()}catch(e){alert(e.message);return}
@@ -25,13 +25,13 @@ function editNote(id){
   if(!title)return;try{auth();if(state.profile.userId!==uid)throw Error('Account changed. Reopen this note.');DATA.section_notes=A(DATA.section_notes);const index=DATA.section_notes.findIndex(x=>x.id===n.id&&x.section===route),entry={...n,id:n.id||crypto.randomUUID(),section:route,title,body,updated_at:new Date().toISOString()};if(index<0)DATA.section_notes.push(entry);else DATA.section_notes[index]=entry;persistData();const saved=await syncCloud();if(state.profile.userId!==uid)return;if(!saved)throw Error(state.cloudError||'Cloud save failed; note remains in this session. Retry.');closeModal();render()}catch(e){const el=document.getElementById('v62-note-status');if(el)el.textContent=e.message}
  };
 }
-function photosPage(){return shell('Fly Photos / Best Of','Your private uploaded fly-photo collection.',
- '<div class="toolbar">'+goButton('fly-tying','FLY TYING')+'<button class="btn gold" id="v62-upload-photos">UPLOAD FLY PHOTOS</button><button class="btn" id="v62-refresh-photos">REFRESH</button></div><p>Choose Fly Photos on Upload. Existing files can be moved into this collection by editing their category in the private file catalog.</p><p id="v62-photo-status" role="status">Loading your collection…</p><div id="v62-photo-grid" class="grid g3"></div>');}
+function photosPage(){return shell('Fly Photos / Best Of','Your uploaded fly-photo collection.',
+ '<div class="toolbar">'+goButton('fly-tying','FLY TYING')+'<button class="btn gold" id="v62-upload-photos">UPLOAD FLY PHOTOS</button><button class="btn" id="v62-refresh-photos">REFRESH</button></div><p>Choose Fly Photos on Upload. Existing files can be moved into this collection by editing their category in the file catalog.</p><p id="v62-photo-status" role="status">Loading your collection…</p><div id="v62-photo-grid" class="grid g3"></div>');}
 async function loadPhotos(t){
  const status=document.getElementById('v62-photo-status'),grid=document.getElementById('v62-photo-grid');
  try{const {client,uid}=auth();let rows=[],offset=0;
   for(;;){const r=await client.from('fishos_files').select('id,bucket_id,path,original_name,mime_type,category,notes').eq('user_id',uid).eq('category','Fly Photos').order('created_at',{ascending:false}).range(offset,offset+199);if(r.error)throw r.error;if(!active(uid,t)||!grid.isConnected)return;rows.push(...(r.data||[]));if((r.data||[]).length<200)break;offset+=200}
-  status.textContent=rows.length?rows.length+' private files. Images load from your account.':'No fly photos yet. Upload your first photo using the button above.';
+  status.textContent=rows.length?rows.length+' files. Images load from your account.':'No fly photos yet. Upload your first photo using the button above.';
   for(const row of rows){if(!active(uid,t)||!grid.isConnected)return;const card=document.createElement('article');card.className='card';card.innerHTML='<h3>'+E(row.original_name)+'</h3><p>'+E(row.notes||'')+'</p>';grid.append(card);
    if(!/^image\/(jpeg|png|webp|gif|avif)$/i.test(row.mime_type||'')){card.insertAdjacentHTML('beforeend','<p>Preview unavailable for this format. Use Upload’s file catalog to open the original.</p>');continue}
    try{const r=await client.storage.from(row.bucket_id||'fishos-private').download(row.path);if(r.error)throw r.error;if(!active(uid,t)||!grid.isConnected)return;const url=URL.createObjectURL(r.data);photoUrls.push(url);const img=document.createElement('img');img.src=url;img.alt=row.original_name;img.loading='lazy';img.style.cssText='width:100%;max-height:300px;object-fit:contain';const link=document.createElement('a');link.href=url;link.download=row.original_name;link.className='btn';link.textContent='DOWNLOAD ORIGINAL';card.prepend(img);card.append(link)}catch(e){if(active(uid,t))card.insertAdjacentHTML('beforeend','<p>'+E('Photo unavailable: '+e.message)+'</p>')}
@@ -49,7 +49,7 @@ function researchControls(){
  const links=A(DATA.links).map(x=>typeof x==='string'?{title:x}:x).filter(Boolean),grid=bar.nextElementSibling;
  if(grid?.classList.contains('grid'))grid.innerHTML=links.filter(x=>researchCategory==='All'||categoryOf(x).toLowerCase()===researchCategory.toLowerCase()).map(x=>'<article class="card"><h3>'+E(x.title||x.name||x.url||'Resource')+'</h3><span class="tag">'+E(categoryOf(x))+'</span><p>'+E(x.notes||'')+'</p>'+(/^https?:\/\//i.test(x.url||'')?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+E(x.url)+'">OPEN SOURCE</a>':'')+'</article>').join('')||'<p class="muted">No saved links in this category.</p>';
 }
-// The Research bridge reads this filter before loading its private catalog.
+// The Research bridge reads this filter before loading its catalog.
 window.fishosResearchCategory62=()=>researchCategory;
 function tripFields(){
  const main=document.getElementById('main');if(!main)return;

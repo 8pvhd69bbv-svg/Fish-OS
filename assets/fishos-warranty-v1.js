@@ -2,7 +2,7 @@
    Austin's PERSONAL gear only -- separate from the Echo work warranty
    tool). Track product life, and when an issue arises: consult the
    stored policy, work the claim checklist, log the outcome.
-   Additive layer; items in private DATA.warranty_items (account-scoped
+   Additive layer; items in DATA.warranty_items (account-scoped
    via privatePayload/applyPrivate). NOTHING seeded: no invented gear,
    policies, terms or dates. Candidates can be drafted from existing
    inventory (DATA.rods / DATA.component_gear) for owner confirmation.

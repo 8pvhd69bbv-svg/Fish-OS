@@ -1,5 +1,5 @@
 /* FISH-067: fly recipes linked to material availability.
-   Additive layer. Recipes live in DATA.fly_recipes (private, account-scoped
+   Additive layer. Recipes live in DATA.fly_recipes (account-scoped
    via privatePayload/applyPrivate in index.html) and link to existing
    patterns (DATA.flies by name) and existing tying inventory
    (DATA.fly_tying_inventory + DATA.material_inventory). Nothing is seeded:
@@ -241,7 +241,12 @@
     var list = recipes();
     var pool = inventoryPool(global.DATA);
     var gaps = gapList(list, pool);
-    var body = '<div class="toolbar">' +
+    var signedIn = !!(global.state.profile && global.state.profile.loggedIn);
+    var body = (signedIn ? '' :
+      '<div class="notice" style="margin-bottom:12px"><b>Sign in to use recipes.</b> ' +
+      'Your recipes and tying inventory load with your account; signed out this page is read-only. ' +
+      '<button class="btn gold" type="button" onclick="go(\'account\')">SIGN IN</button></div>') +
+      '<div class="toolbar">' +
       '<button class="btn gold" id="fr-new" type="button">+ ADD RECIPE</button>' +
       '<button class="btn" onclick="go(\'fly-patterns\')">FLY PATTERNS</button>' +
       '<button class="btn" onclick="go(\'fly-inventory\')">TYING MATERIALS</button>' +
@@ -380,20 +385,56 @@
     return true;
   }
 
+  /* Discoverability (owner Dec 18, 2026: "67 — I don't see any
+     changes?"): the only entry was one small button appended to the
+     end of the first toolbar on three pages, with no nav item. Now:
+     a Fly Recipes item in the sidebar (menu -> Fly Recipes, 2 taps
+     from anywhere) plus a banner card at the TOP of Fly Patterns /
+     Fly Tying / Tying Materials (1 tap). Visible signed out too. */
   function after() {
     if (!global.state) return;
+    var side = document.getElementById('side');
+    if (side && !document.getElementById('fr-nav')) {
+      var buttons = side.querySelectorAll('button.nav');
+      var anchor = null;
+      buttons.forEach(function (b) {
+        var label = b.textContent.trim();
+        if (label === 'Fly Tying' || label === 'Fly Pattern Index') anchor = b;
+      });
+      var item = document.createElement('button');
+      item.id = 'fr-nav';
+      item.className = 'nav' + (global.state.page === 'fly-recipes' ? ' active' : '');
+      item.type = 'button';
+      item.innerHTML = '<span>Fly Recipes</span>';
+      item.onclick = function () { global.go('fly-recipes'); };
+      if (anchor && anchor.parentElement) anchor.parentElement.appendChild(item);
+      else side.appendChild(item);
+    }
     var main = document.getElementById('main');
     if (!main) return;
-    if (['fly-patterns', 'fly-tying', 'fly-inventory'].indexOf(global.state.page) >= 0 &&
+    if (['fly-patterns', 'fly-tying', 'fly-inventory', 'fly-materials',
+         'fly-tying-materials', 'fly-pattern-index'].indexOf(global.state.page) >= 0 &&
         !document.getElementById('fr-entry')) {
-      var bar = main.querySelector('.toolbar');
-      if (bar) {
-        var b = document.createElement('button');
-        b.id = 'fr-entry'; b.className = 'btn'; b.type = 'button';
-        b.textContent = 'RECIPES + MATERIAL CHECK';
-        b.onclick = function () { global.go('fly-recipes'); };
-        bar.appendChild(b);
-      }
+      var list = recipes();
+      var pool = inventoryPool(global.DATA);
+      var tieable = list.filter(function (r) {
+        return recipeAvailability(r, pool).tieable;
+      }).length;
+      var signedIn = !!(global.state.profile && global.state.profile.loggedIn);
+      var banner = document.createElement('section');
+      banner.id = 'fr-entry';
+      banner.className = 'card';
+      banner.style.cssText = 'margin:0 0 14px;border:1px solid rgba(232,182,76,.65)';
+      banner.innerHTML = '<div class="toolbar"><h3 style="margin:0">Fly Recipes + Material Check</h3>' +
+        '<button class="btn gold" id="fr-entry-btn" type="button" style="min-height:48px">' +
+        'OPEN RECIPES</button></div>' +
+        '<p class="muted small">' + (signedIn
+          ? list.length + ' recipes · ' + tieable + ' tieable now · each recipe checked ' +
+            'against your tying inventory (have / substitute / missing).'
+          : 'Sign in to load your recipes and tying inventory — signed out this is read-only.') +
+        '</p>';
+      main.prepend(banner);
+      document.getElementById('fr-entry-btn').onclick = function () { global.go('fly-recipes'); };
     }
   }
 

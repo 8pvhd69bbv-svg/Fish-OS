@@ -14,7 +14,7 @@
     span.className = 'rio-mascot';
     var img = document.createElement('img');
     img.alt = 'Rio the brown trout';
-    img.width = 40; img.height = 40;
+    img.width = 80; img.height = 40;
     img.onerror = function () { img.onerror = null; img.src = FALLBACK; };
     img.src = 'icons/icon-192.png';
     span.appendChild(img);

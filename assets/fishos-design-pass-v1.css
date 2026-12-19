@@ -36,7 +36,7 @@ body .brand{letter-spacing:.01em;display:flex;align-items:center;gap:10px}
 /* FISH-090: one fish only — Rio mascot replaces legacy lime logo */
 body .brand .ui68-logo{display:none!important}
 body .brand small{color:var(--gold)}
-.rio-mascot{width:40px;height:40px;flex:none;border-radius:12px;
+.rio-mascot{width:80px;height:40px;flex:none;border-radius:999px;overflow:hidden;
   background:radial-gradient(circle at 30% 25%,#2a4a2e,#0d1a10 70%);
   border:1px solid rgba(121,201,0,.45);display:grid;place-items:center;
   box-shadow:0 0 0 3px rgba(121,201,0,.12),var(--shadow-sm)}
@@ -132,7 +132,7 @@ body .mobilebar button.active{color:var(--lime-hi)!important;text-shadow:0 0 12p
 @media(max-width:799px){
   body #main .hero{padding:20px 16px!important;border-radius:16px!important}
   body #main .hero h1{font-size:34px}
-  .rio-mascot{width:34px;height:34px;border-radius:10px}
+  .rio-mascot{width:68px;height:34px;border-radius:999px}
   .rio-mascot svg{width:25px;height:25px}
 }
 @media(prefers-reduced-motion:reduce){

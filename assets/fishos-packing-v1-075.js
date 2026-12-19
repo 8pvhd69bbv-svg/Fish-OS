@@ -1,4 +1,4 @@
-/* Named private packing lists and protected completed-trip loadouts. */
+/* Named packing lists and protected completed-trip loadouts. */
 (function(){
 'use strict';
 const A=x=>Array.isArray(x)?x:[],E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),copy=x=>JSON.parse(JSON.stringify(x));

@@ -1,4 +1,4 @@
-/* V1.0725 partial browser refinements. No automatic deletion of private records. */
+/* V1.0725 partial browser refinements. No automatic deletion of records. */
 (()=>{'use strict';
 const A=x=>Array.isArray(x)?x:[],E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function tripTitle(t){return String(t.title||t.name||t.id||'Trip').replace(/\s*\d{4}-\d{2}-\d{2}(?:\s*[–—-]\s*(?:\d{4}-\d{2}-)?\d{2})?\s*$/,'').trim()||'Trip'}

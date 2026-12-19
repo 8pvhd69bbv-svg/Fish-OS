@@ -1,3 +1,54 @@
+# Fish OS — FISH-093 map pins + drawer/visibility/wording fixes (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner sent two pin files (Google Earth
+KML wishlist set; onX GPX personal set) and asked for both as
+toggleable layers on the main map, stored for his account only;
+drop "private/secret" wording (onX-style, login implies it); fix the
+mobile sidebar that would not close on tap-outside; FISH-067 was not
+visible to him ("I don't see any changes?").
+
+- Pins (assets/fishos-pins-v1.js): in-app importer for KML/KMZ/GPX/CSV
+  (content-sniffed, so .txt exports work), layer choice Personal /
+  Wishlist, counts preview + confirm before save, dedupe on import
+  (same set + coords rounded 5dp + normalized name), stable pin IDs.
+  Signed-in only; signed-out import is blocked with a sign-in prompt.
+  Storage: DATA.map_pins / DATA.map_tracks added to the existing
+  account payload (privatePayload/applyPrivate in index.html), so
+  RLS/account isolation/logout clearing apply unchanged; no schema
+  change. JSON size for both owner sets is well under 1 MB (tracks
+  simplified to <=200 points each; original point counts kept), far
+  inside the Supabase free-tier 500 MB database. No pin names/coords
+  in the repo or docs — owner imports his original files in-app.
+- Map layers on Maps + Locations: Personal Pins (gold) / Wishlist
+  Pins (blue) / Tracks (off by default) toggles with counts,
+  viewport filtering + grid clustering (<=500 markers drawn), pin
+  search, tap pin -> detail card (name, notes, layer, directions).
+- Parser validation against the owner's two files, locally, counts
+  only: KML 346 placemarks parsed (337 points + 9 area/line
+  centroids), 0 skipped, 0 duplicates; GPX 1,055 waypoints parsed,
+  0 skipped, 4 duplicates within file (1,051 new), 89 tracks/routes
+  (26,854 points simplified for storage). Re-import adds 0.
+- Sidebar drawer (assets/fishos-shell-v1.js): cause was an in-flow
+  block toggled by inline display with no scrim. Now a fixed drawer
+  under 800px: tap scrim / swipe left / CLOSE MENU / Escape /
+  picking a destination all close it; desktop collapse unchanged.
+- FISH-067 root cause: discoverability, not deploy/cache (SW
+  navigations are network-first; the recipes asset was new). The only
+  entry was one small button appended to the end of the first
+  toolbar on Fly Patterns/Tying/Materials, with no nav item. Now a
+  sidebar "Fly Recipes" item (2 taps from anywhere) plus a banner
+  card at the top of Fly Patterns/Tying/Materials (1 tap), visible
+  signed out with read-only explained; recipes page says the same.
+- Wording sweep: ~290 "private" UI labels removed across index.html
+  and loaded assets (neutral onX-style copy). Identifiers unchanged
+  (fishos-private bucket/format, privatePayload, private-research
+  section key) and security warnings ("service-role/secret key")
+  kept accurate. One test label updated (SAVE NOTES).
+SW cache fishos-pwa-v14. Version stays V1.0795.
+Verification: 258 Node tests (248 + 10 scripts/test-pins-v1.mjs),
+86 scripts parse. No live/browser or signed-in import test: owner
+imports his two files and reviews on device.
+
 # Fish OS — FISH-039 Stillwater PS2 pass (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner: progress Stillwater substantially
@@ -212,3 +263,5 @@ November 10, 2026 (Pacific). Owner acceptance remains pending.
 - In-app tickets include FISH-086–089. Previously accepted FISH-032/058 move to history under the existing retention policy; no pending ticket is closed.
 
 Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; dependency audit has no failures. Current HTML and Fish_OS_V1.0795.html match. Signed-out synthetic browser checks verify trip and journal title clicks and river controls. Live account photo persistence, actual iOS and second-account verification remain outstanding. No production private records or schema changed. Deployment results are recorded in local STATUS.md and HANDOFF.md.
+
+- Dec 18, 2026 owner feedback folded into FISH-093 push: header Rio badge horizontal pill crop; pins upload broad accept (*/*, iOS greys unknown .kml/.gpx) + big CHOOSE FILE button + visible input; SW v15.

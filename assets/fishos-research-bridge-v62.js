@@ -15,7 +15,7 @@ function wire(){
 document.querySelectorAll('#main [data-v60research-page]').forEach(el=>{const action=()=>go(el.dataset.v60researchPage);el.onclick=action;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}}});
 }
 window.fishos60OpenResearchFile=async function(id){
-const viewer=window.open('about:blank','_blank');if(viewer)viewer.document.body.textContent='Opening private research…';
+const viewer=window.open('about:blank','_blank');if(viewer)viewer.document.body.textContent='Opening research…';
 try{
  if(!state.profile?.loggedIn||!window.supabaseClient||!state.profile.userId)throw Error('Sign in first.');
  const c=window.supabaseClient,uid=state.profile.userId;
@@ -27,7 +27,7 @@ try{
  if(link.error)throw link.error;
  if(state.profile.userId!==uid)throw Error('Account changed. Reopen the file.');
  if(viewer)viewer.location.replace(link.data.signedUrl);else window.open(link.data.signedUrl,'_blank','noopener,noreferrer');
- }catch(error){if(viewer)viewer.document.body.textContent='Cannot open private research: '+(error.message||String(error));else alert(error.message||String(error))}
+ }catch(error){if(viewer)viewer.document.body.textContent='Cannot open research: '+(error.message||String(error));else alert(error.message||String(error))}
 };
 async function fetchResearch(t){
 const status=document.getElementById('v60research-status'),target=document.getElementById('v60research-list');if(!target)return;
@@ -49,7 +49,7 @@ function setUploadCategory(){
  }
  const main=document.getElementById('main');if(!main||main.querySelector('#v60uploadResearchBtn'))return;
  const category=main.querySelector('#f40category')||main.querySelector('#v34Category');if(!category)return;
- const quick=document.createElement('button');quick.id='v60uploadResearchBtn';quick.className='btn';quick.textContent='UPLOAD RESEARCH';quick.title='Select Research category for your next private upload';
+ const quick=document.createElement('button');quick.id='v60uploadResearchBtn';quick.className='btn';quick.textContent='UPLOAD RESEARCH';quick.title='Select Research category for your next upload';
  quick.onclick=()=>{const c=document.getElementById('f40category')||document.getElementById('v34Category');if(!c)return;c.value='Research';if(document.getElementById('f40mode')&&typeof window.fishos40Mode==='function')window.fishos40Mode('upload');const file=main.querySelector('#f40files')||main.querySelector('#fishos37Files');file?.scrollIntoView({behavior:'smooth',block:'center'});file?.focus();};
  const toolbar=category.closest('.card')?.querySelector('.toolbar');if(toolbar)toolbar.appendChild(quick);else category.after(quick);
 }

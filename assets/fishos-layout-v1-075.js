@@ -25,7 +25,7 @@
       const box = document.createElement('section');
       box.id = 'm64-tools';
       box.className = 'card';
-      box.innerHTML = '<h3>YOUR REFERENCE TOOLS</h3><div class="toolbar"><button class="btn" data-layout75-go="research-notes">IMPORTED PRIVATE RESEARCH NOTES</button><button class="btn" data-layout75-go="tickets">FULL TICKET CHECKLIST</button><a class="btn" href="https://github.com/8pvhd69bbv-svg/Fish-OS/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">PROJECT INSTRUCTIONS</a></div>';
+      box.innerHTML = '<h3>YOUR REFERENCE TOOLS</h3><div class="toolbar"><button class="btn" data-layout75-go="research-notes">IMPORTED RESEARCH NOTES</button><button class="btn" data-layout75-go="tickets">FULL TICKET CHECKLIST</button><a class="btn" href="https://github.com/8pvhd69bbv-svg/Fish-OS/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">PROJECT INSTRUCTIONS</a></div>';
       box.querySelectorAll('[data-layout75-go]').forEach(b => b.onclick = () => go(b.dataset.layout75Go));
       main.append(box);
     }

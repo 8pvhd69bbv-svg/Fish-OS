@@ -38,7 +38,7 @@ const structured=JSON.stringify(context.DATA.legacy_v21.fish_species_notes['Dog 
 api.detail('Dog Salmon');
 assert.ok(hosts['species79-notes'].children.some(c=>c.children.some(n=>n.tag==='pre'&&n.textContent.includes('Synthetic river'))));
 assert.equal(hosts['species79-notes'].querySelectorAll('textarea').length,1);
-hosts['species79-actions'].children.find(b=>b.textContent==='SAVE PRIVATE NOTES').onclick();
+hosts['species79-actions'].children.find(b=>b.textContent==='SAVE NOTES').onclick();
 assert.equal(JSON.stringify(context.DATA.legacy_v21.fish_species_notes['Dog Salmon']),structured);
 console.log('Structured species namecards survive modal saves');
 const caseRows=api.project({Trout:['Brown Trout','Rainbow Trout']},[{name:'brown trout',notes:'Synthetic lowercase card'}],['Brown trout','Rainbow trout']);

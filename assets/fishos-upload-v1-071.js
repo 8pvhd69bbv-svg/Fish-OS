@@ -24,7 +24,7 @@ function dropped(transfer){
 }
 function stage(files){
  const selected=documents(files),input=document.getElementById('f40files');
- if(!input||typeof window.fishos40Mode!=='function')throw Error('Private upload controls are unavailable. Reopen Upload and try again.');
+ if(!input||typeof window.fishos40Mode!=='function')throw Error('upload controls are unavailable. Reopen Upload and try again.');
  // Build a FileList before changing the mode or existing selection.
  const transfer=new DataTransfer();selected.forEach(file=>transfer.items.add(file));
  window.fishos40Mode('upload');input.files=transfer.files;

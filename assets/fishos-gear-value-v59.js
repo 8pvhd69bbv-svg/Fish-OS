@@ -1,4 +1,4 @@
-/* FishOS V59 inventory valuation fix: rod prices are index 8 in the 9-column private inventory. */
+/* FishOS V59 inventory valuation fix: rod prices are index 8 in the 9-column inventory. */
 (function(){
 const money=v=>{const n=Number(String(v??'').replace(/[$,]/g,''));return Number.isFinite(n)&&n>0?n:0};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

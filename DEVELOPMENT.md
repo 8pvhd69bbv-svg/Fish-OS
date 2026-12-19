@@ -1,3 +1,63 @@
+# Fish OS — security review Dec 18, 2026 (complete, code+docs; no prod changes)
+
+Scope: auth/RLS/storage from code+docs, repo secrets scan, CSP/headers,
+XSS, CDN integrity, SW cache safety, signed-out read-only, backup/export.
+No production data/schema/policy changed; live dashboard state not
+re-verified (items for owner below).
+
+FIXED (this commit, SW v12):
+- Content-Security-Policy meta added: default-src self; script/style
+  self + unsafe-inline (legacy inline handlers require it) + the two
+  CDNs; img https/data/blob (map tiles, signed photos, embedded art);
+  connect-src self + *.supabase.co (https/wss) + Nominatim + USGS +
+  weather.gov only; frame/worker/manifest self; object-src none;
+  base-uri/form-action self. Referrer-Policy strict-origin-when-cross-origin.
+- supabase-js CDN pinned @2 -> @2.120.1 exact (was floating major);
+  Leaflet already pinned 1.9.4.
+- scripts/test-security.mjs regression checks (5 tests).
+
+FINDINGS RANKED:
+1. MEDIUM (dashboard, owner): Supabase leaked-password protection still
+   disabled (advisor, Oct 25). Enable in Supabase Auth settings (Pro
+   plan feature). Also confirm: email confirmation on, MFA available,
+   auth redirect URLs limited to the Pages origin.
+2. MEDIUM (dashboard, owner): RLS/ownership policies + private Storage
+   bucket verified Oct 25 (4 tables, owner policies, private bucket,
+   master/revision triggers). Not re-verified live in this review;
+   FISH-030 second-account isolation test still outstanding. Re-run
+   Supabase advisors + FISH-030 before inviting anyone.
+3. LOW-MEDIUM: no SRI hashes on CDN scripts (Leaflet, supabase-js).
+   Exact-version pinning now in place; SRI hashes were not added
+   because they could not be verified byte-exact in this environment --
+   add integrity= from the CDN file hashes, or vendor the two files.
+4. LOW: GitHub Pages cannot set response headers, so no
+   X-Content-Type-Options / frame-ancestors / HSTS control; CSP meta
+   covers most, frame-ancestors is header-only (clickjacking risk low:
+   no sensitive one-click actions, auth is Supabase-hosted flow).
+   Alternate host (FISH-005) could add headers.
+5. LOW: session persists in localStorage (Supabase default). Any XSS
+   would expose it; mitigations: consistent esc()/E()/H() escaping
+   (281 uses; spot-audit found user fields escaped, incl. dashboard
+   trip meta), no eval/Function/document.write/javascript: URLs,
+   all target=_blank links rel=noopener, CSP now restricts exfil
+   connect-src. Import JSON (recipes/warranty/resources) is
+   owner-pasted only and field-whitelisted.
+6. INFO/OK: repo secrets scan clean (all files incl. historical
+   releases): no service-role JWT, sb_secret, private keys, AWS/GitHub
+   tokens, password literals. Only the Supabase publishable key is in
+   code (safe with RLS). Public DATA baseline contains no personal
+   records. SW caches same-origin shell/static only; cross-origin,
+   non-GET and auth/token/session paths bypass; navigations
+   network-first. Signed-out read-only enforced at persistData
+   (FISH-091) + syncCloud login/hydration guards + account-scoped
+   localStorage with guest in-memory map; legacy local copy export-only.
+   Backup/export is owner-initiated download; account-change
+   cancellation (FISH-085) in place. New fly_recipes/warranty_items
+   ride the same private payload/backup path.
+
+Verification: 243 Node tests (238 + 5 security), 84 scripts parse.
+Version stays V1.0795.
+
 # Fish OS — FISH-014 renderer consolidation session 1 (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner priority. ONE legacy wrapper

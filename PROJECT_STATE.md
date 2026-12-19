@@ -52,7 +52,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 ## Known verification gaps and risks
 - Live two-account tests and live photo/upload persistence checks are outstanding.
 - Alternate-host login is not verified.
-- Supabase advisor confirmed on Oct 25 that leaked-password protection remains disabled.
+- Supabase advisor confirmed on Oct 25 that leaked-password protection remains disabled. Security review Dec 18, 2026: CSP/referrer meta + supabase-js pin fixed in code (SW v12); dashboard items (leaked-password, advisors re-run, FISH-030) remain owner actions — see DEVELOPMENT.md.
 - Legacy renderer wrappers remain; wholesale removal risks breaking editors, account, backups/import and trips.
 - Resource categorization needs persistent manual control and verification; some geographical sources and pins are uncertain.
 - A source reference, estimate or planned trip is not a confirmed catch, visit, or precise fishing coordinate.

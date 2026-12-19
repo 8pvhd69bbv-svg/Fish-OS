@@ -13,6 +13,7 @@ assert.equal(manifest.start_url, './');
 assert.equal(manifest.scope, './');
 assert.ok(manifest.icons.some((i) => i.sizes === '192x192'));
 assert.ok(manifest.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'));
+assert.ok(manifest.icons.some((i) => i.src === 'icons/fish.svg' && i.purpose === 'any'), 'SVG icon fallback until PNGs upload');
 for (const icon of manifest.icons) {
   assert.ok(existsSync(new URL(icon.src, root)), 'missing icon ' + icon.src);
 }
@@ -22,6 +23,8 @@ assert.match(sw, /req\.method !== 'GET'/, 'non-GET must bypass cache');
 assert.match(sw, /url\.origin !== self\.location\.origin/, 'cross-origin (Supabase) must bypass cache');
 assert.doesNotMatch(sw, /supabase\.co/, 'service worker must not reference Supabase hosts');
 assert.match(sw, /req\.mode === 'navigate'/, 'navigations network-first');
+assert.match(sw, /Promise\.allSettled\(SHELL\.map/, 'precache must be resilient to missing assets');
+assert.doesNotMatch(sw, /cache\.addAll/, 'addAll would fail install on a missing icon');
 assert.match(sw, /skipWaiting/);
 assert.match(sw, /clients\.claim/);
 

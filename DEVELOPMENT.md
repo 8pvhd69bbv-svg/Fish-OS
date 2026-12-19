@@ -1,11 +1,11 @@
-# Fish OS — FISH-038 PWA (local, unpublished)
+# Fish OS — FISH-038 PWA (published, icons pending)
 
-December 18, 2026 (Pacific). Owner acceptance remains pending; nothing pushed.
+December 18, 2026 (Pacific). Owner acceptance remains pending. Text files pushed to main (317e6db); the 4 PNG icons could not be pushed through the connector (UTF-8 only) and remain a manual upload via the GitHub web UI into icons/: icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png. Until then the service worker precaches shell files individually (missing PNGs never fail install) and the manifest falls back to icons/fish.svg.
 
 - FISH-038 installable PWA implemented on the V1.0795 base: manifest.webmanifest (standalone, relative start_url/scope for GitHub Pages /Fish-OS/), sw.js, PNG icons rendered from existing icons/fish.svg geometry, assets/fishos-pwa-v1-0795.js (service worker registration + beforeinstallprompt install button, existing styling, no emoji), manifest/apple meta tags in index.html and Fish_OS_V1.0795.html (kept byte-identical).
 - Service worker safety contract: only same-origin GET app shell/static assets cached; navigations network-first with cached-shell offline fallback; Supabase and all cross-origin requests, non-GET writes, and auth/token/session paths bypass cache entirely. Offline is shell-only by design.
 - scripts/preview.mjs and scripts/package-site.mjs serve/bundle manifest, sw.js and PNG icons. New scripts/test-pwa.mjs covers the safety contract.
-- Verification: 204 Node tests pass with --test-isolation=none (203 prior + PWA); 78 scripts parse, 0 issues; dependency audit failures: []; preview smoke 200 for shell, manifest (application/manifest+json), sw.js, icons and PWA script. No live sign-in, iOS install, or owner approval claimed. Publishing requires owner go-ahead and GitHub push; verify Pages deployment and on-device install afterward.
+- Verification: 204 Node tests pass with --test-isolation=none (203 prior + PWA); 78 scripts parse, 0 issues; dependency audit failures: []; preview smoke 200 for shell, manifest (application/manifest+json), sw.js, icons and PWA script. No live sign-in, iOS install, or owner approval claimed. Verify Pages deployment and on-device install after the PNG upload.
 
 # Fish OS V1.0795 — follow-up fixes
 

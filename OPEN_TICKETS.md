@@ -9,7 +9,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 | FISH-009 | Connect verified private research to country pages | Large | BLOCKED / NOT COMPLETE |
 | FISH-034 | Integrated photo/video library, viewer and upload | Large | PARTIAL — V1.073 protects attached files during deletion; full media library remains planned |
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
-| FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED locally on V1.0795 base Dec 18, 2026; awaiting owner review — not published, not accepted |
+| FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
 | FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; V1.0725 artwork, keyboard controls and viewport improvements; breeding/growth remains planned |
 | FISH-067 | Fly recipes linked to material availability | Large | Planned from user vision |
 | FISH-021 | Resource classification | Medium | PARTIAL |
@@ -122,7 +122,7 @@ Friend-code invites, messaging, permission-controlled sharing. Preserve current 
 
 ### FISH-038 — Installable FishOS app (PWA first)
 
-Installable FishOS app (PWA first). Implemented locally Dec 18, 2026 on the V1.0795 base (rebased from an initial V1.0725 build): manifest.webmanifest, sw.js, icons rendered from existing icons/fish.svg, assets/fishos-pwa-v1-0795.js install handling. Service worker caches only same-origin GET app shell/static assets; Supabase, cross-origin, non-GET and auth paths bypass cache entirely — no private/authenticated response is stored. Offline is shell-only; data/auth need network. Awaiting owner review and publish decision; verify install, sign-in and cloud persistence on device before marking accepted.
+Installable FishOS app (PWA first). Implemented locally Dec 18, 2026 on the V1.0795 base (rebased from an initial V1.0725 build): manifest.webmanifest, sw.js, icons rendered from existing icons/fish.svg, assets/fishos-pwa-v1-0795.js install handling. Service worker caches only same-origin GET app shell/static assets; Supabase, cross-origin, non-GET and auth paths bypass cache entirely — no private/authenticated response is stored. Offline is shell-only; data/auth need network. Published Dec 18, 2026 except 4 PNG icons (connector is UTF-8 only; manual upload via GitHub web UI into icons/ remains). Service worker precache is resilient to the missing PNGs and manifest includes icons/fish.svg fallback. Awaiting owner review; verify install, sign-in and cloud persistence on device before marking accepted.
 
 ### FISH-039 — Stillwater fishing adventure, collection and growth
 

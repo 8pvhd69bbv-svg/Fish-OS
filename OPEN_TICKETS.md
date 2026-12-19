@@ -19,7 +19,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 | FISH-024 | Persistent manually editable resource categories | Medium | IN PROGRESS |
 | FISH-033 | Improve/install consistent fish, rod, map icon pack | Medium | V1.074 supplied icon-sheet artwork throughout sidebar and brown trout favicon; owner review pending |
 | FISH-035 | Selectable section photos, photography portfolio and fly-tying photos | Medium | Photo selection implemented; V1.073 deletion checks local/cloud attachments; live photo test pending |
-| FISH-036 | Gear warranty wizard | Medium | NEW |
+| FISH-036 | Gear warranty wizard | Medium | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v10); awaiting owner review — not accepted. Personal gear only; product-life/expiry countdown, deadline alerts, issue->policy->checklist->outcome flow, inventory drafts, JSON import/export, nothing seeded. Rio-held gear import = approval-gated proposal in DEVELOPMENT.md |
 | FISH-056 | Back navigation | Medium | Fixed newer-route Back history; regression checks pass; owner review pending |
 | FISH-063 | Journal-linked editable catches | Medium | Implemented — automatic reported catches; editable in Tracking |
 | FISH-066 | Private research note organization | Medium | Mixed source notes reorganized privately; original text retained; ambiguous Oregon pins pending |

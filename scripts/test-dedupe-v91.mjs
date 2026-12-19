@@ -186,7 +186,7 @@ test('app-feel wiring: viewport lock, CSS rules, login layout math, banner text'
   assert.match(js, /Signed out — read-only\. Sign in to edit\./);
   assert.match(js, /gesturestart/);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /fishos-pwa-v[6-9]/);
+  assert.match(sw, /fishos-pwa-v\d+/);
   assert.match(sw, /fishos-dedupe-v1\.js/);
   assert.match(sw, /fishos-app-feel-v1\.css/);
 });

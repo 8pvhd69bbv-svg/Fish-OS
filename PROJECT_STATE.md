@@ -38,7 +38,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - FISH-009: verified private research integration (blocked pending source verification).
 - FISH-034: integrated media library.
 - FISH-067: fly recipes/material availability — implemented Dec 18, 2026 (SW v9), awaiting owner review.
-- FISH-036: warranty wizard.
+- FISH-036: warranty wizard — implemented Dec 18, 2026 (SW v10, personal gear), awaiting owner review.
 - FISH-038: installable PWA — implemented locally on V1.0795 Dec 18, 2026, awaiting owner review/publish.
 - FISH-037: friend-code sharing/messaging with permissions.
 - FISH-039: Stillwater collection/breeding/growth.

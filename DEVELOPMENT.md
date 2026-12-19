@@ -1,3 +1,26 @@
+# Fish OS — FISH-036 personal gear warranty wizard (awaiting owner review)
+
+December 18, 2026 (Pacific). Owner: FISH-036 yes — personal gear warranty
+(track product life, issue arises, consult website, problem solved);
+separate from the Echo Rod Break work tool. Additive layer
+assets/fishos-warranty-v1.js, route warranty (entry GEAR WARRANTY with
+alert count on Gear Health / Gear / Inventory). Items in private
+DATA.warranty_items (payload keys added with FISH-067). Product-life
+tracking: purchase date + age, warranty years or exact end date or
+lifetime, expiry countdown (active/expiring <=90d/expired/unknown),
+deadline alerts surface. Issue flow: REPORT ISSUE -> stored policy notes
++ brand warranty page link (https only) -> claim checklist (proof,
+photos, policy consulted, contacted, shipped, outcome) -> status +
+outcome/follow-up log, claim history kept. Draft candidates from
+existing rods/component_gear carry only fields already present.
+JSON import/export. NOTHING seeded: no invented gear/policies/terms.
+PROPOSAL (approval-gated, docs only): Rio-held gear records (buy list /
+pro-form purchases) could be imported as warranty candidates for owner
+confirmation item-by-item; not done, needs explicit owner go.
+SW cache fishos-pwa-v10. Version stays V1.0795.
+Verification: 236 Node tests (230 + 6 scripts/test-warranty-v36.mjs),
+84 scripts parse.
+
 # Fish OS — FISH-067 fly recipes linked to material availability (awaiting owner review)
 
 December 18, 2026 (Pacific). Owner: "067 I need to" / GO. Additive layer

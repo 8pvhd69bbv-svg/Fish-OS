@@ -1,3 +1,48 @@
+# Fish OS — V1.08 release (Dec 18, 2026)
+
+**NEW VERSION RULE (Austin, Dec 18, 2026): every live push bumps the
+version.** Live build = new version, like games/apps. Patch bumps per
+push (V1.081, V1.082, ...); minor bump for feature batches at
+Rio/Austin call. This replaces the old acceptance-gates-version
+handoff rule. Ticket closure still requires Austin's acceptance —
+version now tracks live builds, acceptance tracks tickets.
+index.html and the current versioned HTML stay byte-identical;
+archive keeps oldest + 10 previous + current (V1.0795 archived
+unchanged as Fish_OS_V1.0795.html; Fish_OS_V1.08.html is current).
+
+## V1.08 release notes — Dec 18, 2026 stack
+- FISH-038 installable PWA: manifest, service worker (network-first
+  assets, forced updates), offline shell, safe-area login fix,
+  app-feel (zoom lock, no rubber-band), diagnostic chip
+  (build/auth/mode, tap for auth debug panel).
+- FISH-090 design revamp: deep green-black/lime/gold system, solid
+  readable panels, Rio brown-trout mascot (real rendering, header
+  horizontal facing left), sidebar drawer tap-outside close.
+- FISH-091 duplicates major fix: signed-out read-only (Option A),
+  stable source IDs for links/fishing info, dedupe on save/import,
+  dedupe report tooling.
+- FISH-092 fish artwork library v1: 195-species registry, Brown
+  Trout (Rio) + Giant Trevally ready, resolver on species
+  rows/detail, Rio favicon.
+- FISH-067 fly recipes vs material availability: have/out/
+  substitute/missing, tieable-now, gap list.
+- FISH-036 personal gear warranty: product life, expiry countdown,
+  issue -> policy -> claim checklist -> outcome log.
+- FISH-093 map pins: Personal/Wishlist layers, KML/KMZ/GPX/CSV
+  import with dedupe, clustering/search/detail; private-wording
+  sweep (onX-style).
+- Auth: keep-signed-in recovery, single-flight refresh (anti
+  token-reuse revocation), forgot-password flow, sign-in session
+  verification + visible errors.
+- FISH-039 Stillwater PS2 pass: 5 species, XP/levels, pond
+  growth/breeding, drag/wind/day-cycle.
+- Security: CSP + referrer policy, supabase-js pinned, secrets
+  scan clean; dashboard items remain Austin's (leaked-password
+  toggle, FISH-030 live tester).
+- FISH-014 legacy consolidation sessions 1-2: 25 -> 23 wrappers.
+- FISH-009 country pages list owner sources by stable source_id.
+All tickets awaiting owner review; none closed by this release.
+
 # Fish OS — SW v19 stale-build fix (awaiting owner review)
 
 December 18, 2026 (Pacific), late. Owner: "Still the same app issues"

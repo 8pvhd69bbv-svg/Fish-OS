@@ -1,5 +1,7 @@
 # Fish OS — Work Checklist
 
+Version rule (Austin, Dec 18, 2026): every live push bumps version (V1.08 cut Dec 18; patch per push after). Tickets below remain awaiting owner review — version tracks live builds, acceptance closes tickets.
+
 Largest to smallest within each group. Accepted work remains current for three published releases, then moves to [ticket history](TICKET_HISTORY.md). Descriptions explain the expected behavior and verification limits.
 
 ## Pending

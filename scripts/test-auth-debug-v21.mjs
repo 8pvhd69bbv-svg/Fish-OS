@@ -62,11 +62,11 @@ test('forgot password + reset redirect + recovery prompt wired', () => {
   assert.match(html, /redirectTo=location\.origin\+location\.pathname/);
   assert.match(html, /PASSWORD_RECOVERY/);
   assert.match(html, /sign-in-result/);
-  assert.equal(html, read('Fish_OS_V1.0795.html'));
+  assert.equal(html, read('Fish_OS_V1.08.html'));
 });
 
 test('diag SW21, stored-token check, no token values in panel code', () => {
-  assert.equal(diag.BUILD, 'SW21');
+  assert.equal(diag.BUILD, 'V1.08 SW22');
   const fake = { length: 1, key: () => 'sb-x-auth-token', getItem: () => '{"a":1}' };
   assert.equal(diag.storedTokenPresent(fake), true);
   assert.equal(diag.storedTokenPresent(null), false);
@@ -76,5 +76,5 @@ test('diag SW21, stored-token check, no token values in panel code', () => {
   assert.ok(!/\.stopAutoRefresh\s*\(/.test(persist),
     'no manual stopAutoRefresh');
   assert.match(persist, /inFlight/);
-  assert.match(read('sw.js'), /fishos-pwa-v21/);
+  assert.match(read('sw.js'), /fishos-pwa-v22/);
 });

@@ -227,3 +227,5 @@ Species Tracker rename now preserves case-insensitive caught references, notes a
 - Dec 18, 2026: drawer CLOSE MENU button removed per owner; FISH-093 remains awaiting owner review.
 
 - Dec 18, 2026: keep-signed-in fix shipped (SW v17), awaiting owner verification on device.
+
+- Dec 18, 2026: left-menu nav clicks fixed (scrim stacking), SW v18, awaiting owner verification.

@@ -90,3 +90,5 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - Dec 18, 2026: mobile drawer close button removed (owner); SW v16.
 
 - Dec 18, 2026: auth persistence fix, SW v17.
+
+- Dec 18, 2026: nav tap fix, SW v18.

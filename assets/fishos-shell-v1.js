@@ -40,17 +40,20 @@
       'transition:opacity .22s ease}' +
       'body.side-open #side-scrim{opacity:1;pointer-events:auto}' +
       'body.side-open{overflow:hidden}' +
+      'body #side button.nav{min-height:48px;pointer-events:auto;touch-action:manipulation}' +
       '}';
     document.head.appendChild(st);
   }
 
   function scrim() {
     var el = document.getElementById('side-scrim');
+    var shell = document.getElementById('shell');
+    if (el && shell && el.parentElement !== shell) shell.appendChild(el);
     if (!el) {
       el = document.createElement('div');
       el.id = 'side-scrim';
       el.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(el);
+      (document.getElementById('shell') || document.body).appendChild(el);
       el.addEventListener('click', closeDrawer);
       el.addEventListener('touchend', function (e) { e.preventDefault(); closeDrawer(); },
         { passive: false });

@@ -269,3 +269,5 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Dec 18, 2026 (owner): removed CLOSE MENU button from mobile drawer; tap-outside/swipe/Escape/destination still close. SW v16.
 
 - Dec 18, 2026: auth persistence fix — restoring flag suppresses signed-out UI, session recovery on visibility/focus/pageshow, spurious SIGNED_OUT recovery, explicit sign-out only. SW v17.
+
+- Dec 18, 2026: nav tap fix — drawer scrim moved inside shell stacking context (was intercepting nav taps); 48px nav targets; double-tap guard exempts interactive elements. SW v18.

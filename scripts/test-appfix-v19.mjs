@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 const sw = read('sw.js');
-assert.match(sw, /fishos-pwa-v20/);
+assert.match(sw, /fishos-pwa-v21/);
 assert.match(sw, /NETWORK-FIRST \(v19\)/);
 assert.ok(!/return hit \|\| network/.test(sw), 'no cache-first asset return');
 assert.match(sw, /fishos-diag-v1\.js/);
@@ -22,7 +22,7 @@ assert.match(pwa, /controllerchange/);
 const html = read('index.html');
 for (const a of ['fishos-pwa-v1-0795.js', 'fishos-dedupe-v1.js',
   'fishos-shell-v1.js', 'fishos-auth-persist-v1.js', 'fishos-diag-v1.js']) {
-  assert.ok(html.includes(`assets/${a}?v=20`), a + ' cache-busted');
+  assert.ok(html.includes(`assets/${a}?v=21`), a + ' cache-busted');
 }
 assert.equal(html, read('Fish_OS_V1.0795.html'), 'index identical to versioned');
 
@@ -45,7 +45,7 @@ assert.equal(auth.shouldRefreshStored(true, null, true), false);
 assert.equal(auth.shouldRefreshStored(false, { user: {} }, true), false);
 
 const diag = require('../assets/fishos-diag-v1.js');
-assert.equal(diag.BUILD, 'SW20');
+assert.equal(diag.BUILD, 'SW21');
 assert.equal(diag.authLabel({ profile: { loggedIn: true } }), 'AUTH IN');
 assert.equal(diag.authLabel({ profile: { loggedIn: false } }), 'AUTH OUT');
 assert.equal(diag.authLabel({ authRestoring: true }), 'AUTH RESTORING');

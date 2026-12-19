@@ -6,7 +6,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 
 | Ticket | Feature | Size | Status |
 |---|---|---|---|
-| FISH-009 | Connect verified private research to country pages | Large | PARTIAL Dec 18, 2026 (SW v20, GT crew): country pages list owner sources resolved by stable source_id (FISH-091), text-match fallback flagged VERIFY, unresolved flagged; no research content invented; awaiting owner review — not accepted |
+| FISH-009 | Connect verified private research to country pages | Large | PARTIAL Dec 18, 2026 (SW v21, Steelhead auth debug; SW v20, GT crew): country pages list owner sources resolved by stable source_id (FISH-091), text-match fallback flagged VERIFY, unresolved flagged; no research content invented; awaiting owner review — not accepted |
 | FISH-034 | Integrated photo/video library, viewer and upload | Large | PARTIAL — V1.073 protects attached files during deletion; full media library remains planned |
 | FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
@@ -229,3 +229,4 @@ Species Tracker rename now preserves case-insensitive caught references, notes a
 - Dec 18, 2026: keep-signed-in fix shipped (SW v17), awaiting owner verification on device.
 
 - Dec 18, 2026: left-menu nav clicks fixed (scrim stacking), SW v18, awaiting owner verification.
+- Dec 18, 2026: SW v21 auth debug (Steelhead) — single-flight recovery/refresh cooldown, forgot-password flow, tap-chip auth debug panel; awaiting owner review, not accepted.

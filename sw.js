@@ -1,0 +1,73 @@
+// Fish OS service worker (FISH-038).
+// Safety contract: NEVER cache authenticated/private data. Only same-origin
+// GET requests for the public app shell and static assets are cached.
+// Supabase (auth, database, storage) and every other cross-origin request
+// go straight to the network, untouched. Non-GET requests are never handled.
+const CACHE = 'fishos-pwa-v1';
+const SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/fish.svg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return; // writes always hit the network
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // Supabase/CDN/tiles: network only, never cached
+  if (/auth|token|session/i.test(url.pathname)) return; // belt and braces
+
+  // Page navigations: network-first so updates land immediately,
+  // cached shell only as an offline fallback.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // Same-origin static assets (assets/, icons/, manifest): cache-first,
+  // refreshed in the background. Versioned asset filenames make this safe.
+  if (/\/(assets|icons)\//.test(url.pathname) || url.pathname.endsWith('.webmanifest')) {
+    event.respondWith(
+      caches.match(req).then((hit) => {
+        const network = fetch(req).then((res) => {
+          if (res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        }).catch(() => hit);
+        return hit || network;
+      })
+    );
+  }
+  // Anything else same-origin: default network behavior.
+});

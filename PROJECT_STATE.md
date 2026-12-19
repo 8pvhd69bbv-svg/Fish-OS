@@ -1,13 +1,13 @@
 # FISH OS — Project State
 
-Last documentation update: 2026-11-10 (Pacific time). This is the first-read handoff for new development chats. See DEVELOPMENT.md for current verification and limits.
+Last documentation update: 2026-12-18 (Pacific time). This is the first-read handoff for new development chats. See DEVELOPMENT.md for current verification and limits.
 
 ## Current state
 - **Release:** V1.0795 (workspace refinements; ticket acceptance remains separate).
 - **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
 - **Live app:** https://8pvhd69bbv-svg.github.io/Fish-OS/
 - **Entry files:** `index.html` and `Fish_OS_V1.0795.html`, documented as identical.
-- **Last reported tests:** 203 synthetic tests passing, 77 script syntax checks, dependency audit and signed-out desktop/mobile browser checks (see `DEVELOPMENT.md`).
+- **Last reported tests:** 204 synthetic tests passing (203 + FISH-038 PWA, local unpublished), 78 script syntax checks, dependency audit clean (see `DEVELOPMENT.md`).
 - **Owner acceptance:** No additional tickets accepted in V1.074.
 
 ## Source of truth
@@ -39,7 +39,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - FISH-034: integrated media library.
 - FISH-067: fly recipes/material availability.
 - FISH-036: warranty wizard.
-- FISH-038: installable PWA.
+- FISH-038: installable PWA — implemented locally on V1.0795 Dec 18, 2026, awaiting owner review/publish.
 - FISH-037: friend-code sharing/messaging with permissions.
 - FISH-039: Stillwater collection/breeding/growth.
 

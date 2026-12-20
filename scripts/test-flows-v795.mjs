@@ -60,3 +60,19 @@ test('adding to the shared station catalog preserves all selected panels',()=>{
  assert.equal(ctx.saves,1);
  assert.ok(!source.includes('Show in panel'));
 });
+
+test('account snapshot retains nondefault local selections when adding a station',()=>{
+ const {ctx,flows,owner}=fixture(), picks=['14103000','14137000','14091500'];
+ ctx.fishStorage.setItem('fishos_flow_stations',JSON.stringify(picks));
+ flows.addStation({id:'01234567',name:'New gauge'},owner);
+ const fresh=fixture();fresh.ctx.DATA=JSON.parse(JSON.stringify(ctx.DATA));
+ assert.deepEqual(Array.from(fresh.flows.settings()),picks);
+ assert.equal(ctx.saves,1);
+});
+test('parallel chart requests share downloads until complete and retry after errors',async()=>{
+ const {ctx,flows}=fixture();let calls=0;
+ Object.assign(ctx,{AbortController,setTimeout,clearTimeout,fetch:async()=>({ok:++calls!==2,status:503,json:async()=>({features:[]})})});
+ const get=()=>flows.iosFix.readings('12345678','https://example.invalid/river');
+ await Promise.all([get(),get(),get()]);assert.equal(calls,1);
+ await assert.rejects(get(),/503/);await get();assert.equal(calls,3);
+});

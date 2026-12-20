@@ -96,6 +96,19 @@ function plot(canvas,series){
  ctx.fillStyle='#506e63';ctx.font='11px sans-serif';ctx.fillText(Math.round(hi).toLocaleString(),2,15);ctx.fillText(Math.round(lo).toLocaleString(),2,h-8);
  ctx.beginPath();series.forEach((x,j)=>{const px=35+(w-44)*(x.time-t0)/(t1-t0||1),py=8+(h-29)*(1-(x.v-lo)/(hi-lo));if(!j)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.lineWidth=2;ctx.strokeStyle='#477f9c';ctx.stroke();
 }
+// Share in-flight public readings. Each subscriber checks its own account and DOM.
+const pendingReadings=new Map();
+function readings(id,url){
+ const key=id+'|'+url.split('?')[0];
+ if(pendingReadings.has(key))return pendingReadings.get(key);
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),FETCH_TIMEOUT_MS);
+ const work=fetch(url,{signal:ctl.signal,mode:'cors',cache:'no-store'}).then(res=>{
+   if(!res.ok)throw Error('USGS HTTP '+res.status);
+   return res.json();
+ }).finally(()=>{clearTimeout(timeout);pendingReadings.delete(key)});
+ pendingReadings.set(key,work);
+ return work;
+}
 async function load(i,id,token){
  const value=document.getElementById('f59-value-'+i),note=document.getElementById('f59-msg-'+i),canvas=document.getElementById('f59-graph-'+i),link=document.getElementById('f59-link-'+i);
  if(!value||!canvas)return;const owner=identity();const current=()=>sameAccount(owner,identity())&&token===serial&&canvas.isConnected&&document.getElementById('f59-select-'+i)?.value===id;link.href='https://waterdata.usgs.gov/monitoring-location/USGS-'+id+'/';value.textContent='Loading USGS…';note.textContent='';
@@ -112,10 +125,8 @@ async function load(i,id,token){
  let json,lastError;
  for(let attempt=0;attempt<=FETCH_RETRIES;attempt++){
    try{
-     const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),FETCH_TIMEOUT_MS);
-     let res;try{res=await fetch(attempt?legacyUrl:url,{signal:ctl.signal,mode:'cors',cache:'no-store'})}finally{clearTimeout(timeout)}
-     if(!res.ok)throw Error('USGS HTTP '+res.status);
-     json=await res.json();lastError=null;break;
+     if(!current())return;
+     json=await readings(id,attempt?legacyUrl:url);lastError=null;break;
    }catch(e){lastError=e;if(attempt<FETCH_RETRIES&&current()){value.textContent='Retrying USGS…';await new Promise(r=>setTimeout(r,900))}}
  }
  if(lastError)throw lastError;
@@ -158,6 +169,8 @@ function addStation(station,owner){
  DATA.field_settings=DATA.field_settings||{};
  const existing=Array.isArray(DATA.field_settings.flow_station_catalog)?DATA.field_settings.flow_station_catalog:[];
  DATA.field_settings.flow_station_catalog=[...new Map([...existing.filter(x=>x&&/^\d{8,15}$/.test(x.id)),{id:station.id,name:station.name}].map(x=>[x.id,x])).values()];
+ // Include scoped legacy selections in the same account snapshot.
+ DATA.field_settings.flow_stations=settings();
  persistData();
 }
 function requestCurrent(token,owner,box){return token===searchSerial&&owner===identity()&&state.page==='home'&&box.isConnected}
@@ -180,7 +193,7 @@ function mountSearch(box){
  finally{clearTimeout(timeout);if(current())button.disabled=false;}
  };
 }
-window.fishosFlows77={controls,settings,catalog,searchURL,parseStations,addStation,requestCurrent,iosFix:{sameAccount,accountKey,downsample,lastOf,placeBox,FETCH_TIMEOUT_MS,FETCH_RETRIES}};
+window.fishosFlows77={controls,settings,catalog,searchURL,parseStations,addStation,requestCurrent,iosFix:{readings,sameAccount,accountKey,downsample,lastOf,placeBox,FETCH_TIMEOUT_MS,FETCH_RETRIES}};
 window.fishosRender725.register({after:controls});
 document.addEventListener('DOMContentLoaded',controls,{once:true});
 window.addEventListener?.('pageshow',()=>{if(state.page==='home')controls()});

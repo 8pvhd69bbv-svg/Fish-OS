@@ -453,18 +453,12 @@
     main.appendChild(card);
     /* Perf (V1.101): proposal scan is O(journal x pins); never run it
        synchronously in render. Idle-defer + fingerprint cache. */
-    var fp = ['journal','map_pins','flies','rods','trips','locations',
-      'fly_recipes','fish'].map(function (c) {
-        return asArray((global.DATA || {})[c]).length; }).join('/') +
-      ':' + counts.totalLinks + ':' +
-      dismissedKeys(global.DATA || {}).length;
+    // Counts alone cannot identify an account or a same-length edit.
+    var target = card.querySelector('#fl-entry-counts');
     var fill = function () {
       var el = document.getElementById('fl-entry-counts');
-      if (!el) return;
-      var n;
-      if (after._fp === fp && after._n != null) n = after._n;
-      else { n = proposeLinks(global.DATA || {}).length;
-        after._fp = fp; after._n = n; }
+      if (!target || el !== target) return;
+      var n = proposeLinks(global.DATA || {}).length;
       el.textContent = counts.totalLinks + ' link(s) applied · ' + n +
         ' suggestion(s) waiting for your approval. Catch, pins, flies, ' +
         'gear, trips, journal and locations cross-link only when you confirm.';

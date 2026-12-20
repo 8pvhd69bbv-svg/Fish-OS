@@ -226,3 +226,6 @@ Species Tracker rename now preserves case-insensitive caught references, notes a
 
 - Dec 18, 2026: left-menu nav clicks fixed (scrim stacking), SW v18, awaiting owner verification.
 - Dec 18, 2026: SW v21 auth debug (Steelhead) — single-flight recovery/refresh cooldown, forgot-password flow, tap-chip auth debug panel; awaiting owner review, not accepted.
+
+### V1.110 review pending
+FISH-038 install assets, FISH-013 scoped station restoration, FISH-091 cross-page suggestion freshness. No duplicate cleanup or account writes.

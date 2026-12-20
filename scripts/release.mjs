@@ -27,5 +27,13 @@ for(const f of readdirSync(new URL('assets/',root)).filter(f=>f.endsWith('.js'))
   const u=new URL('assets/'+f,root),t=readFileSync(u,'utf8');
   if(t.includes(cur))writeFileSync(u,t.replaceAll(cur,version));
 }
+// Keep regression suites aligned with the current archive and SW.
+for (const file of readdirSync(new URL('scripts/',root)).filter(f=>/^test-.*\.mjs$/.test(f))) {
+  const path=new URL('scripts/'+file,root),before=readFileSync(path,'utf8');
+  const after=before.replaceAll(cur,version).replaceAll(cur.replace('.','\\.'),version.replace('.','\\.'))
+    .replaceAll('fishos-pwa-v'+(swNum-1),'fishos-pwa-v'+swNum)
+    .replaceAll('SW'+(swNum-1),'SW'+swNum).replaceAll('?v='+(swNum-1),'?v='+swNum);
+  if (before!==after) writeFileSync(path,after);
+}
 copyFileSync(new URL('index.html',root),new URL(`Fish_OS_${version}.html`,root));
 console.log('done: index == Fish_OS_'+version+'.html, cache-bust ?v='+swNum);

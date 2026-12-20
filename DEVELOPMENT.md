@@ -579,3 +579,7 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
   safe-area right inset, max-width viewport. Screenshot QA
   mobile+desktop (smallfix-verify-v1109-*).
 - 389/389 tests, check clean. No features removed.
+
+## V1.110 · December 20, 2026
+Synced from 6c3bae1. Restored four PWA PNGs from the existing fish icon. Restricted service worker cache cleanup and navigation writes. Shared pending gauge downloads, preserved legacy station choices in account snapshots, prevented stale Link Review callbacks and removed routine icon polling in modern browsers. Release script now updates regression expectations alongside the archive.
+Verified with synthetic records, isolated Node tests, script and dependency checks, desktop Chromium and iPhone-sized Chromium emulation. Physical iOS, real accounts and private cloud writes untested. Owner acceptance pending.

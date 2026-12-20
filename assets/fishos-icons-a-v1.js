@@ -81,7 +81,7 @@
 
   /* Route (onclick go('...') / data-route) is the stable key: legacy
      label markup varies and label matching painted compass everywhere
-     live (V1.109). Route first, label fallback. */
+     live (V1.110). Route first, label fallback. */
   var ROUTES = {
     'home': 'compass', 'dashboard': 'compass', 'trip': 'pin', 'trips': 'pin',
     'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
@@ -136,7 +136,7 @@
     }
     var byRoute = iconForRoute(route);
     var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
-    if (!hit) { /* V1.109: legacy markup varies; match known label in text */
+    if (!hit) { /* V1.110: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {
@@ -180,7 +180,7 @@
     /* Any in-page slot that opts in with data-icon-a. */
     document.querySelectorAll('[data-icon-a]').forEach(function (slot) {
       var name = slot.getAttribute('data-icon-a');
-      /* ROOT CAUSE V1.109 compass-everywhere: dataset.iconA writes the
+      /* ROOT CAUSE V1.110 compass-everywhere: dataset.iconA writes the
          data-icon-a attribute, so this loop re-matched every painted nav
          slot, read name='a:pin', svg() fell back to compass and overwrote
          the correct icon. Opt-in slots carry a bare icon name only. */
@@ -250,7 +250,10 @@
       var relevant = muts.some(function (m) {
         return !(m.target.closest && m.target.closest('.ico'));
       });
-      if (relevant) paint();
+      if (relevant && !observer.queued) {
+        observer.queued = true;
+        Promise.resolve().then(function(){observer.queued = false; paint();});
+      }
     });
     ['side', 'mobilebar'].forEach(function (id) {
       var el = document.getElementById(id);
@@ -262,9 +265,9 @@
     document.addEventListener('DOMContentLoaded', wire, { once: true });
   } else wire();
   setTimeout(wire, 250); setTimeout(paint, 800); setTimeout(paint, 1800);
-  /* Legacy renderers rebuild nav on their own timers; cheap guard
-     repaint (no-op when correct) so set A always wins live. */
-  setInterval(paint, 1000);
+  // Observe late sidebar rebuilds without polling modern browsers.
+  global.addEventListener('pageshow', paint);
+  if (typeof MutationObserver === 'undefined') setInterval(paint, 1000);
   api.paint = paint;
   api.scrollTopNow = scrollTopNow;
 })(typeof window !== 'undefined' ? window : globalThis);

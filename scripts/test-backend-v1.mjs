@@ -77,6 +77,6 @@ test('header Rio A head-left back-up, never rotated', () => {
   assert.match(js, /RIO_A/);
   assert.doesNotMatch(js, /icons\/icon-192\.png/);
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /fishos-backend-v1\.js\?v=49/);
+  assert.match(html, /fishos-backend-v1\.js\?v=51/);
   assert.match(html, /FISH-014 session 2/);
 });

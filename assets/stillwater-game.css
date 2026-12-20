@@ -1,6 +1,6 @@
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#07140f;color:#eef7e8;font-family:system-ui,sans-serif;overscroll-behavior:none}
-.game{position:relative;height:100dvh;min-height:520px;overflow:hidden;touch-action:none}
+.game{position:relative;height:100dvh;min-height:520px;width:min(100vw,calc(100dvh * .5625));margin:0 auto;overflow:hidden;touch-action:none;background:#07140f;box-shadow:0 0 60px #000}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hud{position:absolute;z-index:3}
 .top{top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}

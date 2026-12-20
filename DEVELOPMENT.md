@@ -456,3 +456,5 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
   + pageshow remount; fetch retry/error+RETRY button; DPR canvas;
   responsive grid. Checked iOS + desktop viewports per Austin rule.
 - SW v31 internal, cache-busters ?v=31.
+
+- Dec 19, 2026 (V1.093): Stillwater Pyramid scene now uses Austin-approved art as the full background (720x1280 WebP embedded as data URI in assets/stillwater-pyramid-art.js, ~102KB, because snapshot push is UTF-8 only); baked rod/reel/ladder/cutty stay aligned, canvas adds line/fly/splash overlays only. Portrait stage centered on desktop, full-bleed iOS.

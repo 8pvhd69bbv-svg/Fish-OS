@@ -1,4 +1,4 @@
-// V1.092 Steelhead: lexical-globals root cause + drawer/chip/trips.
+// V1.093 Steelhead: lexical-globals root cause + drawer/chip/trips.
 import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
@@ -24,9 +24,9 @@ test('drawer above scrim; scrim physically cannot cover drawer', () => {
   assert.match(shell, /#side-scrim\{display:block;position:fixed;top:0;right:0;bottom:0;left:min\(300px,86vw\)/);
 });
 
-test('chip visible on sign-in via state or hash, version V1.092', () => {
+test('chip visible on sign-in via state or hash, version V1.093', () => {
   const diag = read('assets/fishos-diag-v1.js');
-  assert.match(diag, /BUILD = 'V1\.092'/);
+  assert.match(diag, /BUILD = 'V1\.093'/);
   assert.match(diag, /location\.hash === '#account'/);
 });
 
@@ -36,6 +36,6 @@ test('trips renders: safe() defined, same-page go() re-renders', () => {
 });
 
 test('version + SW bumped', () => {
-  assert.match(read('sw.js'), /fishos-pwa-v34/);
-  assert.match(index, /FISH OS V1\.092/);
+  assert.match(read('sw.js'), /fishos-pwa-v35/);
+  assert.match(index, /FISH OS V1\.093/);
 });

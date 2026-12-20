@@ -13,6 +13,7 @@ if(typeof module!=='undefined')module.exports={FLIES,SPECIES,pickSpecies,fishSiz
 if(typeof document==='undefined'){/* node test import */}else{
 const $=id=>document.getElementById(id),cv=$('scene'),ctx=cv.getContext('2d');
 let W,H,DPR;function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);
+const sceneArt=new Image();sceneArt.src=window.STILLWATER_PYRAMID_ART||'';
 let save=JSON.parse(localStorage.getItem('stillwater-pyramid')||'{"coins":0,"xp":0,"tank":[],"pb":0}');
 const persist=()=>localStorage.setItem('stillwater-pyramid',JSON.stringify(save));
 let state='aim',power=0,dir=1,fly=0,castT=0,dist=0,fish=null,tension=45,stam=100,holding=false,aimX=.5,clockMin=372,ripples=[];
@@ -57,34 +58,27 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;clockMin+=dt*
    if(tension>=112){state='aim';fish=null;$('tensionWrap').hidden=true;setAction('HOLD TO CAST');msg('💥 Broke off! Ease off when tension spikes')}
    else if(stam<=0)landed()}
  draw(now/1000);requestAnimationFrame(tick)}
-function draw(t){const sky=ctx.createLinearGradient(0,0,0,H*.55);sky.addColorStop(0,'#2b4a67');sky.addColorStop(.7,'#e8a56b');sky.addColorStop(1,'#ffd9a0');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.55);
- ctx.fillStyle='#ffe9b8';ctx.beginPath();ctx.arc(W*.72,H*.34,34,0,7);ctx.fill();
- ctx.fillStyle='#5b4a5e';ctx.beginPath();ctx.moveTo(0,H*.55);[0,.18,.34,.52,.68,.85,1].forEach((x,i)=>ctx.lineTo(W*x,H*(.55-[0,.16,.07,.2,.1,.15,0][i])));ctx.lineTo(W,H*.55);ctx.fill();
- const wat=ctx.createLinearGradient(0,H*.55,0,H);wat.addColorStop(0,'#7fa8a0');wat.addColorStop(.4,'#3d6b66');wat.addColorStop(1,'#173f3a');ctx.fillStyle=wat;ctx.fillRect(0,H*.55,W,H*.45);
- ctx.strokeStyle='#ffffff33';for(let i=0;i<26;i++){const y=H*.57+((i*37+t*14)%(H*.4));ctx.beginPath();ctx.moveTo((i*173)%W,y);ctx.lineTo((i*173)%W+36+((i*13)%50),y);ctx.stroke()}
- // tufa + ladder (left, first-person standing on it)
- ctx.fillStyle='#cbb99a';ctx.beginPath();ctx.ellipse(W*.1,H*.6,54,26,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(W*.9,H*.58,70,22,0,0,7);ctx.fill();
- ctx.strokeStyle='#d7dde2';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(W*.2,H);ctx.lineTo(W*.24,H*.66);ctx.moveTo(W*.34,H);ctx.lineTo(W*.3,H*.66);ctx.stroke();ctx.lineWidth=5;
- for(let i=0;i<4;i++){const y=H*(.72+i*.08);ctx.beginPath();ctx.moveTo(W*(.235-i*.008),y);ctx.lineTo(W*(.305+i*.008),y);ctx.stroke()}
- // cruising fish shadows + rises
- for(let i=0;i<4;i++){const x=W*((.3+i*.17+Math.sin(t*.3+i)*.03)),y=H*(.63+i*.05);ctx.fillStyle='#0c2b26aa';ctx.beginPath();ctx.ellipse(x,y,26,7,0,0,7);ctx.fill();
-  if(Math.sin(t*1.4+i*2)> .92){ctx.strokeStyle='#fff9';ctx.beginPath();ctx.ellipse(x,y,16+((t*30+i*9)%22),5,0,0,7);ctx.stroke()}}
- // fly + line
- const tipX=W*.78,tipY=H*.38;let fx=null,fy=null;
- if(state==='cast'){const p=Math.min(1,castT/1.1);fx=tipX+(W*aimX-tipX)*p;fy=tipY+(H*.66-tipY)*p-Math.sin(p*Math.PI)*H*.18}
- if(state==='drift'||state==='strip'){fx=W*aimX+Math.sin(t)*8;fy=H*.66+Math.cos(t*1.3)*4;ctx.strokeStyle='#fff8';ctx.beginPath();ctx.ellipse(fx,fy,14+((t*24)%18),4,0,0,7);ctx.stroke()}
- if(state==='fight'&&fish){fx=W*(.5+Math.sin(t*2.2)*.18);fy=H*.68+Math.sin(t*5)*6;
-   ctx.fillStyle=fish.s.color;ctx.beginPath();ctx.ellipse(fx,fy,30+fish.lb*2,9+fish.lb,Math.sin(t*5)*.4,0,7);ctx.fill();
-   ctx.beginPath();ctx.moveTo(fx-30-fish.lb*2,fy);ctx.lineTo(fx-48-fish.lb*2,fy-12);ctx.lineTo(fx-48-fish.lb*2,fy+12);ctx.fill()}
- if(fx!==null){ctx.strokeStyle='#f5f0d8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tipX,tipY);ctx.quadraticCurveTo((tipX+fx)/2,Math.min(tipY,fy)-30,fx,fy);ctx.stroke();
-  ctx.fillStyle='#222';ctx.beginPath();ctx.arc(fx,fy,4,0,7);ctx.fill()}
- // rod + correctly seated reel, foreground right
- const bend=state==='fight'?Math.sin(t*5)*14+26:(state==='charge'?power*.22:0);
- ctx.strokeStyle='#3a2a1c';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(W*1.02,H*1.02);ctx.quadraticCurveTo(W*.9,H*.72,tipX+bend*.4,tipY+bend);ctx.stroke();
- ctx.strokeStyle='#6b4a2a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(W*.97,H*.9);ctx.quadraticCurveTo(W*.88,H*.68,tipX+bend*.4,tipY+bend);ctx.stroke();
- const rx=W*.93,ry=H*.86;ctx.fillStyle='#c8ccd2';ctx.beginPath();ctx.arc(rx,ry,30,0,7);ctx.fill();ctx.fillStyle='#7d8590';ctx.beginPath();ctx.arc(rx,ry,19,0,7);ctx.fill();
- ctx.strokeStyle='#333';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx+24,ry+20);ctx.stroke();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(rx+27,ry+23,7,0,7);ctx.fill();
- ctx.fillStyle='#8a5a33';ctx.save();ctx.translate(W*.985,H*.96);ctx.rotate(-.7);ctx.fillRect(-14,-52,28,104);ctx.restore();
+function draw(t){
+ // Approved Pyramid art is the scene itself: dawn, ladder, cutty, and the
+ // correctly seated rod/reel foreground are baked in and stay aligned.
+ // Canvas only adds live line/fly/splash overlays on top.
+ ctx.fillStyle='#07140f';ctx.fillRect(0,0,W,H);
+ const zoom=state==='fight'?1.025+Math.sin(t*5)*.004:(state==='charge'?1+power*.00035:1.01+Math.sin(t*.35)*.002);
+ const dw=W*zoom,dh=H*zoom,dx=(W-dw)/2,dy=(H-dh)/2;
+ if(sceneArt.complete&&sceneArt.naturalWidth)ctx.drawImage(sceneArt,dx,dy,dw,dh);
+ else{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e8a56b');g.addColorStop(.45,'#7fa8a0');g.addColorStop(1,'#173f3a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ // subtle live water shimmer over the painted lake
+ ctx.strokeStyle='#ffffff2e';ctx.lineWidth=1.5;
+ for(let i=0;i<18;i++){const y=H*(.30+((i*37+t*9)%(H*.34))/H);const x=(i*173)%Math.max(1,W-70);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+28+((i*13)%42),y);ctx.stroke()}
+ // Rod tip in the approved art (fraction of stage), line to the fly/fish.
+ const tipX=W*.185,tipY=H*.335;let fx=null,fy=null;
+ if(state==='cast'){const p=Math.min(1,castT/1.1);fx=tipX+(W*aimX-tipX)*p;fy=tipY+(H*.52-tipY)*p-Math.sin(p*Math.PI)*H*.14}
+ if(state==='drift'||state==='strip'){fx=W*aimX+Math.sin(t)*7;fy=H*.52+Math.cos(t*1.3)*4;ctx.strokeStyle='#fff9';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(fx,fy,14+((t*24)%18),4,0,0,7);ctx.stroke()}
+ if(state==='fight'&&fish){fx=W*(.52+Math.sin(t*2.2)*.13);fy=H*(.50+Math.sin(t*5)*.008);
+   ctx.strokeStyle='#ffffffcc';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(fx,fy,26+((t*36)%30),7+((t*9)%7),0,0,7);ctx.stroke();
+   ctx.fillStyle='#ffffffdd';for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(fx+Math.sin(t*7+i*2)*24,fy-Math.abs(Math.sin(t*6+i))*18,2.4,0,7);ctx.fill()}}
+ if(fx!==null){ctx.strokeStyle='#fff8dc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tipX,tipY);ctx.quadraticCurveTo((tipX+fx)/2,Math.min(tipY,fy)-26,fx,fy);ctx.stroke();
+  ctx.fillStyle='#1c1c1c';ctx.beginPath();ctx.arc(fx,fy,4,0,7);ctx.fill()}
 }
 resize();sync();requestAnimationFrame(tick);
 

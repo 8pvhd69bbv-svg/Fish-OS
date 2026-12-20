@@ -9,4 +9,4 @@ test('header contract loaded last with safe-area + login 44px',()=>{
 test('pull-to-refresh threshold + SW update + reload',()=>{
   assert.match(js,/THRESH=84/);assert.match(js,/scrollTop>0/);
   assert.match(js,/serviceWorker/);assert.match(js,/location\.reload/);});
-test('version V1.096 everywhere',()=>{assert.ok(!idx.includes('V1.095'));assert.ok(idx.includes('V1.096'));});
+test('version V1.097 everywhere',()=>{assert.ok(!idx.includes('V1.095'));assert.ok(idx.includes('V1.097'));});

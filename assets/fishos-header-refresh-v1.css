@@ -26,3 +26,28 @@ body #main .loginbox{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))
   border-radius:999px;padding:8px 14px;font:700 12px system-ui;
   transition:transform .18s ease;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #fishos-ptr.show{transform:translate(-50%,0)}
+/* V1.097 urgent click fix: no overlay eats taps. Drawer/scrim only
+   intercept when open; app surfaces always receive pointer events. */
+body .app,body .app .top,body #main,body .mobilebar{pointer-events:auto!important}
+@media(max-width:799px){
+  body:not(.side-open) #side{pointer-events:none!important;visibility:hidden}
+  body.side-open #side{pointer-events:auto!important;visibility:visible}
+  body:not(.side-open) #side-scrim{pointer-events:none!important;opacity:0!important;visibility:hidden!important}
+}
+/* Login never compressed: full label, no shrink, nowrap. */
+body .app .top #accountBtn{
+  flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;
+  min-width:84px!important;height:44px!important;font-size:13px!important;
+  letter-spacing:.04em;line-height:1!important;
+}
+body .app .top .brand{flex:0 1 auto;min-width:0}
+body .app .top .search{min-width:0}
+/* Header Rio fills bubble edge-to-edge. */
+body .app .top .rio-mascot{
+  background:radial-gradient(circle at 50% 40%,#1d3a24,#070e0d 75%)!important;
+  padding:0!important;
+}
+body .app .top .rio-mascot img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:center 38%!important;transform:none!important;display:block!important;
+}

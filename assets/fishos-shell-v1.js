@@ -79,6 +79,7 @@
   }
   function wire() {
     ensureStyles(); scrim();
+    if (!isOpen()) document.body.classList.remove('side-open');
     var btn = menuBtn();
     if (btn && !btn.__fishosShellWired) {
       btn.__fishosShellWired = true;

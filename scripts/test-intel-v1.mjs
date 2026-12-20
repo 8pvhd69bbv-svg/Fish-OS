@@ -1,4 +1,4 @@
-// V1.097 hatch/weather intel: synthetic fixtures only.
+// V1.098 hatch/weather intel: synthetic fixtures only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

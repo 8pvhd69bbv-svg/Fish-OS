@@ -1,4 +1,4 @@
-/* Fish-OS V1.097: auto-link catch <-> pins <-> flies <-> gear <->
+/* Fish-OS V1.098: auto-link catch <-> pins <-> flies <-> gear <->
    trips <-> journal <-> locations.
    Additive layer only: records gain a `links` array of
    {coll,id,kind,via,at}; nothing is merged, renamed or deleted.

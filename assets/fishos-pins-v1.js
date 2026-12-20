@@ -378,7 +378,7 @@
       '<option value="personal">Personal Pins</option>' +
       '<option value="wishlist">Wishlist Pins</option></select></label>' +
       '<label class="btn gold pins-file-btn" for="pins-file">CHOOSE FILE (KML / KMZ / GPX / CSV)</label>' +
-      '<input id="pins-file" type="file" accept="*/*" ' +
+      '<input id="pins-file" class="pins-file-input" type="file" accept="*/*" ' +
       'aria-label="Choose pins file">' +
       '<p class="muted small" id="pins-file-name">No file chosen yet.</p>' +
       '</div><p class="muted small" id="pins-import-status" role="status"></p>' +

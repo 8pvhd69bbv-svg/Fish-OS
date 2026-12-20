@@ -61,7 +61,7 @@ window.render=function(...args){if(document.readyState==='loading')return;let re
  main.querySelectorAll('[data-v63-gear]').forEach(b=>b.onclick=()=>{const [cat,i]=b.dataset.v63Gear.split(':');editGear(cat,Number(i))});
  const j=main.querySelector('#v63-new-journal');if(j)j.onclick=()=>editJournal();const g=main.querySelector('#v63-add-gear');if(g)g.onclick=()=>editGear();
  const toggle=main.querySelector('#v63-reference-toggle');if(toggle)toggle.onchange=()=>{fishStorage.setItem('fishos_page_references',toggle.checked?'1':'0');render()};
- if(references()){const badge=document.createElement('div');badge.className='tag';badge.textContent='PAGE V1.089 / '+state.page;main.prepend(badge)}
+ if(references()){const badge=document.createElement('div');badge.className='tag';badge.textContent='PAGE V1.090 / '+state.page;main.prepend(badge)}
  return result;
 };
 window.fishosEditors68={editJournal};

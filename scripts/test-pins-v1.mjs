@@ -11,7 +11,9 @@ vm.runInContext(fs.readFileSync(new URL('../assets/fishos-pins-v1.js', import.me
 vm.runInContext(fs.readFileSync(new URL('../assets/fishos-shell-v1.js', import.meta.url), 'utf8'), c);
 const P = c.FishPins, S = c.FishShell;
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.089.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.090.html', import.meta.url), 'utf8');
+const pinsJs = fs.readFileSync(new URL('../assets/fishos-pins-v1.js', import.meta.url), 'utf8');
+const appCss = fs.readFileSync(new URL('../assets/fishos-app-feel-v1.css', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 const KML = `<?xml version="1.0"?><kml><Document>
@@ -136,4 +138,12 @@ test('wording: no private/secret UI labels (identifiers + security warnings kept
   assert.doesNotMatch(ui, /\bPrivate (fishing|journal|location|species|tying|records|data|cloud|storage|files|notes|imported|research|destination|pattern|account)/);
   assert.match(html, /service-role\/secret key/, 'security warning stays accurate');
   assert.match(html, /fishos-private/, 'storage bucket identifier unchanged');
+});
+
+test('one import entry: single IMPORT PINS, layer choice inside, native input hidden', () => {
+  assert.equal((pinsJs.match(/IMPORT PINS/g) || []).length >= 1, true);
+  assert.equal((pinsJs.match(/id="pins-import-open"/g) || []).length, 1);
+  assert.match(pinsJs, /id="pins-set"/);
+  assert.match(pinsJs, /class="pins-file-input"/);
+  assert.match(appCss, /\.pins-file-input\{[^}]*opacity:0/);
 });

@@ -98,6 +98,8 @@ body.fishos-supabase-configured #main button[onclick*="saveSupabase"]{display:no
 /* mobile upload: big tappable file inputs, 16px stops iOS zoom */
 input[type=file]{min-height:48px;font-size:16px;width:100%;padding:10px 0}
 .pins-file-btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;cursor:pointer;text-align:center}
+/* One import entry: native file input hidden, CHOOSE FILE label is the only picker button (iOS+desktop) */
+.pins-file-input{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* iOS touch stopgap (Dec 19, 2026): long-press/drag was highlighting UI
    text on the phone, making the game unplayable. Kill selection + the

@@ -10,7 +10,7 @@ c.window = c; c.globalThis = c;
 vm.runInContext(fs.readFileSync(new URL('../assets/fishos-recipes-v1.js', import.meta.url), 'utf8'), c);
 const R = c.FishRecipes;
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.090.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.091.html', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 const pool = R.inventoryPool({

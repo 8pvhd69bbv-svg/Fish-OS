@@ -150,3 +150,12 @@ body #fishModal{
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){min-height:44px}
 }
 body .mobilebar button{min-height:44px}
+
+/* V1.091 bottom bar stays on screen: design-pass position:relative
+   overrode the fixed mobile nav. Re-pin it (mobile only; desktop
+   sidebar untouched). */
+@media(max-width:799px){
+  body .mobilebar{position:fixed!important;left:0;right:0;bottom:0;z-index:900;
+    height:calc(62px + env(safe-area-inset-bottom,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+}

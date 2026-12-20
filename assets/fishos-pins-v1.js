@@ -264,8 +264,8 @@
     if (visible.length <= max || !bounds) {
       return visible.map(function (p) { return { pin: p, count: 1, lat: p.lat, lon: p.lon }; });
     }
-    var cellLat = (bounds.north - bounds.south) / 24 || 0.01;
-    var cellLon = (bounds.east - bounds.west) / 24 || 0.01;
+    var cellLat = (bounds.north - bounds.south) / 16 || 0.01;
+    var cellLon = (bounds.east - bounds.west) / 16 || 0.01;
     var cells = {};
     visible.forEach(function (p) {
       var k = p.set + '|' + Math.floor(p.lat / cellLat) + '|' + Math.floor(p.lon / cellLon);
@@ -289,7 +289,7 @@
     parsePinText: parsePinText, unzipKml: unzipKml,
     mergePins: mergePins, mergeTracks: mergeTracks, countBySet: countBySet,
     searchPins: searchPins, clusterPins: clusterPins,
-    simplifyTrack: simplifyTrack, directionsUrl: directionsUrl
+    simplifyTrack: simplifyTrack, directionsUrl: directionsUrl, fitAllPins: null
   };
   global.FishPins = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -304,7 +304,14 @@
   var COLORS = { personal: '#e8b64c', wishlist: '#4cc3e8' };
   var layerOn = { personal: true, wishlist: true, tracks: false };
   var pendingImport = null; // {parsed, set, fileName}
-  var layerGroup = null, trackGroup = null, boundMap = null;
+  var layerGroup = null, trackGroup = null, boundMap = null, drawTimer = null, didFitAll = false;
+  function fitAllPins(map) {
+    var pts = activePins();
+    if (!map || !global.L || !pts.length) return false;
+    map.fitBounds(global.L.latLngBounds(pts.map(function (p) { return [p.lat, p.lon]; })).pad(0.08), { maxZoom: 12 });
+    return true;
+  }
+  function scheduleDraw(map) { clearTimeout(drawTimer); drawTimer = setTimeout(function () { drawLayers(map); }, 120); }
 
   function pins() {
     if (!Array.isArray(global.DATA.map_pins)) global.DATA.map_pins = [];
@@ -345,7 +352,8 @@
     }
     var html = '<section class="card pins-panel" id="pins-panel" style="margin:12px 0">' +
       '<div class="toolbar"><h3 style="margin:0">My Pins</h3>' +
-      '<button class="btn gold" id="pins-import-open" type="button">IMPORT PINS</button></div>' +
+      '<button class="btn gold" id="pins-import-open" type="button">IMPORT PINS</button>' +
+      '<button class="btn" id="pins-fit-all" type="button">FIT ALL PINS</button></div>' +
       '<div style="margin-top:8px">' +
       toggle('personal', 'Personal Pins', c.personal, COLORS.personal) +
       toggle('wishlist', 'Wishlist Pins', c.wishlist, COLORS.wishlist) +
@@ -414,7 +422,7 @@
     trackGroup = global.L.layerGroup().addTo(map);
     var b = map.getBounds();
     var bounds = { south: b.getSouth(), north: b.getNorth(), west: b.getWest(), east: b.getEast() };
-    clusterPins(activePins(), bounds, 500).forEach(function (item) {
+    clusterPins(activePins(), bounds, 220).forEach(function (item) {
       if (item.count > 1) {
         var icon = global.L.divIcon({
           className: '', iconSize: [34, 34],
@@ -450,7 +458,7 @@
       // Legacy init found no location pins and left a notice: build the
       // map here so imported pins still show.
       el.innerHTML = ''; el.dataset.ready = '1';
-      map = global.L.map(el, { scrollWheelZoom: true, zoomControl: true, worldCopyJump: true })
+      map = global.L.map(el, { scrollWheelZoom: true, zoomControl: true, worldCopyJump: true, preferCanvas: true, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 })
         .setView([44, -110], 5);
       if (typeof global.fishosBaseMaps75 === 'function') global.fishosBaseMaps75(map);
       else global.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -464,11 +472,12 @@
     if (boundMap !== map) {
       boundMap = map;
       map.on('moveend zoomend', function () {
-        if (document.getElementById('pins-panel')) drawLayers(map);
+        if (document.getElementById('pins-panel')) scheduleDraw(map);
       });
     }
+    if (!didFitAll && fitAllPins(map)) didFitAll = true;
     drawLayers(map);
-    setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 120);
+    setTimeout(function () { try { map.invalidateSize(); if (!didFitAll && fitAllPins(map)) didFitAll = true; } catch (e) {} }, 120);
   }
 
   function bindPanel() {
@@ -482,6 +491,8 @@
         if (global.fishMap) drawLayers(global.fishMap);
       };
     });
+    var fit = document.getElementById('pins-fit-all');
+    if (fit) fit.onclick = function () { if (global.fishMap) { fitAllPins(global.fishMap); scheduleDraw(global.fishMap); } };
     var open = document.getElementById('pins-import-open');
     if (open) open.onclick = function () {
       var box = document.getElementById('pins-import');

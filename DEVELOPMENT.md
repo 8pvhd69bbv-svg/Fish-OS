@@ -450,7 +450,7 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
   pending Austin answers + art/UI approval (not rebuilt).
 - SW v30 internal, cache-busters ?v=30. 285 tests.
 
-## V1.090 (Dec 19, 2026) — USGS gauges iOS fix
+## V1.091 (Dec 19, 2026) — USGS gauges iOS fix
 - Identity churn (hydration flips) no longer wipes gauge box or
   discards fetches; box rescued from collapsed details; watchdog
   + pageshow remount; fetch retry/error+RETRY button; DPR canvas;

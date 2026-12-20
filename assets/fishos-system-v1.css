@@ -23,7 +23,7 @@ body #side button.nav,body .mobilebar button{min-height:var(--fos-touch)}
    pseudo-element guarantees the last item clears safe-area + mobilebar. */
 body #side{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-sizing:border-box}
 body #side::after{content:'';display:block;height:calc(96px + env(safe-area-inset-bottom,0px));flex:none}
-@media(max-width:799px){body #side{height:100dvh!important;max-height:100dvh!important;padding-bottom:0!important}}
+@media(max-width:799px){body #side{height:100dvh!important;max-height:calc(100dvh - var(--fos-header-h) - 68px - env(safe-area-inset-bottom))!important;padding-bottom:0!important}}
 /* White cards / overflow zoom (Austin Dec 19, 2026 screenshot: 2027 +
    Mexico fields white, layout zoomed/wack). Legacy form/card styles leak
    white backgrounds and wide fields force horizontal overflow on iOS. */
@@ -53,3 +53,18 @@ body #fishAIBar .wyatt-figure{width:26px;height:40px;object-fit:contain;flex:non
 body #fishAIBar .wizard-label{white-space:nowrap}
 body #fishAIBar button{color:var(--fos-text)!important;background:#12211a!important;border:1px solid var(--fos-line)!important}
 body #fishAIBar .wizard-label{color:var(--fos-text)}
+
+body #side [data-fos-group] .navlabel{
+  margin:16px 10px 6px;color:var(--fos-lime-soft);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+}
+body #side button.nav:focus-visible,body #mobilebar button:focus-visible{
+  outline:2px solid var(--fos-gold);outline-offset:-3px
+}
+body #side [data-fos-group] button.nav{display:flex;align-items:center;gap:10px;white-space:normal}
+body #side [data-fos-group] .ico{flex:none;margin:0}
+@media(max-width:799px){
+  body #main{padding-bottom:calc(144px + env(safe-area-inset-bottom))!important}
+  body #main :is(button,a,input,select,textarea){scroll-margin-block:76px 150px}
+  body #main :is(button.btn,a.btn){min-height:var(--fos-touch);overflow-wrap:anywhere;white-space:normal}
+}

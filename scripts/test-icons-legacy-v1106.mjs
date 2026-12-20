@@ -6,7 +6,7 @@ test('bottom bar routes distinct SVG paths',()=>{
  const routes=['home','trip','fish-tracker','fly-patterns','gear','account'];
  const svgs=routes.map(r=>icons.svg(icons.iconForRoute(r)));
  assert.equal(new Set(svgs).size,6,'all distinct');
- assert.deepEqual(routes.map(r=>icons.iconForRoute(r)),['compass','pin','fish','fly','rod','user']);
+ assert.deepEqual(routes.map(r=>icons.iconForRoute(r)),['compass','trip','fish','patterns','rod','user']);
 });
 test('sidebar labels distinct incl Flies',()=>{
  for(const l of ['Dashboard','Trips','Species Tracker','Flies','Gear','Account'])
@@ -27,4 +27,17 @@ test('legacy wrappers consolidated 21->18',()=>{
  assert.equal((index.match(/window\.render=function/g)||[]).length,18);
  for(const n of ['registerV46','registerV47','registerV51'])assert.ok(index.includes(n),n);
 });
-test('V1.110 parity',()=>{assert.ok(read('index.html').includes('V1.110'));assert.equal(read('index.html'),read('Fish_OS_V1.110.html'))});
+test('V1.111 parity',()=>{assert.ok(read('index.html').includes('V1.111'));assert.equal(read('index.html'),read('Fish_OS_V1.111.html'))});
+
+test('every default sidebar destination has a distinct registered icon and group',()=>{
+ const system=require('../assets/fishos-system-v1.js');
+ const labels=system.groups.flatMap(([,items])=>items).filter(label=>!['Maps','Owner Tools'].includes(label));
+ const paths=labels.map(l=>{const name=icons.iconForLabel(l)?.icon;assert.ok(icons.ICONS[name],l);return icons.svg(name)});
+ assert.equal(new Set(paths).size,labels.length);
+});
+
+test('phone drawer ends above shortcuts and captured clicks route once',()=>{
+ assert.match(read('assets/fishos-system-v1.css'),/max-height:calc\(100dvh - var\(--fos-header-h\) - 68px - env\(safe-area-inset-bottom\)\)/);
+ assert.match(read('assets/fishos-shell-v1.js'),/e\.stopPropagation\(\);\s*global\.go\(route\)/);
+ assert.match(read('assets/fishos-gear-health-v63.js'),/toLowerCase\(\)==='review gear'/);
+});

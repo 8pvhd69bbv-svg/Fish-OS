@@ -229,3 +229,6 @@ Species Tracker rename now preserves case-insensitive caught references, notes a
 
 ### V1.110 review pending
 FISH-038 install assets, FISH-013 scoped station restoration, FISH-091 cross-page suggestion freshness. No duplicate cleanup or account writes.
+
+### V1.111 review pending
+FISH-033 and FISH-056 navigation and icon review. No dashboard metric changes.

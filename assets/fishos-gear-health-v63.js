@@ -62,7 +62,7 @@ if(main){const saveBrands=main.querySelector('#fishos60savebrands');if(saveBrand
  main.querySelectorAll('[data-f58nav]').forEach(el=>el.onclick=()=>go(el.dataset.f58nav));
  main.querySelectorAll('[data-f58assess]').forEach(el=>el.onclick=()=>{const [cat,i]=el.dataset.f58assess.split(':');window.fishos58Assess(cat,Number(i))});
  if(state.page==='tracking'){
-  let btn=main.querySelector('#gh-review-gear');
+  let btn=main.querySelector('#gh-review-gear') || Array.from(main.querySelectorAll('button')).find(b=>b.textContent.trim().toLowerCase()==='review gear');
   if(!btn){btn=document.createElement('button');btn.id='gh-review-gear';btn.className='btn gold';btn.textContent='REVIEW GEAR';const bar=main.querySelector('.toolbar');if(bar)bar.appendChild(btn);else main.prepend(btn)}
   btn.onclick=()=>go('gear-health');
   const old=main.querySelector('#f51gear button');if(old){old.textContent='REVIEW GEAR';old.onclick=()=>go('gear-health')}

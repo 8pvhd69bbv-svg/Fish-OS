@@ -12,6 +12,11 @@
 
   /* 24x24, stroke=currentColor (lime via CSS), fill none, round caps. */
   var ICONS = {
+    trip: '<path d="M2 19 9 6l7 13H2Zm11-6 4-6 5 12h-6M6 12l3 2 3-2M9 6V2h5l-1 1.5L14 5H9"/>',
+    patterns: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M13 8h4m-4 4h4m-4 4h2M2 8h4m-4 8h4"/>',
+    cast: '<path d="m3 21 9-13C17 1 22 5 21 9c-1 5-8 4-9 9M9 18l3 3 3-3M3 16l4 3"/>',
+    game: '<path d="M8 6h8c3 0 4 2 5 7l1 4c0 3-3 4-5 1l-2-2H9l-2 2c-2 3-5 2-5-1l1-4c1-5 2-7 5-7Z M6 11h4M8 9v4m7-1h.2m2-2h.2"/>',
+    recap: '<path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="M12 3v1.7M12 19.3V21M3 12h1.7M19.3 12H21"/><path d="m15.9 8.1-2.4 5.4-5.4 2.4 2.4-5.4z"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/><path d="M10.3 6.4 12 5l1.7 1.4M12 5v2.4"/>',
     fish: '<path d="M2.6 11.2C5 8 8.4 6.2 12.4 6.4l7.4-1.8-1.4 6.6 1.4 6.6-7.4-1.8c-4 .2-7.4-1.6-9.8-4.8Z"/><path d="M8.4 6.6 11 4.2l2.4 2.2M7 9c.9 1.5.9 3 0 4.5M10.2 15l1.9 2.2 2-1.8"/><circle cx="5.8" cy="10.4" r=".9" fill="currentColor" stroke="none"/><path d="M3 20.4c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>',
     pin: '<path d="M12 21.6C12 21.6 5.2 15.8 5.2 10 5.2 6.2 8.2 3.2 12 3.2s6.8 3 6.8 6.8c0 5.8-6.8 11.6-6.8 11.6Z"/><circle cx="12" cy="10" r="4.3"/><circle cx="12" cy="8.4" r="1.1" fill="currentColor" stroke="none"/><path d="M8.8 12.8c1-1.7 2-2.4 3.2-2.4s2.2.7 3.2 2.4M9.2 6.6c.7 1.5.7 3.2 0 4.8M14.8 6.6c-.7 1.5-.7 3.2 0 4.8"/>',
@@ -49,7 +54,7 @@
   /* Sidebar / mobile-bar label -> set A icon (+ legacy custom-icon key). */
   var LABELS = {
     'Dashboard': ['compass', 'home'], 'HOME': ['compass', 'home'],
-    'Trips': ['pin', 'trip'], 'TRIPS': ['pin', 'trip'],
+    'Trips': ['trip', 'trip'], 'TRIPS': ['trip', 'trip'],
     'Journal': ['log', 'fish'], 'JOURNAL': ['log', 'book'],
     'Locations': ['pin', 'map'], 'Maps': ['map', 'map'], 'Map': ['map', 'map'],
     'Calendar': ['calendar', 'map'],
@@ -58,18 +63,18 @@
     'Species tracker': ['fish', 'fish'], 'Fish List': ['fish', 'fish'],
     'FISH': ['fish', 'fish'],
     'Fly Tying': ['fly', 'fly'], 'FLIES': ['fly', 'fly'], 'Flies': ['fly', 'fly'], 'Fish': ['fish', 'fish'],
-    'Fly Pattern Index': ['fly', 'fly'], 'Fly Patterns': ['fly', 'fly'],
+    'Fly Pattern Index': ['patterns', 'fly'], 'Fly Patterns': ['patterns', 'fly'],
     'Gear': ['rod', 'gear'], 'Gear Health': ['pulse', 'gear'],
     'Inventory': ['box', 'box'],
     'Research': ['search', 'book'], 'Resources': ['library', 'book'],
     'Fly Recipes': ['recipe', 'fly'], 'Link Review': ['link', null],
     'Destinations': ['globe', 'globe'],
-    'Knots': ['knot', 'fly'], 'Casting': ['rod', 'trip'],
+    'Knots': ['knot', 'fly'], 'Casting': ['cast', 'trip'],
     'Packing': ['backpack', 'box'],
-    'Stillwater Game': ['fish', null],
+    'Stillwater Game': ['game', null],
     'Wyatt the Wizard': ['wizard', null], 'FishOS AI': ['wizard', null],
     'Water Profile': ['weather', null],
-    'Season Recap': ['log', null], 'Year Recap': ['log', null],
+    'Season Recap': ['recap', null], 'Year Recap': ['recap', null],
     'Pre-trip Check': ['check', null],
     'Owner Tools': ['gear', null],
     'Account': ['user', 'gear'], 'ACCOUNT': ['user', 'gear'],
@@ -81,17 +86,17 @@
 
   /* Route (onclick go('...') / data-route) is the stable key: legacy
      label markup varies and label matching painted compass everywhere
-     live (V1.110). Route first, label fallback. */
+     live (V1.111). Route first, label fallback. */
   var ROUTES = {
-    'home': 'compass', 'dashboard': 'compass', 'trip': 'pin', 'trips': 'pin',
+    'home': 'compass', 'dashboard': 'compass', 'trip': 'trip', 'trips': 'trip',
     'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
-    'species-tracker': 'fish', 'fly-patterns': 'fly', 'fly-tying': 'fly',
+    'species-tracker': 'fish', 'fly-patterns': 'patterns', 'fly-pattern-index': 'patterns', 'fly-tying': 'fly',
     'gear': 'rod', 'account': 'user', 'locations': 'pin', 'maps': 'map',
     'calendar': 'calendar', 'tracking': 'trophy', 'inventory': 'box',
     'research': 'search', 'destinations': 'globe', 'resources': 'library',
     'fly-recipes': 'recipe', 'link-review': 'link',
-    'knots': 'knot', 'casting': 'rod', 'packing': 'backpack',
-    'fishing-game': 'fish', 'fishos-ai': 'wizard', 'upload': 'upload',
+    'knots': 'knot', 'casting': 'cast', 'packing': 'backpack',
+    'fishing-game': 'game', 'fishos-ai': 'wizard', 'upload': 'upload',
     'custom-icons': 'gear', 'gear-health': 'pulse'
   };
   function iconForRoute(route) {
@@ -136,7 +141,7 @@
     }
     var byRoute = iconForRoute(route);
     var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
-    if (!hit) { /* V1.110: legacy markup varies; match known label in text */
+    if (!hit) { /* V1.111: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {
@@ -175,12 +180,13 @@
   }
   function paint() {
     paintMenu();
+    if(global.FishOS?.organizeNav) global.FishOS.organizeNav();
     document.querySelectorAll('#side button.nav, #mobilebar button')
       .forEach(paintButton);
     /* Any in-page slot that opts in with data-icon-a. */
     document.querySelectorAll('[data-icon-a]').forEach(function (slot) {
       var name = slot.getAttribute('data-icon-a');
-      /* ROOT CAUSE V1.110 compass-everywhere: dataset.iconA writes the
+      /* ROOT CAUSE V1.111 compass-everywhere: dataset.iconA writes the
          data-icon-a attribute, so this loop re-matched every painted nav
          slot, read name='a:pin', svg() fell back to compass and overwrote
          the correct icon. Opt-in slots carry a bare icon name only. */

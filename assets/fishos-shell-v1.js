@@ -113,6 +113,8 @@
         closeDrawer();
         if (route && typeof global.go === 'function') {
           e.preventDefault();
+          // The captured click would otherwise also call the inline go().
+          e.stopPropagation();
           global.go(route);
         }
       }, true);

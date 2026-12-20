@@ -1,8 +1,12 @@
 # Fish OS — Work Checklist
 
-Version rule (Austin, Dec 18, 2026): every live push bumps version (V1.08 cut Dec 18; patch per push after). Tickets below remain awaiting owner review — version tracks live builds, acceptance closes tickets.
+Version rule: every live push bumps version. Repository build V1.112. Tickets below remain awaiting owner review — version tracks live builds, acceptance closes tickets.
 
 **Open count Dec 19, 2026 audit: 46 tickets** (27 after audit; +19 game-expansion tickets FISH-094–112 added Dec 19, 2026 per Austin: game is not all Stillwater. Was 40; FISH-037+030 combined −1, acceptance backlog FISH-078–089 archived for restart −12; see TICKET_HISTORY.md). Largest to smallest within each group. Accepted work remains current for three published releases, then moves to [ticket history](TICKET_HISTORY.md). Descriptions explain the expected behavior and verification limits.
+
+## V1.112 review update
+
+DEVELOPMENT.md records catch evidence and links (FISH-011/063), private media (FISH-034/035), and editable categories and personal country source reviews (FISH-009/021/024) for owner review. Synthetic and Chromium checks were reported. Physical iOS, real accounts and private cloud writes remain unverified. Source verification and production duplicate cleanup were not performed. No tickets are closed by this documentation update. Entries below retain their earlier status details for context.
 
 ## Pending
 

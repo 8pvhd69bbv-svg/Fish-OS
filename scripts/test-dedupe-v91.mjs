@@ -190,3 +190,51 @@ test('app-feel wiring: viewport lock, CSS rules, login layout math, banner text'
   assert.match(sw, /fishos-dedupe-v1\.js/);
   assert.match(sw, /fishos-app-feel-v1\.css/);
 });
+
+test('cleanup preview: would-merge groups, verify flag, no mutation, no apply path', () => {
+  const data = {
+    links: [
+      { title: 'Gauge', url: 'https://example.com/g?utm_source=x', notes: 'n1', tags: ['a'] },
+      { title: 'Gauge copy', url: 'https://www.example.com/g/', notes: 'n2', category: 'Research' },
+      { title: 'Title Only', url: '', notes: 't1' },
+      { title: 'title only!', url: '', notes: 't2' },
+      { title: 'Solo', url: 'https://example.com/solo' },
+    ],
+    rivers: [{ name: 'R', source: 'Gauge' }],
+  };
+  const before = JSON.stringify(data);
+  const pv = D.dedupePreview(data);
+  assert.equal(JSON.stringify(data), before, 'preview must not mutate input');
+  assert.equal(pv.previewOnly, true);
+  assert.equal(pv.deletes, 0);
+  assert.equal(pv.applyAvailable, false);
+  assert.deepEqual(plain(pv.requires), ['backup export', 'owner approval of exact cleanup']);
+  assert.equal(pv.total, 5);
+  assert.equal(pv.kept, 3);
+  assert.equal(pv.wouldMerge, 2);
+  assert.equal(pv.groups.length, 2);
+  assert.equal(pv.verifyGroups, 1);
+  const urlGroup = pv.groups.find((g) => !g.verify); // stable URL-derived ID matches first
+  assert.equal(urlGroup.copies, 2);
+  assert.equal(urlGroup.wouldMerge, 1);
+  assert.equal(urlGroup.verify, false);
+  assert.ok(urlGroup.keptFields.includes('category'));
+  assert.ok(urlGroup.keptFields.includes('tags'));
+  assert.equal(urlGroup.keptNotesLines, 2, 'both note lines preserved in preview');
+  const titleGroup = pv.groups.find((g) => g.verify);
+  assert.ok(titleGroup.matchedBy.includes('id') || titleGroup.matchedBy.includes('title'));
+  assert.match(pv.note, /No records were changed, merged, or deleted/);
+  assert.equal(D.dedupePreview({}).wouldMerge, 0);
+  assert.equal(D.dedupePreview(null).groups.length, 0);
+});
+
+test('preview UI wiring: preview-only panel, backup export, no apply/delete control', () => {
+  const js = fs.readFileSync(new URL('../assets/fishos-dedupe-v1.js', import.meta.url), 'utf8');
+  assert.match(js, /DEDUPE PREVIEW/);
+  assert.match(js, /Preview only — nothing has been merged or deleted/);
+  assert.match(js, /EXPORT BACKUP/);
+  assert.match(js, /fishos-dedupe-backup-v1/);
+  assert.doesNotMatch(js, /APPLY CLEANUP|DELETE DUPLICATES|applyCleanup/);
+  // Panel escapes record text (titles/urls are owner data, still untrusted HTML).
+  assert.match(js, /esc\(g\.title \|\| g\.url \|\| g\.id\)/);
+});

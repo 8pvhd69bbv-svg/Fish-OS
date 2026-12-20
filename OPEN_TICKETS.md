@@ -2,7 +2,7 @@
 
 Version rule (Austin, Dec 18, 2026): every live push bumps version (V1.08 cut Dec 18; patch per push after). Tickets below remain awaiting owner review — version tracks live builds, acceptance closes tickets.
 
-Largest to smallest within each group. Accepted work remains current for three published releases, then moves to [ticket history](TICKET_HISTORY.md). Descriptions explain the expected behavior and verification limits.
+**Open count Dec 19, 2026 audit: 27 tickets** (was 40; FISH-037+030 combined −1, acceptance backlog FISH-078–089 archived for restart −12; see TICKET_HISTORY.md). Largest to smallest within each group. Accepted work remains current for three published releases, then moves to [ticket history](TICKET_HISTORY.md). Descriptions explain the expected behavior and verification limits.
 
 ## Pending
 
@@ -10,12 +10,12 @@ Largest to smallest within each group. Accepted work remains current for three p
 |---|---|---|---|
 | FISH-009 | Connect verified private research to country pages | Large | PARTIAL Dec 18, 2026 (SW v21, Steelhead auth debug; SW v20, GT crew): country pages list owner sources resolved by stable source_id (FISH-091), text-match fallback flagged VERIFY, unresolved flagged; no research content invented; awaiting owner review — not accepted |
 | FISH-034 | Integrated photo/video library, viewer and upload | Large | PARTIAL — V1.073 protects attached files during deletion; full media library remains planned |
-| FISH-037 | Friend-code invites, messaging, permission-controlled sharing | Large | NEW |
+| FISH-037 | Friend sharing + second-user tester (combined FISH-037+FISH-030, Austin Dec 19, 2026) | Large | NEW/PREP DONE — friend-code invites, messaging, permission-controlled sharing; isolation harness + live checklist ready Dec 18; REQUIRES TESTER (Wyatt) for live second-account sign-in/upload/isolation run |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
 | FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; PS2 pass Dec 18, 2026 (SW v13): 5 species (cutthroat/steelhead), XP/levels, pond growth+breeding, feeding AI, drag/jumps/wind, parallax/particles/day-cycle; awaiting owner review |
 | FISH-093 | Map pins: Personal/Wishlist layers + KML/KMZ/GPX/CSV import | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v14); awaiting owner review — not accepted. In-app import only (owner imports his own files signed in; counts preview + confirm, dedupe same set+rounded coords+name, stable IDs), pins/tracks in account payload (map_pins/map_tracks), layer toggles + clustering/viewport filter + search + detail/directions on Maps & Locations, Tracks layer off by default. Parser validated locally against owner's two files (counts only, no pin data in repo). Same commit: mobile sidebar drawer (tap-outside/swipe/close/Esc), FISH-067 visibility (sidebar Fly Recipes item + banner on Fly Patterns/Tying/Materials), private/secret UI wording sweep (identifiers + security warnings unchanged) |
 | FISH-092 | Fish artwork asset library + Rio favicon | Large | IMPLEMENTED v1 Dec 18, 2026 on V1.0795 base (SW v7); awaiting owner review — not accepted. Registry for 195 species, Brown Trout (Rio) + Giant Trevally (owner-approved GT hub art, Dec 18) ready (2/195), resolver on species rows/detail, favicon/apple-touch embedded real Rio; home-screen icon still needs manual PNG upload; batches continue under this ticket |
-| FISH-091 | Duplicates major fix + signed-out read-only + app-feel (extends FISH-079) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v6); awaiting owner review — not accepted. Signed-out read-only (Option A), stable source IDs, dedupe-on-save/import merge, dedupe report tooling (cleanup of existing data still needs export + report review + owner approval), no pinch-zoom/glass-off/login-button app-feel fixes |
+| FISH-091 | Duplicates major fix + signed-out read-only + app-feel (extends FISH-079) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v6); awaiting owner review — not accepted. Signed-out read-only (Option A), stable source IDs, dedupe-on-save/import merge, dedupe report + cleanup PREVIEW tooling Dec 19 (in-app preview panel + backup export, no apply/delete path; cleanup of existing data still needs backup + preview review + owner approval), no pinch-zoom/glass-off/login-button app-feel fixes |
 | FISH-090 | Design revamp pass v1 (additive design layer, Rio mascot) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base; iPhone login-unreachable hotfix same day (safe-area/scroll fix, SW v4); glass-opacity + duplicate header fish fix same day (SW v5); awaiting owner review — not accepted |
 | FISH-067 | Fly recipes linked to material availability | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v9); awaiting owner review — not accepted. Route fly-recipes, have/out/substitute/missing vs tying inventory, gap list to Buy List, draft-from-pattern + JSON import/export, nothing seeded. Visibility fix Dec 18, 2026 (SW v14) after owner could not find it: sidebar Fly Recipes item + banner card atop Fly Patterns/Tying/Materials, signed-out read-only explained |
 | FISH-021 | Resource classification | Medium | PARTIAL |
@@ -38,14 +38,13 @@ Largest to smallest within each group. Accepted work remains current for three p
 
 | Ticket | Feature | Size | Status |
 |---|---|---|---|
-| FISH-014 | Safely consolidate legacy renderers | Large | PARTIAL — current renderer isolated; new page hooks share one dispatcher; legacy inline chain remains (22 wrappers after Dec 18-19, 2026 sessions 1-3: signed-out notice + backup/export card + V33 mapLinks wrappers consolidated onto shared dispatcher, zero visible change; session 3 local/unpushed awaiting batch, awaiting owner review) |
+| FISH-014 | Safely consolidate legacy renderers | Large | PARTIAL — current renderer isolated; new page hooks share one dispatcher; legacy inline chain remains (21 wrappers after Dec 18-19, 2026 sessions 1-4: signed-out notice + backup/export card + V33 mapLinks + V46 addStats wrappers consolidated onto shared dispatcher, zero visible change; session 4 local/unpushed awaiting batch, awaiting owner review) |
 | FISH-015 | Automatic current master and future updates | Large | Implemented; master/revision triggers and live snapshot/manifest parity rechecked October 25; awaiting acceptance |
 | FISH-017 | Historical record reconciliation | Large | Available historical sources reconciled; ambiguous source records retained; awaiting acceptance |
 | FISH-005 | Hosting portability | Medium | Public-only hosting bundle and migration runbook implemented; alternate-host sign-in verification pending |
-| FISH-013 | Account persistence | Medium | RLS and snapshot parity verified; isolation regressions pass; live two-account test remains FISH-030 |
+| FISH-013 | Account persistence | Medium | RLS and snapshot parity verified; isolation regressions pass; live two-account test remains FISH-037 (combined) |
 | FISH-026 | Recurring recovery checks | Medium | Automatic parity/download checks implemented; live snapshot and file-manifest parity rechecked October 25; offline recovery tests pass |
 | FISH-029 | Streamlined FishOS-branded login | Medium | Branded login, inline feedback, duplicate-submit guard, password visibility and keyboard submit implemented; live tester review pending |
-| FISH-030 | Invite and test second user safely | Medium | PREP DONE Dec 18, 2026 (SW v20): isolation harness (mock RLS partition tests) + live checklist in fishos-backend-v1.js; REQUIRES TESTER for live second-account sign-in/upload/isolation run |
 
 ## Recently accepted
 
@@ -101,9 +100,6 @@ Recurring recovery checks. Preserve current behavior while completing this featu
 
 Streamlined FishOS-branded login. Preserve current behavior while completing this feature. Verify the affected page and cloud persistence before marking it accepted.
 
-### FISH-030 — Invite and test second user safely
-
-Invite and test second user safely. Preserve current behavior while completing this feature. Verify the affected page and cloud persistence before marking it accepted.
 
 
 ### FISH-033 — Improve/install consistent fish, rod, map icon pack
@@ -122,9 +118,9 @@ Selectable section photos, photography portfolio and fly-tying photos. Preserve 
 
 Owner scope Dec 18, 2026: Austin's PERSONAL gear only (separate from Echo work warranty tool) — track each item's warranty policy, timelines/deadlines, and actually do the warranty process (file, track status, follow up). Gear warranty wizard. Preserve current behavior while completing this feature. Verify the affected page and cloud persistence before marking it accepted.
 
-### FISH-037 — Friend-code invites, messaging, permission-controlled sharing
+### FISH-037 — Friend sharing + second-user tester (combined FISH-037+FISH-030)
 
-Friend-code invites, messaging, permission-controlled sharing. Preserve current behavior while completing this feature. Verify the affected page and cloud persistence before marking it accepted.
+Combined Dec 19, 2026 per Austin (same work): friend-code invites, messaging, permission-controlled sharing, plus invite/test second user safely (isolation harness ready, live tester required). Preserve current behavior while completing this feature. Verify the affected page and cloud persistence before marking it accepted.
 
 ### FISH-038 — Installable FishOS app (PWA first)
 
@@ -151,26 +147,7 @@ Private research note organization. Preserve current behavior while completing t
 
 Owner priority Dec 18, 2026: "067 I need to" — build soon after FISH-038/090 review. Fly recipes linked to material availability. Preserve current behavior while completing this feature. Verify the affected page and cloud persistence before marking it accepted.
 
-## October 16 design directive — awaiting owner acceptance
-
-The prior local candidate reused FISH-068–073. Those IDs remain assigned to their original accepted work in TICKET_HISTORY.md; the new requests use FISH-078–085.
-
-| Ticket | Feature | Size | Status |
-|---|---|---|---|
-| FISH-078 | Reference page layouts and consistent UI across every existing page | Large | Implemented V1.068; awaiting owner review |
-| FISH-079 | Duplicate resources | Medium | One card per resource; Combine Copies preserves unique notes; Remove Resource removes its copies; awaiting acceptance. Owner note Dec 18, 2026: "sources" = his links + fishing info; needs stable IDs, dedupe enforced on save/import, references linked by ID (not string match); signed-out local-mode merge is a duplicate generator — addressed by FISH-091 (signed-out read-only, stable IDs, dedupe-on-save); existing-duplicate cleanup still needs export + dedupe-report review + owner approval first |
-| FISH-080 | Shared country atlas and geographic references | Medium | 193 existing entries mapped; private overlays retained |
-| FISH-081 | Inventory line brands, reel colors and retail cost | Medium | Implemented; synthetic save verified |
-| FISH-082 | Estimated resale with current online listings | Medium | Planning estimate and manual comparables implemented; automatic listings/brand model OPEN |
-| FISH-083 | One current handoff and local file cleanup | Small | Maintained; exact loose duplicates removed; recovery copies retained |
-| FISH-084 | Water Profile, Year Recap and Pre-trip Check | Medium | Implemented; Year Recap naming corrected in V1.0725; awaiting acceptance |
-| FISH-085 | Cancel backup exports across account changes | Medium | Implemented; delayed-query regression tests pass |
-
-FISH-014 audit: removed conflicting cosmetic layers and superseded UI candidate; established one current design renderer and stylesheet. Current/historical static dependencies have no missing or unreferenced assets. The current inline renderer-wrapper count is reported in DEVELOPMENT.md; inherited wrappers remain; four designed pages now bypass that chain. Further consolidation must preserve existing account/import/backup/trip behavior through incremental tests.
-
-### FISH-092 — Fish artwork asset library + Rio favicon
-
-Owner Dec 18, 2026: build a library of fish artwork referenced throughout the site (species named → that species' asset on its card/page); update favicon to real Rio. Implemented v1 Dec 18, 2026, awaiting owner review: registry manifest for all 195 unique catalog species (assets/fish-art/registry.js + README plan/style guide), resolver decorating Species Tracker rows, species detail hero and [data-fish-art] surfaces, Brown Trout (Rio) ready as embedded WebP, 35 priority-1 species queued, proposed next batch of 12 in README. Favicon + apple-touch-icon embedded real Rio; home-screen PWA icon still needs owner's manual 4-PNG upload (see FISH-038). Related: FISH-033 icon pack, FISH-035 section photos. Only owner acceptance closes; artwork batches continue under this ticket until filled or reprioritized.
+FISH-014 audit note retained in DEVELOPMENT.md. Further consolidation must preserve account/import/backup/trip behavior through incremental tests. Legacy wrapping: Austin Dec 19, 2026 — always run next session.
 
 ## Release practice
 
@@ -180,9 +157,9 @@ Responsive layout, release identity and cloud/session checks run every release. 
 
 The 30 browser annotations are tracked in DEVELOPMENT.md. Partial releases use the requested suffix; do not promote to a full Update without owner direction. No additional tickets were closed by this pass. FISH-040 is removed; current game work belongs to FISH-039.
 
-Backend evidence (October 18): all four public application tables have RLS; ownership policies constrain authenticated access; the file bucket is private; master and revision triggers exist and current snapshots match. The advisor flags leaked-password protection as disabled. No backend schema, permissions, credentials or private records were changed. A second account is required for FISH-030 live verification.
+Backend evidence (October 18): all four public application tables have RLS; ownership policies constrain authenticated access; the file bucket is private; master and revision triggers exist and current snapshots match. The advisor flags leaked-password protection as disabled. No backend schema, permissions, credentials or private records were changed. A second account is required for FISH-037 live verification.
 
-Continue remaining work in this order: FISH-030 live test once a tester is available; FISH-014 incremental renderer consolidation; FISH-005 alternate-host verification; FISH-009 source verification; FISH-034 media library; FISH-067 recipe/material matching; FISH-036 warranty flow; FISH-038 PWA; FISH-037 sharing; FISH-039 collection/growth. These remain planned work, not completed features.
+Continue remaining work in this order: FISH-037 live test once a tester is available; FISH-014 incremental renderer consolidation; FISH-005 alternate-host verification; FISH-009 source verification; FISH-034 media library; FISH-067 recipe/material matching; FISH-036 warranty flow; FISH-038 PWA; FISH-037 sharing; FISH-039 collection/growth. These remain planned work, not completed features.
 
 ## V1.073 maintenance update — October 25
 
@@ -195,15 +172,6 @@ Backend: four application tables retain RLS/ownership policies, private Storage 
 Seven navigation, research, packing, map and icon refinements implemented and checked; awaiting owner acceptance. General packing records are preserved. FISH-033 remains awaiting review.
 
 FISH-014 V1.076: map research-tools decorator now uses shared dispatcher; four focused regressions pass. Remaining legacy renderer consolidation stays open.
-
-## November 1 queued requests
-
-| Ticket | Feature | Status |
-|---|---|---|
-| FISH-086 | Search, select and add different USGS stations/rivers to flow panels | IMPLEMENTED V1.077 — awaiting owner review |
-| FISH-087 | Add Trip location search results cannot be selected | IMPLEMENTED V1.077 — awaiting owner review |
-| FISH-088 | Research tab under Resources in References | IMPLEMENTED V1.077 — awaiting owner review |
-| FISH-089 | Global search result click does not navigate to the selected location/record | IMPLEMENTED V1.077 — awaiting owner review |
 
 ## November 7 refinements — V1.079, awaiting owner review
 

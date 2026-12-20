@@ -2,7 +2,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 const html = new URL('../index.html', import.meta.url);
 const source=await readFile(html,'utf8');
-const publicAssets=new Set([...source.matchAll(/(?:src|href)=["']((?:assets|icons)\/[^"']+)["']/g)].map(m=>m[1]));
+const publicAssets=new Set([...source.matchAll(/(?:src|href)=["']((?:assets|icons)\/[^"']+)["']/g)].map(m=>m[1].split('?')[0]));
 // FISH-038 PWA files must be previewable for install testing.
 publicAssets.add('manifest.webmanifest');publicAssets.add('sw.js');
 // The standalone Stillwater frame has its own local stylesheet and game script.

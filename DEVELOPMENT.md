@@ -1,3 +1,39 @@
+# Fish OS — dedupe preview + security pass + FISH-014 session 4 (local, unpushed)
+
+December 19, 2026 (Pacific). No push, no version bump (parent batches);
+index.html and Fish_OS_V1.093.html kept byte-identical. Game/site-icon
+files untouched.
+
+- FISH-091 cleanup PREVIEW only: pure dedupePreview() in
+  assets/fishos-dedupe-v1.js (would-merge groups, copies, matched-by,
+  VERIFY title-only flags, kept fields + preserved note lines,
+  previewOnly/deletes:0/applyAvailable:false) + DEDUPE PREVIEW button
+  on Resources (signed-in) opening an escaped, preview-only panel with
+  EXPORT BACKUP (verified links copy + preview JSON download) and
+  DOWNLOAD REPORT. No apply/delete control exists; cleanup still
+  requires backup export -> owner reviews preview -> owner approves
+  the exact cleanup. Input never mutated (tested).
+- Security pass: CSP meta + strict-origin referrer re-verified (no
+  unsafe-eval, frame/form/worker/manifest self, only wildcard host is
+  *.supabase.co, https-only script/link refs, CDN exact pins);
+  secrets scan extended from entry-only to all top-level assets + sw.js
+  (sb_secret/private-key/AWS/GitHub-token patterns + service_role JWT
+  role check) — clean, publishable key only; signed-out read-only gate
+  at central persistData regression-tested. Auth/RLS notes unchanged:
+  RLS/ownership policies + private Storage bucket verified Oct 25, not
+  re-verified live; owner dashboard items remain leaked-password
+  protection (Pro plan), email confirmation/redirect allowlist check,
+  and FISH-030 second-account isolation test before inviting anyone.
+  No production schema/policy/data changed.
+- FISH-014 session 4: V46 addStats legacy wrapper -> shared
+  fishosRender725 dispatcher (deferred register). 22 -> 21 wrappers,
+  zero visible change: addStats now reuses the Miles logged stat that
+  dashboardStats already placed instead of appending a duplicate;
+  same slot, same values, idempotent (regression-tested). Next
+  candidates stay incremental; route-owning wrappers untouched.
+- Verification: focused dedupe/security/renderer 26/26; full suite +
+  check + audit in parent batch report.
+
 # Fish OS — FISH-014 renderer consolidation session 3 (local, unpushed)
 
 December 19, 2026 (Pacific). ONE more legacy wrapper consolidated,

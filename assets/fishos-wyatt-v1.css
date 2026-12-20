@@ -1,0 +1,138 @@
+/* Wyatt the Wizard chat revamp (owner, Dec 19, 2026).
+   Dark lime glass matching the design pass; replaces the legacy
+   beige ridge panel. Safe-area aware; sits above the mobile bar. */
+
+/* Floating Ask Wyatt button */
+body #fishAIBar{
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;z-index:99990;
+}
+body #fishAIBar button{
+  display:flex;align-items:center;gap:8px;min-height:52px;
+  padding:8px 16px 8px 12px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(24,40,26,.98),rgba(13,22,15,.98));
+  color:#eef5e4;border:1px solid rgba(121,201,0,.55);
+  box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 3px rgba(121,201,0,.12);
+  font:700 13px system-ui;letter-spacing:.02em;
+}
+body #fishAIBar button:hover{border-color:#a8e63a;color:#d6ff7a}
+.wyatt-bar-icon{color:#a8e63a}
+body #fishAIBar .wizard-label{white-space:nowrap;text-align:left}
+
+/* Chat panel */
+body #fishAIPanel{
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));right:20px;
+  width:min(420px,calc(100vw - 24px));
+  max-height:min(78dvh,730px);
+  background:linear-gradient(180deg,rgba(21,34,23,.99),rgba(10,18,12,.99));
+  color:#eef5e4;border:1px solid rgba(121,201,0,.45);border-radius:18px;
+  box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;
+}
+body #fishAIPanel header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;background:rgba(121,201,0,.10);
+  border-bottom:1px solid rgba(121,201,0,.35);color:#eef5e4;
+}
+.wyatt-head{display:flex;align-items:center;gap:10px;min-width:0}
+.wyatt-head-icon{
+  width:38px;height:38px;min-width:38px;flex-basis:38px;border-radius:50%;
+  background:#070e0d;border:1px solid rgba(121,201,0,.55);color:#a8e63a;
+}
+.wyatt-head-icon svg{width:24px;height:24px}
+.wyatt-head-text{display:flex;flex-direction:column;line-height:1.25}
+.wyatt-head-text b{font-size:15px;color:#d6ff7a}
+.wyatt-head-text small{font-size:11px;color:#b7c9a4;font-weight:400}
+.wyatt-close{
+  min-width:44px;min-height:44px;border-radius:50%;cursor:pointer;
+  background:transparent;color:#d6ff7a;border:1px solid rgba(121,201,0,.4);
+  font-size:15px;
+}
+.wyatt-close:hover{border-color:#a8e63a}
+
+/* Bubbles */
+body #fishAIHistory{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  min-height:150px;max-height:44dvh;padding:14px;background:transparent;
+  display:flex;flex-direction:column;gap:10px;white-space:normal;
+}
+.wyatt-bubble{
+  max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.5;
+  font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;
+  -webkit-user-select:text;user-select:text;
+}
+.wyatt-bubble b{display:block;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:4px}
+.wyatt-bubble.wyatt{
+  align-self:flex-start;background:rgba(24,40,26,.98);
+  border:1px solid rgba(121,201,0,.35);border-bottom-left-radius:4px;
+}
+.wyatt-bubble.wyatt b{color:#a8e63a}
+.wyatt-bubble.you{
+  align-self:flex-end;background:linear-gradient(135deg,#8fe000,#5da300);
+  color:#0a1405;border-bottom-right-radius:4px;
+}
+.wyatt-bubble.you b{color:#274d00}
+.wyatt-bubble.error{
+  align-self:flex-start;background:rgba(60,26,18,.95);
+  border:1px solid rgba(255,155,138,.55);border-bottom-left-radius:4px;
+}
+.wyatt-bubble.error b{color:#ff9b8a}
+
+/* Suggestion chips */
+.wyatt-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 4px}
+.wyatt-chip{
+  min-height:36px;padding:6px 10px;border-radius:999px;cursor:pointer;
+  background:rgba(121,201,0,.10);color:#d6ff7a;
+  border:1px solid rgba(121,201,0,.4);font-size:12px;
+}
+.wyatt-chip:hover{border-color:#a8e63a;background:rgba(121,201,0,.18)}
+
+/* Composer */
+body #fishAIPanel label{color:#b7c9a4;font-size:12.5px}
+body #fishAIPanel textarea{
+  width:100%;box-sizing:border-box;min-height:52px;max-height:140px;
+  padding:10px 12px;margin-top:8px;resize:vertical;
+  background:#0a140d;color:#eef5e4;font-size:16px; /* stops iOS focus zoom */
+  border:1px solid rgba(121,201,0,.4);border-radius:12px;
+}
+body #fishAIPanel textarea:focus{
+  border-color:#a8e63a;outline:none;box-shadow:0 0 0 3px rgba(121,201,0,.22);
+}
+body #fishAIPanel .fishControls{
+  padding:6px 14px 4px;display:flex;gap:8px;flex-wrap:wrap;
+}
+body #fishAIPanel .fishControls button{
+  min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;
+  background:#12211a;color:#d6ff7a;border:1px solid rgba(121,201,0,.4);
+  font:700 12px system-ui;letter-spacing:.06em;
+}
+body #fishAIPanel .fishControls button:hover{border-color:#a8e63a}
+body #fishAIPanel .fishAIButton{
+  background:linear-gradient(135deg,#8fe000,#5da300)!important;
+  color:#0a1405!important;border-color:transparent!important;
+  box-shadow:0 6px 18px rgba(121,201,0,.35);
+}
+body #fishAIPanel .fishAIButton:disabled{opacity:.6;cursor:wait}
+body #fishAIStatus{padding:6px 14px 12px;color:#b7c9a4;font-size:12px}
+
+body #fishAIFieldActions{background:rgba(13,22,15,.98);border:1px solid rgba(121,201,0,.4);border-radius:999px;padding:6px}
+/* Field actions follow the rename too */
+body #fishAIFieldActions button{
+  background:#12211a;color:#d6ff7a;border:1px solid rgba(121,201,0,.5);
+  border-radius:999px;min-height:40px;padding:7px 12px;
+  font:700 11px system-ui;letter-spacing:.05em;cursor:pointer;
+}
+
+@media(max-width:799px){
+  body #fishAIBar{
+    bottom:calc(74px + env(safe-area-inset-bottom,0px));right:12px;
+  }
+  body #fishAIPanel{
+    right:8px;left:8px;width:auto;
+    bottom:calc(138px + env(safe-area-inset-bottom,0px));
+    max-height:min(72dvh,640px);
+  }
+  .wyatt-bubble{max-width:92%}
+}
+@media(prefers-reduced-motion:reduce){
+  body #fishAIBar button,body #fishAIPanel{transition:none!important}
+}

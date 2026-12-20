@@ -1,14 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Stillwater — Pyramid Dawn</title><link rel="stylesheet" href="stillwater-game.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Stillwater — Fish-OS Arcade</title><link rel="stylesheet" href="stillwater-game.css"></head><body>
 <main class="game" id="game">
- <canvas id="scene" aria-label="First-person Pyramid Lake dawn. Hold to charge cast, release to cast, hold to reel."></canvas>
- <header class="hud top"><div><b>PYRAMID DAWN</b><span id="clock">06:12 · calm · ladder</span></div><div class="wallet">◈ <b id="coins">0</b> · <b id="xp">0</b> XP · LV <b id="level">1</b></div></header>
- <div class="hud msg" id="msg" role="status">Pick a fly. Hold CAST, release in the gold.</div>
- <div class="hud power" id="powerWrap" hidden><i id="powerFill"></i><em></em></div>
- <div class="hud tension" id="tensionWrap" hidden><span>TENSION</span><div><i id="tensionFill"></i><em></em></div></div>
- <nav class="hud flies" id="flies"></nav>
- <button class="hud tankbtn" id="tankBtn" type="button">TANK <b id="tankCount">0</b></button>
- <button class="hud action" id="action" type="button">HOLD TO CAST</button>
- <section class="card" id="catchCard" hidden></section>
- <section class="card" id="tankCard" hidden></section>
+ <canvas id="scene" aria-label="Stillwater fishing scene. Hold to charge cast, release to cast forward."></canvas>
+
+ <!-- ONE top HUD: place, clock/weather, message, wallet, and every menu button live here. -->
+ <header class="hud" id="hud">
+  <div class="hud-row">
+   <div class="hud-place"><b id="locName">PYRAMID LAKE</b><span id="clock">06:12 · Dawn · Calm</span></div>
+   <div class="hud-wallet"><span class="coin" aria-hidden="true"></span><b id="coins">0</b><span class="dot">·</span><b id="xp">0</b> XP<span class="dot">·</span>LV <b id="level">1</b></div>
+   <nav class="hud-btns" aria-label="Game menus">
+    <button type="button" data-open="tank">TANK <b id="tankCount">0</b></button>
+    <button type="button" data-open="shop">SHOP</button>
+    <button type="button" data-open="spots">SPOTS</button>
+    <button type="button" data-open="quests">QUESTS <b id="questBadge" hidden>!</b></button>
+    <button type="button" id="soundBtn" aria-label="Toggle sound">SOUND ON</button>
+    <button type="button" data-open="pause">MENU</button>
+   </nav>
+  </div>
+  <div class="hud-msg" id="msg" role="status">Pick a fly. Hold CAST, release in the gold.</div>
+  <div class="hud-xpbar"><i id="xpFill"></i></div>
+ </header>
+
+ <div class="meter power" id="powerWrap" hidden><i id="powerFill"></i><em></em><span>POWER</span></div>
+ <div class="meter tension" id="tensionWrap" hidden><span>TENSION</span><div><i id="tensionFill"></i><em></em></div></div>
+
+ <nav class="flies" id="flies" aria-label="Fly box"></nav>
+ <button class="action" id="action" type="button">HOLD TO CAST</button>
+ <div class="pad-hints" id="padHints" hidden>
+  <span><i class="xb a">A</i> cast / reel</span><span><i class="xb x">X</i> fly</span><span><i class="xb y">Y</i> tank</span><span><i class="xb b">B</i> back</span><span>stick aim</span>
+ </div>
+
+ <section class="overlay" id="startMenu">
+  <div class="menu-card">
+   <div class="eyebrow">FISH-OS ARCADE</div>
+   <h1>STILLWATER</h1>
+   <p class="tagline">Ladder mornings at Pyramid. Your pins, your spots, your tank.</p>
+   <button class="big-btn primary" id="continueBtn" type="button">CONTINUE</button>
+   <button class="big-btn" id="newBtn" type="button">NEW GAME</button>
+   <button class="big-btn" id="howBtn" type="button">HOW TO PLAY</button>
+   <p class="menu-foot" id="menuFoot">Touch, mouse, keyboard (Space / arrows), or Xbox controller.</p>
+   <div class="pad-row"><span><i class="xb a">A</i> select</span><span><i class="xb b">B</i> back</span><span><i class="xb x">X</i> change fly</span><span><i class="xb y">Y</i> tank</span></div>
+  </div>
+ </section>
+
+ <section class="overlay" id="panel" hidden>
+  <div class="panel-card">
+   <header class="panel-head"><h2 id="panelTitle">Tank</h2><button type="button" id="panelClose" aria-label="Close">CLOSE <i class="xb b">B</i></button></header>
+   <div class="panel-body" id="panelBody"></div>
+  </div>
+ </section>
+
+ <section class="overlay" id="catchOverlay" hidden>
+  <div class="catch-card">
+   <div class="eyebrow" id="catchEyebrow">LANDED</div>
+   <canvas id="catchCanvas" width="440" height="220" aria-label="Your catch, drawn to size"></canvas>
+   <h2 id="catchName">Lahontan Cutthroat</h2>
+   <p class="catch-stats" id="catchStats"></p>
+   <p class="catch-reward" id="catchReward"></p>
+   <div class="catch-btns">
+    <button class="big-btn primary" id="keepBtn" type="button">KEEP IN TANK</button>
+    <button class="big-btn" id="releaseBtn" type="button">RELEASE</button>
+   </div>
+  </div>
+ </section>
 </main>
-<script src="stillwater-pyramid-art.js"></script><script src="stillwater-game.js"></script></body></html>
+<script src="stillwater-game.js"></script></body></html>

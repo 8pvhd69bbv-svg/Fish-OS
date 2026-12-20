@@ -26,7 +26,7 @@
     'Research': ['nymph', 'book'], 'Destinations': ['salmon', 'globe'],
     'Resources': ['streamer', 'book'], 'Knots': ['reel', 'fly'],
     'Casting': ['casting', 'trip'], 'Packing': ['vest', 'box'],
-    'Stillwater Game': ['rainbow'], 'FishOS AI': ['hat'],
+    'Stillwater Game': ['rainbow'], 'Wyatt the Wizard': ['hat'], 'FishOS AI': ['hat'],
     'Water Profile': ['brook'], 'Season Recap': ['net'], 'Year Recap': ['net'],
     'Pre-trip Check': ['waders'], 'Owner Tools': ['rod'],
     'Account': ['hat', 'gear'], 'Upload': ['box', 'box'],
@@ -35,6 +35,8 @@
   let observedRoot;
   const observer = new MutationObserver(paint);
   function paint() {
+    /* Icon set A (Dec 19, 2026) owns sidebar icons sitewide. */
+    if (window.FishIconsA) return;
     const root = document.getElementById('side');
     if (!root) return;
     // Ignore our own child changes, and watch only the sidebar (never the page).

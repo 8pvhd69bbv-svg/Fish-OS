@@ -1,0 +1,64 @@
+/* Icon set A + header bubble + app-shell scroll (owner, Dec 19, 2026).
+   Loaded last. Clean line icons, lime on dark, every width.
+   Scroll contract: header fixed in flow, left column scrolls itself,
+   #main is the one page scroller and route changes land at its top. */
+
+/* --- set A icons --- */
+.ico-a{
+  width:22px;height:22px;min-width:22px;flex:0 0 22px;
+  display:inline-grid;place-items:center;
+  color:#a8e63a;background:none!important;border-radius:0;
+}
+.ico-a svg{width:22px;height:22px;display:block}
+.ico-a img{width:22px;height:22px;object-fit:contain}
+#side button.nav{gap:10px}
+#side button.nav.active .ico-a{color:#d6ff7a;filter:drop-shadow(0 0 6px rgba(121,201,0,.55))}
+#side button.nav:hover .ico-a{color:#d6ff7a}
+body .mobilebar button .ico-a{margin:0 auto 2px;color:#8fce2e}
+body .mobilebar button.active .ico-a{color:#d6ff7a;filter:drop-shadow(0 0 6px rgba(121,201,0,.6))}
+/* Legacy sprite/vector slots never show through set A. */
+#side .ico-a .nav-sprite74,#side .ico-a .nav-brown72,#side .ico-a .nav-fly72{display:none!important}
+
+/* --- header icon: background fills the whole bubble --- */
+.rio-mascot{
+  width:104px;height:48px;padding:0;flex:none;overflow:hidden;
+  border-radius:999px;background:#070e0d;
+  border:1px solid rgba(121,201,0,.55);
+  box-shadow:0 0 0 3px rgba(121,201,0,.12),0 4px 14px rgba(0,0,0,.35);
+  display:block;
+}
+.rio-mascot img{
+  width:100%!important;height:100%!important;display:block;
+  object-fit:cover;object-position:center;transform:none!important;
+}
+@media(max-width:640px){.rio-mascot{width:88px;height:42px}}
+
+/* --- app-shell scroll: left column + main scroll independently --- */
+html,body{height:100%}
+body{overflow:hidden}
+body .app{
+  height:100dvh;min-height:0;display:flex;flex-direction:column;
+}
+body .app .top{flex:none;position:relative}
+body .shell{flex:1;min-height:0}
+body #side{
+  height:auto;max-height:none;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  touch-action:pan-y;scrollbar-gutter:stable;
+}
+body #main{
+  min-height:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scroll-behavior:auto;
+}
+@media(min-width:800px){
+  body .shell{display:grid;grid-template-columns:224px minmax(0,1fr)}
+  body .shell.sidecollapsed{grid-template-columns:minmax(0,1fr)}
+  body #side{position:relative;top:auto}
+}
+@media(max-width:799px){
+  body .shell{display:flex;flex-direction:column}
+  body #main{flex:1}
+  /* Drawer keeps its own full-height scroll (shell-v1 positions it). */
+  body #side{height:100dvh;touch-action:pan-y}
+}

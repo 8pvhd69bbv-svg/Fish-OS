@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.093.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.094.html', import.meta.url), 'utf8');
 
-test('legacy inline render wrapper count drops 25 -> 22 (sessions 1+2+3)', () => {
-  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 22);
+test('legacy inline render wrapper count drops 25 -> 21 (sessions 1+2+3+4)', () => {
+  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 21);
   assert.match(html, /FISH-014 session 1/);
   assert.match(html, /FISH-014 session 2/);
   assert.match(html, /FISH-014 session 3/);
+  assert.match(html, /FISH-014 session 4/);
   assert.equal(html, versioned);
 });
 
@@ -107,4 +108,55 @@ test('session 3: V33 mapLinks hook keeps setTimeout(0) append ordering', () => {
     hook.after(); timers[0].fn();
     assert.equal(children.length, 0, page);
   }
+});
+
+test('session 4: addStats hook reuses existing Miles logged stat, no duplicate', () => {
+  const fnStart = html.indexOf(' function addStats(){');
+  const fnEnd = html.indexOf(' /* FISH-014 session 4', fnStart);
+  assert.ok(fnStart > 0 && fnEnd > fnStart);
+  const regStart = html.indexOf(' function registerAddStats()', fnEnd);
+  const regEnd = html.indexOf(' addStats();', regStart);
+  const block = html.slice(fnStart, fnEnd) + html.slice(regStart, regEnd) + 'addStats();';
+  // Fake dashstats as dashboardStats (outer wrapper) leaves it: Hours +
+  // Miles logged already placed, Miles without data-fishos-mileage.
+  function stat(label, value) {
+    const b = { textContent: value };
+    const span = { textContent: label };
+    return { className: 'stat', dataset: {}, children: [b, span],
+      get textContent() { return b.textContent + span.textContent; },
+      querySelector: (sel) => sel === 'b' ? b : sel === 'span' ? span : null,
+      addEventListener: () => {} };
+  }
+  const hours = stat('Hours fished', '0.0');
+  const miles = stat('Miles logged', '9.9');
+  const stats = { children: [hours, miles],
+    querySelector: (sel) => stats.children.find((x) => sel === '[data-fishos-mileage]' && x.dataset.fishosMileage) || null,
+    querySelectorAll: (sel) => sel === '.stat' ? stats.children : [],
+    appendChild: (el) => stats.children.push(el) };
+  let hook = null;
+  const c = vm.createContext({
+    console,
+    state: { page: 'home' },
+    DATA: { trip_sessions: [{ miles_fished: 3.25, hours: 2 }, { miles_fished: 1.25, hours: 1 }], trips: [] },
+    go: () => {},
+    document: {
+      readyState: 'complete',
+      querySelector: (sel) => sel === '#main .dashstats' ? stats : null,
+      createElement: () => stat('', ''),
+      addEventListener: () => {}
+    }
+  });
+  c.window = c; c.globalThis = c;
+  c.fishosRender725 = { register: (h) => { hook = h; } };
+  vm.runInContext(block, c);
+  assert.ok(hook && typeof hook.after === 'function', 'registered on dispatcher');
+  assert.equal(stats.children.length, 2, 'no duplicate Miles logged appended');
+  assert.equal(miles.dataset.fishosMileage, '1');
+  assert.equal(miles.querySelector('b').textContent, '4.5');
+  assert.equal(hours.querySelector('b').textContent, '3.0');
+  hook.after(); // idempotent on re-render
+  assert.equal(stats.children.length, 2);
+  c.state.page = 'resources';
+  hook.after(); // other pages untouched
+  assert.equal(stats.children.length, 2);
 });

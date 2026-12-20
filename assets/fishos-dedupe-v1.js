@@ -243,6 +243,44 @@
       note: 'Report only. No records were changed. Review groups, export a backup, then approve cleanup before any merge runs on real data.' };
   }
 
+  /* Cleanup PREVIEW only (Dec 19, 2026): what a future approved cleanup
+     WOULD merge, group by group. Pure: input is never mutated, nothing
+     is deleted or merged, and there is deliberately no apply path here.
+     Applying still requires: backup export -> owner reviews this
+     preview -> owner approves the exact cleanup. */
+  function dedupePreview(data) {
+    var d = data && typeof data === 'object' ? data : {};
+    var links = Array.isArray(d.links) ? d.links : [];
+    var r = dedupeList(links);
+    var byId = {};
+    r.items.forEach(function (item) { byId[item.id] = item; });
+    var groups = r.report.groups.map(function (g) {
+      var kept = byId[g.id] || {};
+      return {
+        id: g.id, title: g.title, url: g.url, copies: g.copies,
+        wouldMerge: g.copies - 1, matchedBy: g.matchedBy.slice(),
+        verify: !!g.verify,
+        keptFields: Object.keys(kept).filter(function (k) {
+          return kept[k] != null && kept[k] !== '';
+        }).sort(),
+        keptNotesLines: String(kept.notes || kept.note || '')
+          .split(/\n+/).filter(function (x) { return x.trim(); }).length
+      };
+    });
+    var report = dedupeReport(d);
+    return {
+      generated: 'fishos-dedupe-preview-v1',
+      previewOnly: true, deletes: 0, applyAvailable: false,
+      requires: ['backup export', 'owner approval of exact cleanup'],
+      total: r.report.total, kept: r.report.kept,
+      wouldMerge: r.report.merged, groups: groups,
+      verifyGroups: groups.filter(function (g) { return g.verify; }).length,
+      collections: report.collections,
+      note: 'Preview only. No records were changed, merged, or deleted. ' +
+        'Export a backup and get owner approval before any cleanup runs.'
+    };
+  }
+
   function canWrite(session) {
     return !!(session && session.loggedIn);
   }
@@ -275,7 +313,7 @@
     normalizeUrl: normalizeUrl, normalizeTitle: normalizeTitle, stableId: stableId,
     ensureId: ensureId, matchKind: matchKind, mergeRecords: mergeRecords,
     dedupeList: dedupeList, upsert: upsert, resolveSourceId: resolveSourceId,
-    applySourceIds: applySourceIds, dedupeReport: dedupeReport,
+    applySourceIds: applySourceIds, dedupeReport: dedupeReport, dedupePreview: dedupePreview,
     canWrite: canWrite, guardWrite: guardWrite, localCopyNotice: localCopyNotice,
     verifiedBackup: verifiedBackup, LEGACY_LOCAL_KEYS: LEGACY_LOCAL_KEYS
   };
@@ -313,6 +351,66 @@
     });
     download('fishos-local-copy-export.json', JSON.stringify(
       { format: 'fishos-local-copy-export-v1', exported_at: new Date().toISOString(), keys: out }, null, 2));
+  };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  api.preview = function () {
+    var data = (global.DATA && typeof global.DATA === 'object') ? global.DATA : {};
+    return dedupePreview(data);
+  };
+  /* Pre-cleanup backup: verified copy of current links + the preview it
+     belongs to. Download only; restoring/applying is a separate,
+     owner-approved step that does not exist in this layer. */
+  api.exportCleanupBackup = function () {
+    var data = (global.DATA && typeof global.DATA === 'object') ? global.DATA : {};
+    var links = Array.isArray(data.links) ? data.links : [];
+    var backup = verifiedBackup(links);
+    if (backup === null) return false;
+    download('fishos-dedupe-backup.json', JSON.stringify({
+      format: 'fishos-dedupe-backup-v1', exported_at: new Date().toISOString(),
+      links: JSON.parse(backup), preview: dedupePreview(data)
+    }, null, 2));
+    return true;
+  };
+  api.togglePreview = function () {
+    var main = document.getElementById('main');
+    if (!main) return;
+    var old = document.getElementById('fishos91-preview');
+    if (old) { old.remove(); return; }
+    var pv = api.preview();
+    var panel = document.createElement('div');
+    panel.id = 'fishos91-preview';
+    panel.className = 'card fishos91-preview';
+    var rows = pv.groups.slice(0, 50).map(function (g) {
+      return '<li><b>' + esc(g.title || g.url || g.id) + '</b> — ' + g.copies +
+        ' copies, would merge ' + g.wouldMerge + ' (matched by ' +
+        esc(g.matchedBy.join(', ')) + ')' + (g.verify ? ' <b>VERIFY</b>' : '') +
+        '<div class="muted small">Kept record would carry: ' +
+        esc(g.keptFields.join(', ') || 'no fields') + '; ' + g.keptNotesLines +
+        ' note line(s) preserved.</div></li>';
+    }).join('');
+    panel.innerHTML = '<h3>Duplicate cleanup preview</h3>' +
+      '<p><b>Preview only — nothing has been merged or deleted.</b> ' +
+      pv.total + ' links, ' + pv.kept + ' kept, ' + pv.wouldMerge +
+      ' would merge across ' + pv.groups.length + ' group(s)' +
+      (pv.verifyGroups ? ', ' + pv.verifyGroups + ' flagged VERIFY (title-only match)' : '') +
+      '.</p>' +
+      (rows ? '<ul>' + rows + '</ul>' : '<p>No duplicate groups found.</p>') +
+      (pv.groups.length > 50 ? '<p class="muted small">Showing first 50 groups; download the report for all.</p>' : '') +
+      '<p class="muted small">Cleanup runs only after a backup export and owner approval of the exact cleanup. There is no apply/delete button here by design.</p>' +
+      '<div class="toolbar"><button class="btn" id="fishos91-preview-backup" type="button">EXPORT BACKUP</button>' +
+      '<button class="btn" id="fishos91-preview-report" type="button">DOWNLOAD REPORT</button>' +
+      '<button class="btn" id="fishos91-preview-close" type="button">CLOSE PREVIEW</button></div>';
+    var bar = main.querySelector('.toolbar');
+    if (bar && bar.parentNode) bar.parentNode.insertBefore(panel, bar.nextSibling);
+    else main.prepend(panel);
+    document.getElementById('fishos91-preview-backup').onclick = api.exportCleanupBackup;
+    document.getElementById('fishos91-preview-report').onclick = api.downloadReport;
+    document.getElementById('fishos91-preview-close').onclick = api.togglePreview;
   };
 
   var lastBackup = null;
@@ -391,6 +489,12 @@
         rb.title = 'Download duplicate counts/groups. Changes nothing.';
         rb.onclick = api.downloadReport;
         bar.appendChild(rb);
+        var pb = document.createElement('button');
+        pb.id = 'fishos91-preview-btn'; pb.className = 'btn'; pb.type = 'button';
+        pb.textContent = 'DEDUPE PREVIEW';
+        pb.title = 'Preview what an approved cleanup would merge. Changes nothing.';
+        pb.onclick = api.togglePreview;
+        bar.appendChild(pb);
       }
     }
   }

@@ -1987,7 +1987,7 @@ let render0=window.render;window.render=function(...a){let res=render0.apply(thi
 <script id="fishos-v53-core">
 (function(){
 'use strict';
-const VER='V1.088', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
+const VER='V1.089', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const array=x=>Array.isArray(x)?x:[];
 function boot(){const old=state.supabase||{};if(old.url!==SUPA_URL||!old.key){state.supabase={url:SUPA_URL,key:PUB};fishStorage.setItem('fishos_supabase',JSON.stringify(state.supabase));}}
@@ -2000,7 +2000,7 @@ return shell(current?'My FishOS Account':'Welcome to FishOS','Fishing records, s
 '<div class="card"><h3>SIGNED IN</h3><p>'+mail+'</p><p>Cloud status: '+esc(state.cloudStatus||'Checking')+'</p><button class="btn" onclick="logoutSupabase()">SIGN OUT</button><button class="btn" onclick="go(\'account-settings\')">ADVANCED ACCOUNT TOOLS</button></div>':
 '<div class="card loginbox"><h3>LOG IN</h3><p>Use your FishOS email and password. You do not need to configure the database.</p><div class="form"><label>Email<input type="email" id="pemail" autocomplete="email" placeholder="Email"></label><label>Password<input type="password" id="ppass" autocomplete="current-password"></label><button class="btn gold" onclick="passwordSignIn()">SIGN IN</button><button class="btn" onclick="magicLogin()">EMAIL ME A SIGN-IN LINK</button><button class="btn" onclick="forgotPassword()">FORGOT PASSWORD — EMAIL RESET LINK</button><p class="muted">No account yet? Ask the FishOS administrator for an invite during testing.</p><p id="f53loginstate" class="muted"></p></div></div>');
 }
-function game(){return shell('Stillwater','FishOS Arcade / A fly-fishing adventure', '<iframe id="stillwater-game" title="Stillwater fly-fishing game" src="assets/stillwater-game.html?v=30" style="display:block;width:100%;height:760px;max-height:calc(100dvh - 170px);min-height:600px;border:0;border-radius:18px;background:#102b2b" allow="fullscreen"></iframe>')}
+function game(){return shell('Stillwater','FishOS Arcade / A fly-fishing adventure', '<iframe id="stillwater-game" title="Stillwater fly-fishing game" src="assets/stillwater-game.html?v=31" style="display:block;width:100%;height:760px;max-height:calc(100dvh - 170px);min-height:600px;border:0;border-radius:18px;background:#102b2b" allow="fullscreen"></iframe>')}
 function resources(){
 const data=array(DATA.links),cat=['All','Fly Shop','Regulations','Research','Outfitters'];let active=window.f53category||'All';let query=window.f53search||'';
 const classify=x=>{const stored=String(x.category||'').trim();if(cat.includes(stored)&&stored!=='All')return stored;const s=[x.title,x.name,x.url,x.tags,x.notes].join(' ').toLowerCase();if(/regulat|license|fish and wildlife|fish and game|odfw|wdfw|fwp\.mt|wildlife\.ca\.gov/.test(s))return 'Regulations';if(/outfitter|fishing guide|guided fishing|fishing lodge|fly fishing lodge|fly fish camp/.test(s))return 'Outfitters';if(/fly.?shop|fly.?store|flyfishfood|tridentflyfishing|bigyfly|jstockard|avidmax|the fly shop/.test(s))return 'Fly Shop';return 'Research'};
@@ -2042,7 +2042,7 @@ function release(){
  const main=document.getElementById('main');if(!main||state.page!=='home')return;
  let chip=document.getElementById('fishos-release-chip');
  if(!chip){chip=document.createElement('div');chip.id='fishos-release-chip';const hero=main.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',chip);else main.prepend(chip)}
- chip.textContent='FISH OS V1.088';
+ chip.textContent='FISH OS V1.089';
 }
 function pond(){
  if(document.getElementById('stillwater-game'))return;
@@ -2129,7 +2129,7 @@ setTimeout(tools,60);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',registerBackup,{once:true});else registerBackup();
  setTimeout(()=>{build();backupCard()},150);
 })();
-</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.088';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
+</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.089';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
 (() => {
   /* FISH-014 session 1 (Dec 18, 2026): this signed-out notice was a legacy
      window.render wrapper; consolidated onto the shared fishosRender725
@@ -2173,7 +2173,7 @@ setTimeout(tools,60);
 <script src="assets/fishos-calendar-v1-0725.js"></script>
 <script src="assets/fishos-details-v1-0725.js"></script>
 <script src="assets/fishos-account-v1-0725.js"></script>
-<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.088';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.088')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
+<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.089';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.089')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-074.css">
 <script src="assets/fishos-navigation-v1-074.js"></script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-075.css">
@@ -2183,18 +2183,18 @@ setTimeout(tools,60);
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="fishos-white-alpha75" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 3 0"/></filter></defs></svg>
 <script src="assets/fishos-navigation-v1-077.js"></script>
 <script src="assets/fishos-search-v1-078.js"></script>
-<script src="assets/fishos-flows-v1-0795.js"></script>
+<script src="assets/fishos-flows-v1-0795.js?v=31"></script>
 <link rel="stylesheet" href="assets/fishos-refinements-v1-079.css">
 <script src="assets/fishos-species-v1-0795.js"></script>
 <script src="assets/fishos-knots-v1-079.js"></script>
-<script src="assets/fishos-pwa-v1-0795.js?v=30"></script>
+<script src="assets/fishos-pwa-v1-0795.js?v=31"></script>
 <link rel="stylesheet" href="assets/fishos-design-pass-v1.css">
 <script src="assets/fishos-design-pass-v1.js"></script>
-<link rel="stylesheet" href="assets/fishos-app-feel-v1.css?v=30"><link rel="stylesheet" href="assets/fishos-fish-art-v1.css">
-<script src="assets/fishos-dedupe-v1.js?v=30"></script><script src="assets/fish-art/registry.js"></script><script src="assets/fishos-fish-art-v1.js"></script>
+<link rel="stylesheet" href="assets/fishos-app-feel-v1.css?v=31"><link rel="stylesheet" href="assets/fishos-fish-art-v1.css">
+<script src="assets/fishos-dedupe-v1.js?v=31"></script><script src="assets/fish-art/registry.js"></script><script src="assets/fishos-fish-art-v1.js"></script>
 <script src="assets/fishos-recipes-v1.js"></script>
 <script src="assets/fishos-warranty-v1.js"></script>
-<script src="assets/fishos-shell-v1.js?v=30"></script>
-<script src="assets/fishos-pins-v1.js?v=30"></script>
-<script src="assets/fishos-auth-persist-v1.js?v=30"></script><script src="assets/fishos-backend-v1.js?v=30"></script><script src="assets/fishos-diag-v1.js?v=30"></script>
+<script src="assets/fishos-shell-v1.js?v=31"></script>
+<script src="assets/fishos-pins-v1.js?v=31"></script>
+<script src="assets/fishos-auth-persist-v1.js?v=31"></script><script src="assets/fishos-backend-v1.js?v=31"></script><script src="assets/fishos-diag-v1.js?v=31"></script>
 </body></html>

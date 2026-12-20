@@ -1,6 +1,6 @@
 # FISH OS — Project State
 
-Last documentation update: 2026-12-18 (Pacific time). This is the first-read handoff for new development chats. See DEVELOPMENT.md for current verification and limits.
+Last documentation update: 2026-12-20 (Pacific time). This is the first-read handoff for new development chats. See DEVELOPMENT.md for current verification and limits.
 
 ## Vision
 Fish-OS is Austin's fishing operating system, not a tracker: pins,
@@ -11,32 +11,25 @@ destination, stay informed, and help with writing. Full vision:
 `docs/VISION.md` (Dec 19, 2026, Austin).
 
 ## Current state
-- **Release:** V1.08 (cut Dec 18, 2026). NEW RULE (Austin): every live push bumps version (patch per push, minor for feature batches); ticket closure still requires owner acceptance.
-- **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
-- **Live app:** https://8pvhd69bbv-svg.github.io/Fish-OS/
-- **Entry files:** `index.html` and `Fish_OS_V1.08.html`, byte-identical. Archive: oldest + 10 previous + current; V1.0795 archived unchanged.
-- **Last reported tests:** 258 synthetic tests passing (248 Dec 18 stack + 10 FISH-093 pins/drawer/wording); FISH-090 design pass v1 implemented Dec 18, 2026 (+ login hotfix SW v4, glass/header fix SW v5) and FISH-091 duplicates/signed-out-read-only/app-feel implemented Dec 18, 2026 (SW v6), FISH-092 fish artwork library v1 + Rio favicon implemented Dec 18, 2026 (SW v7), GT artwork added Dec 18 (SW v8, 2/195 ready), all awaiting owner review, 82 script syntax checks, dependency audit clean (see `DEVELOPMENT.md`).
-- **Owner acceptance:** No additional tickets accepted in V1.074.
 
-## Source of truth
-- **GitHub:** public application code, designs, and development documentation.
-- **Supabase:** authoritative authenticated private application data, uploads and account-scoped persistence. Do not put private records, credentials or service-role keys in GitHub.
-- **This file:** concise handoff, known risks, and development guardrails.
-- **DEVELOPMENT_QUEUE.md:** ordered, backend-first ChatGPT work queue; planning only, not automatic execution.
-- **OPEN_TICKETS.md:** detailed active ticket status; **TICKET_HISTORY.md:** archived/accepted history.
-- **DEVELOPMENT.md:** current release-specific implementation notes and evidence.
-- **DESIGN_IMPLEMENTATION.md:** current composition assets and UI verification requirements.
-- **HOSTING.md:** portability and deployment runbook.
+- **Repository release:** V1.112. `index.html` and `Fish_OS_V1.112.html` have identical Git blob hashes on main.
+- **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
+- **Live app:** https://8pvhd69bbv-svg.github.io/Fish-OS/ — deployment and live account behavior were not checked in this documentation review.
+- **Recent work:** V1.105–V1.111 refined header artwork, navigation, icons, release tooling, gauges, station preferences and PWA icons. V1.112 connects catch evidence, private media and country source reviews. See DEVELOPMENT.md for verification and limits.
+- **Acceptance:** Release implementation does not close tickets. Owner acceptance remains required. See OPEN_TICKETS.md and TICKET_HISTORY.md.
+- **Verification:** V1.112 reports synthetic tests and desktop/iPhone-sized Chromium checks. Physical iOS, real accounts and private cloud writes remain unverified in those notes.
 
 ## Architecture and design
-HTML/CSS/JavaScript front end on GitHub Pages with Leaflet mapping and Supabase Auth, database and private Storage. Current shared UI assets documented in the repository:
+HTML/CSS/JavaScript front end on GitHub Pages with Leaflet mapping and Supabase Auth, database and private Storage. Earlier shared UI assets remain documented in the repository:
 - `assets/fishos-design-v1-0795.js`
 - `assets/fishos-design-models-v1-068.js`
 - `assets/fishos-ui-v1-068.css`
 
 The Oct 25 backend review verified four application tables with RLS/ownership policies, private media Storage, master/revision triggers and matching current snapshots. **Reinspect the actual schema, policies and data before backend changes.** Added and verified the file-owner index; no private records or ownership policies changed.
 
-## Current ticket snapshot (not a substitute for OPEN_TICKETS.md)
+## Historical ticket snapshot (December 18, 2026)
+
+Consult OPEN_TICKETS.md and the V1.112 review note for subsequent work.
 **Accepted:** FISH-058 (gear/pack health) and FISH-032 (release backups), accepted V1.071; now preserved in TICKET_HISTORY.md after the V1.074 retention boundary.
 
 **Requires attention:**
@@ -117,3 +110,5 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
   tracks live builds, acceptance tracks tickets.
 - index.html == current Fish_OS_V<version>.html byte-identical;
   archive oldest + 10 previous + current. Chip shows version + SW.
+
+- 2026-12-20: Documentation reconciliation for V1.112. No application code, ticket acceptance or private data changed.

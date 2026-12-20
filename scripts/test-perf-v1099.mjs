@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const L = require('../assets/fishos-links-v1.js');
-test('proposeLinks at owner scale stays under budget (V1.099 hang)', () => {
+test('proposeLinks at owner scale stays under budget (V1.100 hang)', () => {
   const pins = Array.from({length:1397},(_,i)=>({id:'p'+i,name:'Pin spot number '+i+' river access',lat:45+i/1000,lon:-122-i/1000}));
   const journal = Array.from({length:300},(_,i)=>({id:'j'+i,title:'Catch '+i,location:'Deschutes River spot '+i,notes:'caught near pin spot number '+i+' river access with long notes about water',fly:'Pheasant Tail',species:'Rainbow trout',date:'2026-06-01'}));
   const locations = Array.from({length:221},(_,i)=>({id:'l'+i,name:'Location water '+i,lat:45+i/500,lon:-122-i/500}));

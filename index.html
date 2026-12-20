@@ -1993,7 +1993,7 @@ let render0=window.render;window.render=function(...a){let res=render0.apply(thi
 <script id="fishos-v53-core">
 (function(){
 'use strict';
-const VER='V1.099', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
+const VER='V1.100', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const array=x=>Array.isArray(x)?x:[];
 function boot(){const old=state.supabase||{};if(old.url!==SUPA_URL||!old.key){state.supabase={url:SUPA_URL,key:PUB};fishStorage.setItem('fishos_supabase',JSON.stringify(state.supabase));}}
@@ -2048,7 +2048,7 @@ function release(){
  const main=document.getElementById('main');if(!main||state.page!=='home')return;
  let chip=document.getElementById('fishos-release-chip');
  if(!chip){chip=document.createElement('div');chip.id='fishos-release-chip';const hero=main.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',chip);else main.prepend(chip)}
- chip.textContent='FISH OS V1.099';
+ chip.textContent='FISH OS V1.100';
 }
 function pond(){
  if(document.getElementById('stillwater-game'))return;
@@ -2135,7 +2135,7 @@ setTimeout(tools,60);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',registerBackup,{once:true});else registerBackup();
  setTimeout(()=>{build();backupCard()},150);
 })();
-</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.099';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
+</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.100';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
 (() => {
   /* FISH-014 session 1 (Dec 18, 2026): this signed-out notice was a legacy
      window.render wrapper; consolidated onto the shared fishosRender725
@@ -2179,7 +2179,7 @@ setTimeout(tools,60);
 <script src="assets/fishos-calendar-v1-0725.js"></script>
 <script src="assets/fishos-details-v1-0725.js"></script>
 <script src="assets/fishos-account-v1-0725.js"></script>
-<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.099';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.099')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
+<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.100';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.100')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-074.css">
 <script src="assets/fishos-navigation-v1-074.js"></script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-075.css">
@@ -2202,7 +2202,7 @@ setTimeout(tools,60);
 <script src="assets/fishos-warranty-v1.js"></script>
 <script src="assets/fishos-shell-v1.js?v=37"></script>
 <script src="assets/fishos-pins-v1.js?v=33"></script>
-<script src="assets/fishos-auth-persist-v1.js?v=31"></script><script src="assets/fishos-backend-v1.js?v=31"></script><script src="assets/fishos-diag-v1.js?v=40"></script><link rel="stylesheet" href="assets/fishos-icons-a-v1.css?v=34"><link rel="stylesheet" href="assets/fishos-wyatt-v1.css?v=34"><script src="assets/fishos-icons-a-v1.js?v=40"></script><script src="assets/fishos-wyatt-v1.js?v=34"></script>
+<script src="assets/fishos-auth-persist-v1.js?v=31"></script><script src="assets/fishos-backend-v1.js?v=31"></script><script src="assets/fishos-diag-v1.js?v=40"></script><link rel="stylesheet" href="assets/fishos-icons-a-v1.css?v=34"><link rel="stylesheet" href="assets/fishos-wyatt-v1.css?v=34"><script src="assets/fishos-icons-a-v1.js?v=41"></script><script src="assets/fishos-wyatt-v1.js?v=34"></script>
 <link rel="stylesheet" href="assets/fishos-header-refresh-v1.css?v=37"><script src="assets/fishos-pull-refresh-v1.js?v=35"></script>
 <script src="assets/fishos-links-v1.js?v=40"></script><script src="assets/fishos-intel-v1.js?v=36"></script><script src="assets/fishos-import-v1.js?v=36"></script>
 </body></html>

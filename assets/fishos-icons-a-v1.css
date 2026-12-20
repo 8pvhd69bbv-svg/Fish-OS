@@ -7,7 +7,7 @@
 .ico-a{
   width:22px;height:22px;min-width:22px;flex:0 0 22px;
   display:inline-grid;place-items:center;
-  color:#a8e63a;background:none!important;border-radius:0;
+  color:#c6f542;background:none!important;border-radius:0;
 }
 .ico-a svg{width:22px;height:22px;display:block}
 .ico-a img{width:22px;height:22px;object-fit:contain}
@@ -29,7 +29,7 @@ body .mobilebar button.active .ico-a{color:#d6ff7a;filter:drop-shadow(0 0 6px rg
 }
 .rio-mascot img{
   width:100%!important;height:100%!important;display:block;
-  object-fit:cover;object-position:center;transform:none!important;
+  object-fit:contain;object-position:center;transform:none!important;
 }
 @media(max-width:640px){.rio-mascot{width:88px;height:42px}}
 

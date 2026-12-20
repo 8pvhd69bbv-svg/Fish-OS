@@ -48,6 +48,6 @@ body .app .top .rio-mascot{
   padding:0!important;
 }
 body .app .top .rio-mascot img{
-  width:100%!important;height:100%!important;object-fit:cover!important;
-  object-position:center 38%!important;transform:none!important;display:block!important;
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:center!important;transform:none!important;display:block!important;
 }

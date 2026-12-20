@@ -12,16 +12,16 @@
 
   /* 24x24, stroke=currentColor (lime via CSS), fill none, round caps. */
   var ICONS = {
-    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/>',
-    fish: '<path d="M2.5 12c3.2-4.6 7.4-7 12-6.2L21 12l-6.5 6.2c-4.6.8-8.8-1.6-12-6.2Z"/><path d="M2.5 12 5 7.5v9Z"/><path d="M14.5 6.4c1.2 1.7 1.2 9.5 0 11.2"/><circle cx="17.6" cy="10.6" r="1" fill="currentColor" stroke="none"/>',
-    pin: '<path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8c0 5.8-7 11.7-7 11.7Z"/><circle cx="12" cy="9.8" r="2.6"/>',
-    wizard: '<path d="M13.5 2.5c.4 3.4-.6 5.4-2.4 7.4l-3.6 4h9l-2.8-3.1c1.9-.6 3.3-2 3.8-4.3"/><path d="M3.5 15.8c5.7-1.6 11.3-1.6 17 0"/><path d="M8 20.8c1.2-1 2.6-1.5 4-1.5s2.8.5 4 1.5"/><path d="m18.6 3.4.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z"/>',
-    weather: '<circle cx="8" cy="8" r="3.2"/><path d="M8 2.5v1.6M2.5 8h1.6M4.1 4.1l1.1 1.1M11.9 4.1l-1.1 1.1"/><path d="M10 20.5h7.2a3.8 3.8 0 0 0 .6-7.5 5.2 5.2 0 0 0-9.9 1.4A3.4 3.4 0 0 0 10 20.5Z"/>',
-    log: '<path d="M6 3.5h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6z"/><path d="M6 3.5v17M9.5 8h6M9.5 12h6M9.5 16h4"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M12 3v1.7M12 19.3V21M3 12h1.7M19.3 12H21"/><path d="m15.9 8.1-2.4 5.4-5.4 2.4 2.4-5.4z"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/><path d="M10.3 6.4 12 5l1.7 1.4M12 5v2.4"/>',
+    fish: '<path d="M2.6 11.2C5 8 8.4 6.2 12.4 6.4l7.4-1.8-1.4 6.6 1.4 6.6-7.4-1.8c-4 .2-7.4-1.6-9.8-4.8Z"/><path d="M8.4 6.6 11 4.2l2.4 2.2M7 9c.9 1.5.9 3 0 4.5M10.2 15l1.9 2.2 2-1.8"/><circle cx="5.8" cy="10.4" r=".9" fill="currentColor" stroke="none"/><path d="M3 20.4c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>',
+    pin: '<path d="M12 21.6C12 21.6 5.2 15.8 5.2 10 5.2 6.2 8.2 3.2 12 3.2s6.8 3 6.8 6.8c0 5.8-6.8 11.6-6.8 11.6Z"/><circle cx="12" cy="10" r="4.3"/><circle cx="12" cy="8.4" r="1.1" fill="currentColor" stroke="none"/><path d="M8.8 12.8c1-1.7 2-2.4 3.2-2.4s2.2.7 3.2 2.4M9.2 6.6c.7 1.5.7 3.2 0 4.8M14.8 6.6c-.7 1.5-.7 3.2 0 4.8"/>',
+    wizard: '<path d="M15.2 2.4c.4 3.6-.8 6-3.2 8.2l-3.4 3.1h8l-3.1-3.2c2.2-.9 3.6-2.7 4-5.3l-2.3-2.8Z"/><path d="M3 16.6c6-1.9 12-1.9 18 0-1.3 2.1-4.7 3.4-9 3.4s-7.7-1.3-9-3.4Z"/><path d="M8.2 13.7c2.5.7 5.1.7 7.6 0"/><path d="m11.4 7.4.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4z"/>',
+    weather: '<circle cx="7.4" cy="7.4" r="2.7"/><path d="M7.4 1.8v1.5M1.8 7.4h1.5M3.5 3.5l1 1M11.3 3.5l-1 1"/><path d="M9.2 16.4h8.3c2 0 3.5-1.5 3.5-3.4 0-1.7-1.2-3.1-2.9-3.4-.7-2.3-2.8-3.8-5.2-3.8-2.7 0-5 1.9-5.5 4.5-1.4.3-2.4 1.5-2.4 3 0 1.7 1.4 3.1 3.1 3.1h1.1Z"/><path d="m8.6 18.8-1 2.4M12.6 18.8l-1 2.4M16.6 18.8l-1 2.4"/>',
+    log: '<path d="M6.2 3.4h12.3v17.2H6.2z"/><path d="M6.2 3.4c-1.5 0-2.7 1.1-2.7 2.6v12c0 1.5 1.2 2.6 2.7 2.6M9.2 8h5.2M9.2 11.2h5.2"/><path d="m16.6 7.4 1.3 1.3 2.3-2.7"/><path d="M9.4 17.4c1.3-1.7 3.1-2.4 4.9-2l2.1-1-.5 2.1.5 2.1-2.1-1c-1.8.4-3.6-.3-4.9-2Z"/><circle cx="11.2" cy="16.8" r=".6" fill="currentColor" stroke="none"/>',
     /* Rod: one continuous line — grip, blank, drooping fly line to the fly. */
-    rod: '<path d="M3.5 20.5 6 18M6 18 18.6 4.2c2.6 3.4 3.2 7.6 1.8 12.2"/><circle cx="8.6" cy="15.4" r="2.3"/><circle cx="20.4" cy="18.6" r=".9" fill="currentColor" stroke="none"/>',
+    rod: '<path d="M4.4 20.6 13.6 7.4c2.1-3 5.4-4.4 8.5-3.6-2.9.6-5.6 2.5-7.7 5.4L7 18.4"/><path d="M4.4 20.6 7 18.4M5.9 17.3l2.5 1.7"/><circle cx="10.3" cy="18" r="2.6"/><circle cx="10.3" cy="18" r=".7" fill="currentColor" stroke="none"/><path d="M22.1 3.8c1.7 4.6.4 10-3.5 13.9-1.9 1.9-4.4 2.7-6.9 2.3"/>',
     /* Fly: hook, segmented body, swept wing, hackle, tail fibers. */
-    fly: '<path d="M15.5 3.5c-3.8 1-6.6 3.4-8.2 7.2L5 15.5"/><path d="M5 15.5c-.8 2.4.6 4.6 3 5 2 .3 3.6-1 3.7-3"/><path d="M15.5 3.5c1.8-.8 3.6-.6 5 .6-1.6 1.8-3.8 2.6-6.2 2.4"/><path d="M10.8 7.6 8 5.4M9.4 10.2 6.2 8.8M8.2 12.8l-3.4-.6"/><path d="M12.6 5.8l1.8 2M10.9 8.4l2.2 1.6M9.2 11l2.4 1.2"/>',
+    fly: '<path d="M14.6 10.6C11.4 6.2 7.8 4.4 4 5c.8 3.8 3.2 6.6 6.8 8"/><path d="M14.6 10.6c-3-1.2-6-.8-8.8 1.2M13.2 12.9l-4.7 3.5c-1.5 1.5-1.3 3.8.4 4.9 1.5 1 3.4.2 4-1.5"/><path d="M14.6 10.6l5-.9M18.2 8.1l1.9 1.7-1.9 1.7"/><path d="M11.2 8.4 8.4 5.8M10.2 10.8 6.8 9.3M12.8 7l2.1 2.6M8.5 16.4l-3.6 3.4M10 17.6l-2.1 3.6"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14.5h3M13.5 14.5h3M7.5 17.8h3"/>',
     backpack: '<path d="M6 21v-9a6 6 0 0 1 12 0v9z"/><path d="M9.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5M9 21v-5.5h6V21M6 14H3.8v5H6M18 14h2.2v5H18"/>',
     box: '<path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>',
@@ -192,7 +192,7 @@
      paintButton no-ops when already correct, so this cannot loop. */
   if (typeof MutationObserver !== 'undefined') {
     var observer = new MutationObserver(function (muts) {
-      /* Perf (V1.099): ignore mutations inside our own .ico slots. */
+      /* Perf (V1.100): ignore mutations inside our own .ico slots. */
       var relevant = muts.some(function (m) {
         return !(m.target.closest && m.target.closest('.ico'));
       });

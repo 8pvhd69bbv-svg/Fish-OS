@@ -1,4 +1,4 @@
-// V1.099 auto-link engine: synthetic fixtures only, no owner data.
+// V1.100 auto-link engine: synthetic fixtures only, no owner data.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ c.window = c; c.globalThis = c;
 vm.runInContext(fs.readFileSync(new URL('../assets/fishos-links-v1.js', import.meta.url), 'utf8'), c);
 const L = c.FishLinks;
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.099.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.100.html', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const src = fs.readFileSync(new URL('../assets/fishos-links-v1.js', import.meta.url), 'utf8');
 
@@ -108,7 +108,7 @@ test('wiring: script tag, SW shell, version, index == versioned, touch targets',
   assert.ok(html.includes('assets/fishos-links-v1.js'));
   assert.ok(sw.includes('fishos-links-v1.js'));
   assert.equal(html, versioned);
-  assert.ok(html.includes('V1.099'));
+  assert.ok(html.includes('V1.100'));
   assert.ok(!html.includes('V1.095'));
   assert.ok(src.includes('max-width:799px'));
   assert.ok(src.includes('min-height:44px'));

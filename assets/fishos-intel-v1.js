@@ -1,4 +1,4 @@
-/* Fish-OS V1.099: hatch / weather intel.
+/* Fish-OS V1.100: hatch / weather intel.
    Three clearly-labeled sources, never blended:
    1) GENERAL seasonal hatch reference by region + species group —
       textbook timing, labeled general, not local intel.

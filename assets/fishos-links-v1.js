@@ -1,4 +1,4 @@
-/* Fish-OS V1.099: auto-link catch <-> pins <-> flies <-> gear <->
+/* Fish-OS V1.100: auto-link catch <-> pins <-> flies <-> gear <->
    trips <-> journal <-> locations.
    Additive layer only: records gain a `links` array of
    {coll,id,kind,via,at}; nothing is merged, renamed or deleted.
@@ -19,7 +19,7 @@
   var ID_BACKFILL = ['flies', 'locations', 'fish', 'journal', 'fly_recipes'];
 
   function asArray(x) { return Array.isArray(x) ? x : []; }
-  /* Perf (V1.099): norm() was re-run per pair in proposeLinks
+  /* Perf (V1.100): norm() was re-run per pair in proposeLinks
      (journal x 1,397 pins) with regexes — seconds of main-thread
      block per render on iPhone, page never settled. Memoize. */
   var normCache = new Map();
@@ -450,7 +450,7 @@
       ' link(s) applied · counting suggestions… ' +
       'Catch, pins, flies, gear, trips, journal and locations cross-link only when you confirm.</p>';
     main.appendChild(card);
-    /* Perf (V1.099): proposal scan is O(journal x pins); never run it
+    /* Perf (V1.100): proposal scan is O(journal x pins); never run it
        synchronously in render. Idle-defer + fingerprint cache. */
     var fp = ['journal','map_pins','flies','rods','trips','locations',
       'fly_recipes','fish'].map(function (c) {

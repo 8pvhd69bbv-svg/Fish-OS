@@ -86,11 +86,8 @@ body.fishos-readonly #main .loginbox button{cursor:pointer}
 
 /* Real Rio header badge: rounded crop of the rendering. */
 .rio-mascot{overflow:hidden;width:104px;height:48px}
-/* Rio source art is vertical (head up); rotate -90deg so he swims
-   horizontal facing LEFT (owner Dec 18, 2026). Framing fix
-   V1.082: contain + pill-height box so the FULL trout is visible,
-   never mega-cropped by cover. */
-.rio-mascot img{width:48px;height:48px;flex:none;object-fit:contain;object-position:center;display:block;transform:rotate(-90deg) scale(1.6)}
+/* Rio A exact head-left back-up, contain, never rotated. */
+.rio-mascot img{width:48px;height:48px;flex:none;object-fit:contain;object-position:center;display:block;transform:none}
 @media(max-width:640px){.rio-mascot{width:88px;height:42px}.rio-mascot img{width:42px;height:42px}}
 /* V1.085: configured build never shows Supabase connection panel */
 body.fishos-supabase-configured #main :is(#sburl,#sbkey){display:none!important}

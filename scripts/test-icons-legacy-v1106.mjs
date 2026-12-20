@@ -27,4 +27,4 @@ test('legacy wrappers consolidated 21->18',()=>{
  assert.equal((index.match(/window\.render=function/g)||[]).length,18);
  for(const n of ['registerV46','registerV47','registerV51'])assert.ok(index.includes(n),n);
 });
-test('V1.106 parity',()=>{assert.ok(read('index.html').includes('V1.106'));assert.equal(read('index.html'),read('Fish_OS_V1.106.html'))});
+test('V1.107 parity',()=>{assert.ok(read('index.html').includes('V1.107'));assert.equal(read('index.html'),read('Fish_OS_V1.107.html'))});

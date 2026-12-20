@@ -1,0 +1,20 @@
+/* Fish-OS design system — SINGLE SOURCE (Dec 19, 2026, Austin).
+   Loaded LAST. Tokens + final header/nav/icon contract live here only.
+   Future visual updates: change a token or this contract, never add a
+   competing layer/painter. Layer order documented in docs/UPDATE_SYSTEM.md. */
+:root{
+  --fos-bg:#070e0d; --fos-surface:#101a12; --fos-surface-2:#0d1710;
+  --fos-panel:#0d160f; --fos-line:rgba(121,201,0,.35);
+  --fos-lime:#79c900; --fos-lime-bright:#c6f542; --fos-lime-soft:#d6ff7a;
+  --fos-gold:#e8b64c; --fos-text:#eef5e4; --fos-muted:#b7c9a4;
+  --fos-danger:#e5484d; --fos-radius:14px; --fos-touch:44px;
+  --fos-icon:22px; --fos-header-h:60px;
+  --fos-rating-great:#79c900; --fos-rating-good:#2e9e7b;
+  --fos-rating-ok:#e8b64c; --fos-rating-bust:#e5484d; --fos-rating-unrated:#6b7280;
+}
+/* Final contract: one header, one nav, one icon painter (FishIconsA). */
+body .app .top{min-height:calc(var(--fos-header-h) + env(safe-area-inset-top,0px))!important}
+body .app .top #accountBtn{min-height:var(--fos-touch)!important;white-space:nowrap!important}
+.ico-a{width:var(--fos-icon);height:var(--fos-icon);color:var(--fos-lime-bright)}
+.ico-a svg{width:var(--fos-icon);height:var(--fos-icon)}
+body #side button.nav,body .mobilebar button{min-height:var(--fos-touch)}

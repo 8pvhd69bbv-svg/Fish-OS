@@ -545,3 +545,13 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Legacy wrappers 21 -> 18: V46/V47/V51 after-only wrappers ->
   fishosRender725 after-hooks. Route-owning wrappers remain (risk).
 - Regression: test-icons-legacy-v1106 distinct SVG paths bottom+sidebar.
+
+## V1.107 (Dec 19, 2026) — update system, single source
+- Austin: best path for future updates on icons and everything.
+- docs/UPDATE_SYSTEM.md canonical: registry icons, tokens, layer
+  order, one painter, release command, QA screenshot gate.
+- assets/fishos-system-v1.css tokens + final contract loaded last;
+  fishos-system-v1.js window.FishOS registry (version/tokens/icons).
+- scripts/sync-icons.mjs regenerates icons/*.svg from registry;
+  scripts/release.mjs one-command version+SW+cache-bust+archive.
+- V1.107/SW48 via release script; ?v= unified. No features removed.

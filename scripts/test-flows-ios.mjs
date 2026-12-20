@@ -82,6 +82,6 @@ test('box re-mounts after hydration/resume and script is cache-busted',()=>{
   assert.match(source,/pageshow/);
   assert.match(source,/visibilitychange/);
   assert.match(source,/scheduleEnsure/);
-  assert.ok(index.includes('assets/fishos-flows-v1-0795.js?v=31'),
-    'flows script needs ?v=31 so the iOS SW cache cannot serve the stale copy');
+  assert.ok(index.includes('assets/fishos-flows-v1-0795.js?v=48'),
+    'flows script needs ?v=48 so the iOS SW cache cannot serve the stale copy');
 });

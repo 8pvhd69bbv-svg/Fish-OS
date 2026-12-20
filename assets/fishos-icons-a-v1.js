@@ -72,7 +72,7 @@
 
   /* Route (onclick go('...') / data-route) is the stable key: legacy
      label markup varies and label matching painted compass everywhere
-     live (V1.106). Route first, label fallback. */
+     live (V1.107). Route first, label fallback. */
   var ROUTES = {
     'home': 'compass', 'dashboard': 'compass', 'trip': 'pin', 'trips': 'pin',
     'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
@@ -126,7 +126,7 @@
     }
     var byRoute = iconForRoute(route);
     var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
-    if (!hit) { /* V1.106: legacy markup varies; match known label in text */
+    if (!hit) { /* V1.107: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {

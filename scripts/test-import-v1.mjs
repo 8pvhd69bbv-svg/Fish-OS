@@ -1,4 +1,4 @@
-// V1.106 recipe + tying-inventory import builders: synthetic only.
+// V1.107 recipe + tying-inventory import builders: synthetic only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

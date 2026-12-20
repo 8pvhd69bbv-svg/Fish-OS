@@ -67,3 +67,5 @@ Copy on the site should read like that: plain, useful, his voice.
   at a time, zero visible change.
 - Never invent catches, coordinates, prices, or provenance.
   Estimates are labeled estimates.
+- Update path: docs/UPDATE_SYSTEM.md is canonical for icons,
+  tokens, layers, releases, and the QA screenshot gate.

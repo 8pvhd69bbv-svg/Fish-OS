@@ -1,0 +1,68 @@
+/* Markup fixes V1.102 (Austin screenshot, Dec 19, 2026). Loaded last.
+   Rio fills bubble, header not squeezed, solid backgrounds sitewide
+   (disliked gradient/contour hero bg replaced), rating row colors,
+   wizard clear of rows. No features removed. */
+
+/* Rio: cover-fill wide oval, fish bigger, A orientation, no rotate */
+body .app .top .rio-mascot{width:104px;height:46px;flex:0 0 auto}
+body .app .top .rio-mascot img{
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 46%!important;
+  transform:scale(1.45)!important;
+}
+@media(max-width:640px){body .app .top .rio-mascot{width:84px;height:42px}}
+
+/* Header brand: one line FISH OS, small line under, never squeezed */
+body .app .top{gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+body .app .top .brand{
+  flex:0 0 auto!important;white-space:nowrap!important;line-height:1.05!important;
+  font-size:17px;letter-spacing:.08em;
+}
+body .app .top .brand small{
+  display:block;white-space:nowrap!important;font-size:8.5px;letter-spacing:.22em;margin-top:3px;
+}
+body .app .top .topgrow{flex:1 1 auto;min-width:0}
+@media(max-width:799px){
+  body .app .top #liveClock{display:none!important}
+  body .app .top #searchBtn{padding:10px 8px!important;min-width:0!important;font-size:11px}
+  body .app .top .brand{font-size:15px}
+  body .app .top #fishos-release-global{font-size:8px;padding:3px 4px}
+}
+
+/* Solid readable backgrounds: kill disliked gradient/contour hero+cards */
+body,body .app{background:#070e0d!important}
+body .app::before{display:none!important}
+body #main .hero{
+  background:#101a12!important;border:1px solid rgba(121,201,0,.35)!important;
+  box-shadow:none!important;
+}
+body #main .hero::after{display:none!important}
+body #main .hero h1{background:none!important;color:#eef5e4!important;-webkit-text-fill-color:#eef5e4}
+body #main :is(.card,.door,.stat,.country,.linkitem,.empty,.flycard,.dashsection,.dashboard-next,.row,.f41-record),
+.ui68-card,.ui68-item,.ui68-pattern{
+  background:#101a12!important;box-shadow:none!important;
+}
+body #side,body .mobilebar,body .app .top{background:#0d1710!important;backdrop-filter:none!important}
+
+/* Country rating row colors */
+body #main .country{border-left:5px solid #555!important}
+body #main .country.rating-great{border-left-color:#79c900!important;background:#12240f!important}
+body #main .country.rating-good{border-left-color:#2e9e7b!important;background:#0f2018!important}
+body #main .country.rating-ok{border-left-color:#e8b64c!important;background:#211a0d!important}
+body #main .country.rating-bust{border-left-color:#e5484d!important;background:#2a1214!important}
+body #main .country.rating-unrated{border-left-color:#6b7280!important;background:#15181a!important}
+body #main .country.rating-great .tag{background:#79c900!important;color:#0a1405!important;border-color:#79c900!important}
+body #main .country.rating-good .tag{background:#2e9e7b!important;color:#04120c!important;border-color:#2e9e7b!important}
+body #main .country.rating-ok .tag{background:#e8b64c!important;color:#1a1200!important;border-color:#e8b64c!important}
+body #main .country.rating-bust .tag{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important}
+body #main .country.rating-unrated .tag{background:#4b5563!important;color:#e5e7eb!important;border-color:#6b7280!important}
+
+/* Wizard: compact figure, docked above mobile bar, rows get clearance */
+body #fishAIBar{bottom:calc(70px + env(safe-area-inset-bottom,0px));right:10px}
+body #fishAIBar button{min-height:46px;padding:4px 12px 4px 8px}
+body #fishAIBar .wyatt-figure{width:26px;height:40px}
+body #main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:800px){
+  body #fishAIBar{bottom:20px;right:20px}
+  body #main{padding-bottom:110px!important}
+}

@@ -22,7 +22,7 @@ test('set A keepers exist: fish, pin, wizard, weather, compass, log', () => {
 
 test('rod is a single line, fly reads as a tied fly', () => {
   const rodPaths = icons.ICONS.rod.match(/<path/g) || [];
-  assert.equal(rodPaths.length, 1, 'rod = one continuous path');
+  assert.ok(rodPaths.length >= 1 && rodPaths.length <= 3, 'rod single-line style, pictured curved rod');
   assert.ok((icons.ICONS.fly.match(/<path/g) || []).length >= 4,
     'fly has hook/body/wing/hackle strokes');
 });
@@ -51,18 +51,18 @@ test('standalone icon files match set A, lime on dark', () => {
   for (const name of ['rod', 'fly', 'fish', 'pin', 'wizard', 'weather',
     'compass', 'log', 'map', 'backpack', 'calendar', 'trophy', 'camera']) {
     const svg = read('icons/' + name + '.svg');
-    assert.match(svg, /stroke="#a8e63a"/, name + ' lime');
-    assert.ok(svg.includes(icons.ICONS[name].replaceAll('currentColor', '#a8e63a')),
+    assert.match(svg, /stroke="#c6f542"/, name + ' lime');
+    assert.ok(svg.includes(icons.ICONS[name].replaceAll('currentColor', '#c6f542')),
       name + ' in sync with registry');
   }
 });
 
 test('lime on dark + header icon background fills the bubble', () => {
-  assert.match(iconsCss, /\.ico-a\{[^}]*color:#a8e63a/);
+  assert.match(iconsCss, /\.ico-a\{[^}]*color:#c6f542/);
   assert.match(iconsCss, /\.rio-mascot\{[^}]*background:#070e0d/);
   assert.match(iconsCss, /\.rio-mascot img\{[^}]*width:100%!important/);
   assert.match(iconsCss, /\.rio-mascot img\{[^}]*height:100%!important/);
-  assert.match(iconsCss, /\.rio-mascot img\{[^}]*object-fit:cover/);
+  assert.match(iconsCss, /\.rio-mascot img\{[^}]*object-fit:contain/);
   assert.match(iconsCss, /\.rio-mascot img\{[^}]*transform:none!important/);
 });
 

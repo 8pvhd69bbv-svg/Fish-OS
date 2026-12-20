@@ -99,7 +99,8 @@
   }
 
   function paintButton(button) {
-    var label = button.textContent.trim();
+    var labelEl = button.querySelector('span:not(.ico)');
+    var label = (labelEl ? labelEl.textContent : button.textContent).trim();
     var hit = iconForLabel(label);
     if (!hit) return;
     var slot = button.querySelector('.ico');
@@ -108,7 +109,7 @@
       slot.className = 'ico';
       button.prepend(slot);
     }
-    var custom = customIcon(hit.customKey);
+    var custom = null; /* V1.102: set A pictured icons win nav; custom pack kept on Custom Icons page */
     var want = custom ? 'custom:' + hit.customKey : 'a:' + hit.icon;
     if (slot.dataset.iconA === want && slot.firstElementChild) return;
     slot.dataset.iconA = want;

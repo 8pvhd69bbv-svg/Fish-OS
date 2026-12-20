@@ -1,4 +1,4 @@
-// FISH-039 PS2 pass synthetic checks: species, XP, pond growth/breeding.
+// FISH-039 atmosphere pass synthetic checks: species, XP, pond growth/breeding.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';

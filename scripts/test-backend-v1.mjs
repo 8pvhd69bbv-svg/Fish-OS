@@ -70,9 +70,12 @@ test('FISH-009 country sources resolve by source_id, verify fallback', () => {
   assert.equal(B.countrySources({}, 'belize').length, 0);
 });
 
-test('header Rio swims horizontal facing left', () => {
+test('header Rio A head-left back-up, never rotated', () => {
   const css = fs.readFileSync(new URL('../assets/fishos-app-feel-v1.css', import.meta.url), 'utf8');
-  assert.match(css, /\.rio-mascot img\{[^}]*transform:rotate\(-90deg\)/);
+  assert.doesNotMatch(css, /rotate\(-90deg\)/);
+  const js = fs.readFileSync(new URL('../assets/fishos-design-pass-v1.js', import.meta.url), 'utf8');
+  assert.match(js, /RIO_A/);
+  assert.doesNotMatch(js, /icons\/icon-192\.png/);
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /fishos-backend-v1\.js\?v=31/);
   assert.match(html, /FISH-014 session 2/);

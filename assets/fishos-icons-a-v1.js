@@ -192,7 +192,7 @@
      paintButton no-ops when already correct, so this cannot loop. */
   if (typeof MutationObserver !== 'undefined') {
     var observer = new MutationObserver(function (muts) {
-      /* Perf (V1.100): ignore mutations inside our own .ico slots. */
+      /* Perf (V1.101): ignore mutations inside our own .ico slots. */
       var relevant = muts.some(function (m) {
         return !(m.target.closest && m.target.closest('.ico'));
       });

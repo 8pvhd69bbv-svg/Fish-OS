@@ -502,5 +502,5 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Verify before saying done, not after Austin finds it
 - Accuracy first-go has been low; recurring breaks unacceptable
 
-## V1.100 perf hang fix (Dec 19, 2026)
+## V1.101 perf hang fix (Dec 19, 2026)
 - Root cause: proposeLinks O(journal x pins) regex norm per pair, synchronous in every home/journal render — seconds main-thread block, page never settled. Memoized norm/haystack (3639ms -> 358ms synthetic owner scale), entry-card scan idle-deferred + fingerprint cache, diag no-op write guard, fish-art observer scoped to #main ignoring own inserts, icons observer ignores own slots, game tick pauses when hidden. Regression: scripts/test-perf-v1099.mjs. FISH-094-112 preserved.

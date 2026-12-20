@@ -114,7 +114,7 @@
       document.addEventListener('DOMContentLoaded', schedule);
     } else schedule();
     if (window.MutationObserver && document.body) {
-      /* Perf (V1.100): scope to #main, ignore our own img inserts. */
+      /* Perf (V1.101): scope to #main, ignore our own img inserts. */
       var root = document.getElementById('main') || document.body;
       new MutationObserver(function (muts) {
         var relevant = muts.some(function (m) {

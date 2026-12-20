@@ -39,8 +39,9 @@
     var btn = document.querySelector('#fishAIBar button');
     if (!btn || btn.dataset.wyatt === '1') return;
     btn.dataset.wyatt = '1';
-    btn.innerHTML = '<span class="ico-a wyatt-bar-icon" aria-hidden="true">' +
-      wizardIcon() + '</span><span class="wizard-label">Ask Wyatt</span>';
+    /* Wyatt figure restored (Austin Dec 19): cutout wizard + label. */
+    btn.innerHTML = '<img class="wyatt-figure" src="assets/wyatt-cutout-v1-072.png" alt="" aria-hidden="true">' +
+      '<span class="wizard-label">Ask Wyatt</span>';
     btn.setAttribute('aria-label', 'Ask ' + NAME + ' — AI help');
     btn.title = 'Ask ' + NAME;
     btn.setAttribute('aria-haspopup', 'dialog');
@@ -57,8 +58,8 @@
     var header = panel.querySelector('header');
     if (header) {
       header.innerHTML =
-        '<span class="wyatt-head"><span class="ico-a wyatt-head-icon" ' +
-        'aria-hidden="true">' + wizardIcon() + '</span>' +
+        '<span class="wyatt-head"><img class="wyatt-figure wyatt-head-figure" ' +
+        'src="assets/wyatt-cutout-v1-072.png" alt="" aria-hidden="true">' +
         '<span class="wyatt-head-text"><b>' + NAME + '</b>' +
         '<small>Your Fish OS AI assistant</small></span></span>' +
         '<button type="button" class="wyatt-close" ' +

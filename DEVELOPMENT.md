@@ -535,3 +535,13 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - COUNTRY PROFILE banner removed (requested); country notes strip duplicate rating prefix, easy-verify research hint.
 - Icons distinct A: robust label matching for legacy nav markup + repaint timers; cache-bust v42.
 - QA: 369/369 tests, check 95 scripts 0 issues, audit failures [], local preview 200. Live render/click verify after Pages flip; owner phone check pending.
+
+## V1.106 (Dec 19, 2026) — icons route-keyed + legacy cleanup session 5
+- Icons still compass live: label matching fragile + 'Flies' unmapped +
+  legacy nav painters (navigation-074/075, artwork-072 nav, iconAdd)
+  competing. Fix: route-keyed icons (onclick go route first, label
+  fallback), Flies/Fish labels, 1s guard repaint, legacy painters
+  removed (files kept for history, tags gone).
+- Legacy wrappers 21 -> 18: V46/V47/V51 after-only wrappers ->
+  fishosRender725 after-hooks. Route-owning wrappers remain (risk).
+- Regression: test-icons-legacy-v1106 distinct SVG paths bottom+sidebar.

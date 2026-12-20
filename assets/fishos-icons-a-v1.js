@@ -49,7 +49,7 @@
     'Fish Tracker': ['fish', 'fish'], 'Species Tracker': ['fish', 'fish'],
     'Species tracker': ['fish', 'fish'], 'Fish List': ['fish', 'fish'],
     'FISH': ['fish', 'fish'],
-    'Fly Tying': ['fly', 'fly'], 'FLIES': ['fly', 'fly'],
+    'Fly Tying': ['fly', 'fly'], 'FLIES': ['fly', 'fly'], 'Flies': ['fly', 'fly'], 'Fish': ['fish', 'fish'],
     'Fly Pattern Index': ['fly', 'fly'], 'Fly Patterns': ['fly', 'fly'],
     'Gear': ['rod', 'gear'], 'Gear Health': ['pulse', 'gear'],
     'Inventory': ['box', 'box'],
@@ -70,6 +70,23 @@
     'Upload Guide': ['book', 'book']
   };
 
+  /* Route (onclick go('...') / data-route) is the stable key: legacy
+     label markup varies and label matching painted compass everywhere
+     live (V1.106). Route first, label fallback. */
+  var ROUTES = {
+    'home': 'compass', 'dashboard': 'compass', 'trip': 'pin', 'trips': 'pin',
+    'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
+    'species-tracker': 'fish', 'fly-patterns': 'fly', 'fly-tying': 'fly',
+    'gear': 'rod', 'account': 'user', 'locations': 'pin', 'maps': 'map',
+    'calendar': 'calendar', 'tracking': 'trophy', 'inventory': 'box',
+    'research': 'book', 'destinations': 'globe', 'resources': 'book',
+    'knots': 'knot', 'casting': 'rod', 'packing': 'backpack',
+    'fishing-game': 'fish', 'fishos-ai': 'wizard', 'upload': 'upload',
+    'custom-icons': 'gear', 'gear-health': 'pulse'
+  };
+  function iconForRoute(route) {
+    return ROUTES[String(route || '').trim()] || null;
+  }
   function iconForLabel(label) {
     var hit = LABELS[String(label || '').trim()];
     return hit ? { icon: hit[0], customKey: hit[1] } : null;
@@ -85,7 +102,7 @@
     return !!viaNav || prevPage !== nextPage;
   }
 
-  var api = { ICONS: ICONS, LABELS: LABELS, iconForLabel: iconForLabel,
+  var api = { ICONS: ICONS, LABELS: LABELS, ROUTES: ROUTES, iconForRoute: iconForRoute, iconForLabel: iconForLabel,
     svg: svg, shouldScrollTop: shouldScrollTop };
   global.FishIconsA = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -101,8 +118,15 @@
   function paintButton(button) {
     var labelEl = button.querySelector('span:not(.ico)');
     var label = (labelEl ? labelEl.textContent : button.textContent).trim();
-    var hit = iconForLabel(label);
-    if (!hit) { /* V1.105: legacy markup varies; match known label in text */
+    var route = button.dataset && (button.dataset.route || button.dataset.f53route || button.dataset.ui68Route);
+    if (!route) {
+      var oc = button.getAttribute && button.getAttribute('onclick');
+      var m = oc && oc.match(/go\(['"]([^'"]+)['"]\)/);
+      if (m) route = m[1];
+    }
+    var byRoute = iconForRoute(route);
+    var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
+    if (!hit) { /* V1.106: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {
@@ -119,7 +143,7 @@
     var custom = null; /* V1.102: set A pictured icons win nav; custom pack kept on Custom Icons page */
     var want = custom ? 'custom:' + hit.customKey : 'a:' + hit.icon;
     if (slot.dataset.iconA === want && slot.firstElementChild) return;
-    slot.dataset.iconA = want;
+    slot.dataset.iconA = want; slot.dataset.iconName = hit.icon;
     slot.classList.add('ico-a');
     slot.classList.remove('nav-art74', 'nav-art72', 'nav-vector79');
     slot.style.removeProperty('--nav-vector79');
@@ -223,6 +247,9 @@
     document.addEventListener('DOMContentLoaded', wire, { once: true });
   } else wire();
   setTimeout(wire, 250); setTimeout(paint, 800); setTimeout(paint, 1800);
+  /* Legacy renderers rebuild nav on their own timers; cheap guard
+     repaint (no-op when correct) so set A always wins live. */
+  setInterval(paint, 1000);
   api.paint = paint;
   api.scrollTopNow = scrollTopNow;
 })(typeof window !== 'undefined' ? window : globalThis);

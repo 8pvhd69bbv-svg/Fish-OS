@@ -127,10 +127,9 @@ test('chat revamp: dark panel, bubbles, composer keys, safe areas', () => {
 });
 
 test('legacy painters yield to set A / Wyatt (no repaint loop)', () => {
-  assert.match(read('assets/fishos-navigation-v1-074.js'),
-    /if \(window\.FishIconsA\) return;/);
+  assert.ok(!index.includes('fishos-navigation-v1-074'), 'legacy nav painter removed');
   assert.match(read('assets/fishos-artwork-v1-072.js'),
-    /if\(window\.FishIconsA\)return;/);
+    /legacy nav painter removed/);
   assert.match(read('assets/fishos-artwork-v1-072.js'),
     /if\(wizard&&!window\.FishWyatt\)/);
   assert.match(read('assets/fishos-update-v1-071.js'),

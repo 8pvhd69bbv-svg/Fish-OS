@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.105.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.106.html', import.meta.url), 'utf8');
 
-test('legacy inline render wrapper count drops 25 -> 21 (sessions 1+2+3+4)', () => {
-  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 21);
+test('legacy inline render wrapper count drops 25 -> 18 (sessions 1-5)', () => {
+  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 18);
   assert.match(html, /FISH-014 session 1/);
   assert.match(html, /FISH-014 session 2/);
   assert.match(html, /FISH-014 session 3/);

@@ -1,0 +1,10 @@
+import assert from 'node:assert';import fs from 'node:fs';
+const g=fs.readFileSync('assets/stillwater-game.js','utf8');
+const h=fs.readFileSync('assets/stillwater-game.html','utf8');
+const a=fs.readFileSync('assets/stillwater-blender-v115.js','utf8');
+assert(h.includes('stillwater-blender-v115.js'));
+assert(a.includes('SW_BLENDER')&&a.includes('Lahontan Cutthroat')&&a.includes('rod')&&a.includes('tank')&&a.includes('shop'));
+assert(g.includes('waterline clip: no floating fish'));
+assert(g.includes('Blender rod/reel sprite'));
+assert(g.includes('SW_BLENDER.tank')&&g.includes('SW_BLENDER.shop'));
+console.log('blender v115 ok');

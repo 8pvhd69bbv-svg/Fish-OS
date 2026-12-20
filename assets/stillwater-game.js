@@ -187,6 +187,11 @@ function cycleFly(step=1){const owned=FLIES.filter(f=>save.ownedFlies.includes(f
 
 /* ----- fish illustration, sized by weight (no emoji, ever) ----- */
 function drawFish(c,x,y,lenPx,spec,flop=0,flip=1){
+ const spr=(window.SW_BLENDER&&window.SW_BLENDER.fish[spec.name])?artImg('bfish:'+spec.name,window.SW_BLENDER.fish[spec.name]):(window.SW_ART?artImg('fish:'+spec.name,window.SW_ART.fish[spec.name]):null);
+ if(spr){const hh=lenPx*spr.naturalHeight/spr.naturalWidth;c.save();c.translate(x,y);
+  c.scale(-flip,1); /* sprite faces left; flip=1 means head right */
+  c.rotate(Math.sin(flop)*.16);const sq=1+Math.sin(flop*1.7)*.045;c.scale(1,sq);
+  c.drawImage(spr,-lenPx/2,-hh/2,lenPx,hh);c.restore();return}
  const h=lenPx*.30;c.save();c.translate(x,y);c.scale(flip,1);c.rotate(Math.sin(flop)*.10);
  const bend=Math.sin(flop*1.7)*lenPx*.05;
  const grad=c.createLinearGradient(0,-h/2,0,h/2);
@@ -225,6 +230,13 @@ function drawFish(c,x,y,lenPx,spec,flop=0,flip=1){
 function specByName(name){for(const l of LOCATIONS){const s=l.species.find(x=>x.name===name);if(s)return s}
  return PIN_SPECIES.find(x=>x.name===name)||PIN_SPECIES[0]}
 
+/* ----- V1.115 A/B artwork (Austin pick: painterly+realistic, actual code) ----- */
+const ART_IMGS={};
+function artImg(key,src){if(!src)return null;if(!ART_IMGS[key]){const im=new Image();im.src=src;ART_IMGS[key]=im}
+ return ART_IMGS[key].complete&&ART_IMGS[key].naturalWidth?ART_IMGS[key]:null}
+function bgArt(){const a=window.SW_ART;return a?artImg('bg:'+loc().scene,a.bg[loc().scene]):null}
+function drawCover(c,im,x,y,w,h){const sc=Math.max(w/im.naturalWidth,h/im.naturalHeight);
+ const dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;c.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
 /* ----- scene: empty water, nobody home until you hook one ----- */
 function skyColors(hour,weather){
  if(weather==='Rain')return['#5d6d72','#8fa3a4','#c3cfc9'];
@@ -237,6 +249,27 @@ function skyColors(hour,weather){
  return['#2c3e63','#b06a6e','#e8a37c']}
 function drawScene(t){
  const hour=(save.clockMin/60)%24,hor=horizon(),sc=loc().scene;
+ const bg=bgArt();
+ if(bg){drawCover(ctx,bg,0,0,W,H);
+  /* living water: glitter, chop, ripples, splashes, rain, time tint over art */
+  ctx.strokeStyle='rgba(255,255,255,.38)';ctx.lineWidth=1.6;
+  const chop=save.weather==='Wind'?40:save.weather==='Calm'?14:24;
+  for(let i=0;i<chop;i++){const y=H*.52+((i*53+t*(save.weather==='Wind'?52:18))%(H*.44));
+   const x=(i*211+Math.sin(t+i)*9)%Math.max(1,W-70);
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+24+((i*13)%46),y);ctx.stroke()}
+  ripples=ripples.filter(r=>t-r.t0<1.6);
+  for(const r of ripples){const p=(t-r.t0)/1.6;ctx.strokeStyle=`rgba(255,255,255,${.65*(1-p)})`;ctx.lineWidth=2;
+   ctx.beginPath();ctx.ellipse(r.x,r.y,8+p*52,3+p*15,0,0,7);ctx.stroke()}
+  splashes=splashes.filter(s2=>t-s2.t0<.7);
+  for(const s2 of splashes){const p=(t-s2.t0)/.7;ctx.fillStyle='rgba(255,255,255,.9)';
+   for(let i=0;i<14;i++){const a=i/14*Math.PI,dx=Math.cos(a)*s2.r*p,dy=-Math.sin(a)*s2.r*.8*p+26*p*p;
+    ctx.beginPath();ctx.arc(s2.x+dx,s2.y+dy,2.4,0,7);ctx.fill()}}
+  if(save.weather==='Rain'){ctx.strokeStyle='rgba(220,235,240,.5)';ctx.lineWidth=1.4;
+   for(let i=0;i<70;i++){const x=(i*137+t*420)%W,y=(i*89+t*640)%H;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+13);ctx.stroke()}}
+  if(hour<5.5||hour>19.5){ctx.fillStyle=`rgba(8,16,34,${hour<5.5?.36:.27})`;ctx.fillRect(0,0,W,H)}
+  if(save.weather==='Overcast'||save.weather==='Rain'){ctx.fillStyle='rgba(70,90,95,.20)';ctx.fillRect(0,0,W,H)}
+  return hor}
  const[skyTop,skyMid,skyLow]=skyColors(hour,save.weather);
  const g=ctx.createLinearGradient(0,0,0,hor);
  g.addColorStop(0,skyTop);g.addColorStop(.65,skyMid);g.addColorStop(1,skyLow);
@@ -323,16 +356,16 @@ function drawScene(t){
 
 /* ----- rod, guides, reel, and the animated line through them ----- */
 function rodGeometry(t){
- const butt={x:W*.86,y:H*1.02};
+ const butt={x:W*.17,y:H*1.04};
  const charge=state==='charge'?power/100:0;
  const castP=state==='cast'?Math.min(1,castT/.85):0;
  const sweep=state==='cast'?Math.sin(castP*Math.PI)*.5:0;
- const ang=-2.25+charge*.55-sweep*.75-rodBend*.35+Math.sin(t*1.3)*.008; /* tip up-left, casts forward */
- const len=Math.min(W,H)*1.02;
+ const ang=-1.55-charge*.35+sweep*.6+rodBend*.42+Math.sin(t*1.3)*.008; /* butt low-left, tip loads toward fish */
+ const len=H*.84;
  const tip={x:butt.x+Math.cos(ang)*len,y:butt.y+Math.sin(ang)*len};
- const bendAmt=rodBend*len*.32+charge*len*.08; /* V1.113 rod visibly loads under tension */
- const mid={x:(butt.x+tip.x)/2+Math.cos(ang+1.35)*bendAmt,
-            y:(butt.y+tip.y)/2+Math.sin(ang+1.35)*bendAmt};
+ const bendAmt=rodBend*len*.32+charge*len*.08; /* V1.115 rod visibly loads under tension */
+ const mid={x:(butt.x+tip.x)/2+Math.cos(ang-1.35)*bendAmt*.55,
+            y:(butt.y+tip.y)/2+Math.sin(ang-1.35)*bendAmt*.55};
  const pts=[];for(let i=0;i<=20;i++){const u=i/20;
   pts.push({x:(1-u)*(1-u)*butt.x+2*(1-u)*u*mid.x+u*u*tip.x,
             y:(1-u)*(1-u)*butt.y+2*(1-u)*u*mid.y+u*u*tip.y,u})}
@@ -347,11 +380,16 @@ function drawRodAndLine(t,flyPos){
   for(const gpt of guides)ctx.lineTo(gpt.x,gpt.y+5);
   ctx.lineTo(tip.x,tip.y);
   const sag=lineSlack*(26+Math.abs(flyPos.x-tip.x)*.10);
-  ctx.quadraticCurveTo((tip.x+flyPos.x)/2,Math.max(tip.y,flyPos.y)+sag*.4-sag,flyPos.x,flyPos.y);
+  ctx.quadraticCurveTo((tip.x+flyPos.x)/2,(tip.y+flyPos.y)/2+sag*.35,flyPos.x,flyPos.y); /* ends AT mouth/fly */
   ctx.stroke();
   /* leader, finer */
   ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.beginPath();
   ctx.moveTo(flyPos.x,flyPos.y);ctx.lineTo(flyPos.x+6,flyPos.y+7);ctx.stroke()}
+ /* Blender rod/reel sprite, pose crossfades with load */
+ const rodSpr=window.SW_BLENDER?artImg('rod:'+(rodBend>.72?'max':rodBend>.28?'load':'idle'),
+   window.SW_BLENDER.rod[rodBend>.72?'max':rodBend>.28?'load':'idle']):null;
+ if(rodSpr){const rh=H*.94,rw=rh*rodSpr.naturalWidth/rodSpr.naturalHeight;
+  ctx.drawImage(rodSpr,butt.x-rw*.34,butt.y-rh*.99,rw,rh);return tip}
  /* blank */
  ctx.strokeStyle='#22382e';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();
  ctx.moveTo(pts[0].x,pts[0].y);for(const p of pts)ctx.lineTo(p.x,p.y);ctx.stroke();
@@ -547,7 +585,7 @@ function step(dt,t){
   cc.strokeStyle='rgba(255,255,255,.25)';
   for(let i=0;i<7;i++){cc.beginPath();cc.ellipse(c.width/2,c.height*.78,40+i*26+Math.sin(age*3+i)*5,7+i*3,0,0,7);cc.stroke()}
   /* drawn to size: a 2 lb fish is small, a 14 lb cutty fills the card */
-  const lenPx=Math.min(400,90+Math.cbrt(f.lb)*105);
+  const lenPx=Math.min(430,150+Math.cbrt(f.lb)*115);
   const flop=Math.sin(age*7)*Math.exp(-age*.55);
   drawFish(cc,c.width/2,c.height*.46-Math.abs(Math.sin(age*3.5))*14*Math.exp(-age*.4),
    lenPx,f.s,flop*2.4,1);
@@ -558,7 +596,7 @@ function step(dt,t){
   cc.moveTo(c.width/2-lenPx/2,c.height-26);cc.lineTo(c.width/2+lenPx/2,c.height-26);cc.stroke()}
  if(tankSim)stepTank(dt,t)}
 function draw(t){
- window.__SW={state,tension,rodBend,power,holding};
+ window.__SW={state,tension,rodBend,power,holding};document.body.classList.toggle('fighting',state==='fight');
  drawScene(t);
  let flyPos=null;const fy=flyTargetY(),fx=W*aimX;
  if(state==='cast'){const p=Math.min(1,castT/.85),tip=rodGeometry(t).tip;
@@ -577,15 +615,26 @@ function draw(t){
    ctx.beginPath();ctx.ellipse(x,y+3,12+((t*20)%16),3.5,0,0,7);ctx.stroke()}
   flyPos={x,y}}
  else if(state==='fight'&&fish){
-  const x=W*(.5+Math.sin(t*1.7+fish.runPhase)*.16),y=fy;
-  /* shadow + back of the fish, sized by weight — never a monster at rest */
-  const lenPx=44+Math.cbrt(fish.lb)*34;
-  ctx.fillStyle='rgba(10,30,28,.5)';ctx.beginPath();
-  ctx.ellipse(x,y+8,lenPx*.55,lenPx*.14,0,0,7);ctx.fill();
-  ctx.save();ctx.globalAlpha=.92;
-  drawFish(ctx,x,y-Math.abs(Math.sin(t*4.4))*7,lenPx,fish.s,Math.sin(t*9)*.8,
-   Math.cos(t*1.7+fish.runPhase)>=0?1:-1);ctx.restore();
-  flyPos={x:x+lenPx*.4,y:y-6}}
+  /* BIG A/B fish art, fight only — no static trout at rest. Animated
+     jump arc + roll; line ends exactly at the mouth. */
+  const dir=Math.cos(t*1.7+fish.runPhase)>=0?1:-1;
+  const x=W*(.5+Math.sin(t*1.7+fish.runPhase)*.08);
+  const jump=Math.max(0,Math.sin(t*2.3+fish.runPhase));
+  const lenPx=Math.min(W*.58,150+Math.cbrt(fish.lb)*88);
+  const y=fy+lenPx*.10-jump*H*.20; /* body IN water at rest, clears only at jump peak */
+  ctx.fillStyle='rgba(10,30,28,.28)';ctx.beginPath();
+  ctx.ellipse(x,fy+12,lenPx*.55,lenPx*.13,0,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2.5;
+  for(let wi=0;wi<3;wi++){ctx.beginPath();ctx.ellipse(x,fy+8+wi*7,lenPx*(.30+wi*.13)+Math.sin(t*7+wi)*6,lenPx*.055+wi*3,0,0,7);ctx.stroke()}
+  if(jump>.18&&Math.random()<.85)splashes.push({x:x+(Math.random()-.5)*lenPx*.55,y:fy+4,t0:t,r:44+Math.random()*42});
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,fy+lenPx*.16);ctx.clip(); /* waterline clip: no floating fish */
+  drawFish(ctx,x,y,lenPx,fish.s,Math.sin(t*9)*1.1,dir);ctx.restore();
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  for(let di=0;di<16;di++){const dx=x+(Math.sin(di*37.7+t*3)*lenPx*.34),dy=fy-Math.abs(Math.sin(t*6+di*1.7))*lenPx*.16;
+   ctx.beginPath();ctx.arc(dx,dy,1.8+(di%3),0,7);ctx.fill()}
+  const rot=Math.sin(Math.sin(t*9)*1.1)*.16;
+  flyPos={x:x+dir*lenPx*.42*Math.cos(rot),y:y+lenPx*.42*Math.sin(rot)}; /* mouth inset, verified screenshot */
+  window.__SW_FIGHT={x,y,lenPx,dir,mouth:flyPos}}
  else if(state==='aim'||state==='charge'||state==='menu'){
   /* aim marker out front — cast goes forward, toward the water */
   ctx.strokeStyle='rgba(255,215,0,.75)';ctx.lineWidth=2;ctx.setLineDash([6,6]);
@@ -615,7 +664,7 @@ function renderPanel(){const body=$('panelBody');
 
 /* tank room: viewable room, fish swim, feed pellets, grow, breed */
 function renderTank(body){$('panelTitle').textContent='Trophy Tank Room';
- body.innerHTML=`<canvas id="tankCanvas" width="640" height="360"></canvas>
+ body.innerHTML=`<canvas id="tankCanvas" width="900" height="620"></canvas>
   <div class="row"><div class="grow"><b>${save.tank.length} / ${save.tankCap} fish</b>
   <small>Feed them and they grow. Two of a kind, well fed, may breed a fry.</small></div>
   <button id="feedBtn" ${save.tank.length?'':'disabled'}>FEED ALL</button></div>
@@ -626,7 +675,7 @@ function renderTank(body){$('panelTitle').textContent='Trophy Tank Room';
    <button class="ghost" data-sell="${i}">SELL ${Math.round(f.lb*9)}c</button>
    <button class="ghost" data-free="${i}">RELEASE</button></div>`).join('')
   :'<p class="note">Empty tank. Land a fish and keep it — it will live here, swim, eat, and grow.</p>'}`;
- tankSim={fish:save.tank.map((f,i)=>({f,x:80+((i*137)%480),y:110+((i*71)%170),
+ tankSim={fish:save.tank.map((f,i)=>({f,x:120+((i*137)%660),y:140+((i*71)%340),
    vx:(i%2?1:-1)*(14+((i*29)%16)),ph:i*1.7})),pellets:[]};
  const feed=$('feedBtn');if(feed)feed.onclick=()=>{
   save.feeds++;sfx.feed();
@@ -640,14 +689,41 @@ function renderTank(body){$('panelTitle').textContent='Trophy Tank Room';
 function stepTank(dt,t){const c=$('tankCanvas');if(!c){tankSim=null;return}
  const x=c.getContext('2d'),W2=c.width,H2=c.height;
  /* room: wall, floor, stand, glass */
- x.fillStyle='#24343b';x.fillRect(0,0,W2,H2);
+ /* B modern artwork: dark gallery wall, LED glow, rimless glass */
+ const wall=x.createLinearGradient(0,0,0,H2);wall.addColorStop(0,'#10181d');wall.addColorStop(1,'#1d2b2e');
+ x.fillStyle=wall;x.fillRect(0,0,W2,H2);
+ x.fillStyle='rgba(121,201,0,.16)';x.fillRect(0,34,W2,3);
+ x.fillStyle='#0a0f12';x.fillRect(0,H2*.93,W2,H2*.07);
  x.fillStyle='#31454e';x.fillRect(0,0,W2,H2*.72);
  x.fillStyle='#4a3a28';x.fillRect(0,H2*.86,W2,H2*.14);
  x.fillStyle='#5d4a33';x.fillRect(W2*.06,H2*.80,W2*.88,H2*.07);
  x.fillStyle='#ffe9b0';x.beginPath();x.arc(W2*.5,26,13,0,7);x.fill();
  x.fillStyle='rgba(255,233,176,.14)';x.beginPath();
  x.moveTo(W2*.5,30);x.lineTo(W2*.14,H2*.8);x.lineTo(W2*.86,H2*.8);x.closePath();x.fill();
- const tx=W2*.07,ty=H2*.16,tw=W2*.86,th=H2*.64;
+ const tx=W2*.025,ty=H2*.07,tw=W2*.95,th=H2*.82; /* C: tank WAY bigger */
+ const tankBg=window.SW_BLENDER?artImg('tankscene',window.SW_BLENDER.tank):null;
+ if(tankBg){drawCover(x,tankBg,0,0,W2,H2);
+  tankSim.pellets=tankSim.pellets.filter(p=>p.y<H2*.80);
+  for(const p of tankSim.pellets){p.y+=p.vy*dt;p.x+=Math.sin(t*3+p.y)*8*dt;
+   x.fillStyle='#d9a441';x.beginPath();x.arc(p.x,p.y,3.4,0,7);x.fill()}
+  for(const s of tankSim.fish){
+   let target=null,bd=1e9;
+   for(const p of tankSim.pellets){const d=(p.x-s.x)**2+(p.y-s.y)**2;if(d<bd){bd=d;target=p}}
+   if(target&&bd<26*26){tankSim.pellets.splice(tankSim.pellets.indexOf(target),1);
+    s.f.fed++;const rate=gearStat('food')?2:1;s.f.grow=(s.f.grow||0)+.16*rate;
+    if(s.f.grow>=1){s.f.grow-=1;s.f.lb=+(s.f.lb+.1).toFixed(1);
+     s.f.inch=Math.max(s.f.inch,Math.round(9+Math.cbrt(s.f.lb)*6.4));
+     msg(`${s.f.name} grew to ${s.f.lb} lb in the tank.`,3);maybeBreed(s.f)}persist()}
+   else if(target){s.vx+=Math.sign(target.x-s.x)*60*dt;s.y+=(target.y-s.y)*dt*1.4}
+   s.x+=s.vx*dt;s.y+=Math.sin(t*1.8+s.ph)*9*dt;s.vx=Math.max(-46,Math.min(46,s.vx));
+   if(s.x<W2*.14){s.x=W2*.14;s.vx=Math.abs(s.vx)||18}
+   if(s.x>W2*.86){s.x=W2*.86;s.vx=-Math.abs(s.vx)||-18}
+   s.y=Math.max(H2*.24,Math.min(H2*.72,s.y));
+   const lenPx=Math.min(135,42+Math.cbrt(s.f.lb)*30);
+   drawFish(x,s.x,s.y,lenPx,specByName(s.f.name),t*5+s.ph,s.vx>=0?1:-1)}
+  x.fillStyle='rgba(255,255,255,.06)';x.beginPath();
+  x.moveTo(W2*.16,H2*.16);x.lineTo(W2*.34,H2*.16);x.lineTo(W2*.20,H2*.80);x.lineTo(W2*.08,H2*.80);
+  x.closePath();x.fill();return}
  const wg=x.createLinearGradient(0,ty,0,ty+th);
  wg.addColorStop(0,'#2e7d96');wg.addColorStop(1,'#123c52');
  x.fillStyle=wg;x.fillRect(tx,ty,tw,th);
@@ -661,6 +737,9 @@ function stepTank(dt,t){const c=$('tankCanvas');if(!c){tankSim=null;return}
  x.fillStyle='rgba(255,255,255,.5)';
  for(let i=0;i<16;i++){const bx=tx+((i*89)%tw),by=ty+th-((t*26+i*47)%(th-16));
   x.beginPath();x.arc(bx,by,2+(i%3),0,7);x.fill()}
+ x.fillStyle='#3a4448';for(let i=0;i<9;i++){const rx=tx+40+i*(tw-80)/8,ry=ty+th-18-((i*37)%26);
+  x.beginPath();x.ellipse(rx,ry,34+((i*23)%22),16+((i*17)%10),0,0,7);x.fill()}
+ x.fillStyle='rgba(160,230,255,.10)';x.fillRect(tx,ty,tw,10);
  /* pellets sink; nearest fish eats, grows */
  tankSim.pellets=tankSim.pellets.filter(p=>p.y<ty+th-12);
  for(const p of tankSim.pellets){p.y+=p.vy*dt;p.x+=Math.sin(t*3+p.y)*8*dt;
@@ -681,7 +760,7 @@ function stepTank(dt,t){const c=$('tankCanvas');if(!c){tankSim=null;return}
   if(s.x<tx+50){s.x=tx+50;s.vx=Math.abs(s.vx)||18}
   if(s.x>tx+tw-50){s.x=tx+tw-50;s.vx=-Math.abs(s.vx)||-18}
   s.y=Math.max(ty+34,Math.min(ty+th-40,s.y));
-  const lenPx=Math.min(190,52+Math.cbrt(s.f.lb)*44);
+  const lenPx=Math.min(150,46+Math.cbrt(s.f.lb)*34); /* fish proportionally smaller in big tank */
   drawFish(x,s.x,s.y,lenPx,specByName(s.f.name),t*5+s.ph,s.vx>=0?1:-1)}
  /* glass shine + frame */
  x.fillStyle='rgba(255,255,255,.07)';x.beginPath();
@@ -689,7 +768,7 @@ function stepTank(dt,t){const c=$('tankCanvas');if(!c){tankSim=null;return}
  x.closePath();x.fill();
  x.strokeStyle='#10181c';x.lineWidth=7;x.strokeRect(tx,ty,tw,th);
  x.fillStyle='#eef7e8';x.font='800 13px system-ui';x.textAlign='left';
- x.fillText('STILLWATER TANK ROOM',tx+4,ty-10)}
+ x.fillText('STILLWATER TANK ROOM — MODERN',tx+4,ty-10)}
 function maybeBreed(f){const mates=save.tank.filter(o=>o!==f&&o.name===f.name&&o.fed>=4);
  if(mates.length&&f.fed>=4&&save.tank.length<save.tankCap&&Math.random()<.5){
   save.tank.push({name:f.name,lb:.2,inch:6,fed:0,grow:0});save.bred++;persist();
@@ -698,7 +777,7 @@ function maybeBreed(f){const mates=save.tank.filter(o=>o!==f&&o.name===f.name&&o
 
 function renderShop(body){$('panelTitle').textContent='Fly Shop';
  const tabs=['Flies','Rods','Reels','Lines','Extras'];
- body.innerHTML=`<div class="tabs">${tabs.map(tb=>
+ body.innerHTML=((window.SW_BLENDER||window.SW_ART)?`<img class="hero-art" alt="Fly shop interior" src="${window.SW_BLENDER?window.SW_BLENDER.shop:window.SW_ART.shop}">`:'')+`<div class="tabs">${tabs.map(tb=>
   `<button data-tab="${tb}" class="${shopTab===tb?'sel':''}">${tb.toUpperCase()}</button>`).join('')}</div>
   <p class="note">Wallet: <b>${save.coins} coins</b>. Gear is game gear — stats apply in Stillwater only.</p>`+
   (shopTab==='Flies'?FLIES.map(f=>{const owned=save.ownedFlies.includes(f.id);
@@ -728,7 +807,7 @@ function renderSpots(body){$('panelTitle').textContent='Spots';
  const lv=levelFor(save.xp);
  body.innerHTML='<h3>DESTINATIONS</h3>'+LOCATIONS.map(l=>{
   const here=save.loc===l.id&&!pinSpot,locked=lv<l.level;
-  return `<div class="row"><div class="grow"><b>${l.name}</b>
+  return `<div class="row">${window.SW_ART?`<img class="spot-art" alt="" src="${window.SW_ART.bg[l.scene]}">`:''}<div class="grow"><b>${l.name}</b>
    <small>${l.sub}${locked?` · unlocks at LV ${l.level}`:''}</small></div>
    ${here?'<button class="ghost" disabled>FISHING HERE</button>'
     :`<button data-go="${l.id}" ${locked||save.coins<l.travel?'disabled':''}>${l.travel?`TRAVEL ${l.travel}c`:'GO'}</button>`}</div>`}).join('')+
@@ -840,4 +919,10 @@ function tick(now){if(document.hidden){last=now;requestAnimationFrame(tick);retu
  if(catchAnim)step(0,t);
  draw(t);requestAnimationFrame(tick)}
 resize();buildFlies();loadPinSpots();sync();showMenu();requestAnimationFrame(tick);
+/* QA hook: ?qa=fight|shop|tank|spots|loc:<id> renders that state for screenshots */
+try{const qa=new URLSearchParams(location.search).get('qa');
+ if(qa){$('startMenu').hidden=true;state='aim';sync();
+  if(qa.startsWith('loc:')){save.loc=qa.slice(4);sync()}
+  if(qa==='fight'){dist=55;hookup();tension=78;rodBend=.85}
+  if(['shop','tank','spots'].includes(qa))openPanel(qa)}}catch(e){}
 }

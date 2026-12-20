@@ -16,7 +16,7 @@ function load() {
 }
 const c = load();
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.093.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.095.html', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 test('registry covers every unique catalog species once', () => {
@@ -42,8 +42,8 @@ test('brown trout resolves to ready Rio artwork by name, key and alias', () => {
 });
 
 test('planned and unknown species fall back to null, never broken art', () => {
-  assert.equal(c.FishArt.resolve('Rainbow Trout'), null);
-  assert.equal(c.FishArt.resolve('Permit'), null);
+  assert.equal(c.FishArt.resolve('Brook Trout'), null);
+  assert.equal(c.FishArt.resolve('Bonefish'), null);
   assert.equal(c.FishArt.resolve('Not A Fish'), null);
   assert.equal(c.FishArt.resolve(''), null);
   assert.equal(c.FishArt.resolve(null), null);
@@ -83,5 +83,5 @@ test('giant trevally resolves to owner-approved GT hub artwork', () => {
     assert.ok(entry.asset.length < 20000 && entry.thumb.length < 10000);
   }
   const ready = c.FISH_ART_REGISTRY.species.filter((s) => s.status === 'ready').map((s) => s.key).sort();
-  assert.equal(ready.join(','), 'brown-trout,giant-trevally');
+  assert.equal(ready.join(','), 'brown-trout,giant-trevally,lahontan-cutthroat-trout,permit,rainbow-trout,steelhead');
 });

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.107.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.108.html', import.meta.url), 'utf8');
 
 test('legacy inline render wrapper count drops 25 -> 18 (sessions 1-5)', () => {
   assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 18);

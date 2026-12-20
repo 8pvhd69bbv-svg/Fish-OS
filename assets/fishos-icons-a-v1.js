@@ -72,7 +72,7 @@
 
   /* Route (onclick go('...') / data-route) is the stable key: legacy
      label markup varies and label matching painted compass everywhere
-     live (V1.107). Route first, label fallback. */
+     live (V1.108). Route first, label fallback. */
   var ROUTES = {
     'home': 'compass', 'dashboard': 'compass', 'trip': 'pin', 'trips': 'pin',
     'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
@@ -126,7 +126,7 @@
     }
     var byRoute = iconForRoute(route);
     var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
-    if (!hit) { /* V1.107: legacy markup varies; match known label in text */
+    if (!hit) { /* V1.108: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {
@@ -170,6 +170,11 @@
     /* Any in-page slot that opts in with data-icon-a. */
     document.querySelectorAll('[data-icon-a]').forEach(function (slot) {
       var name = slot.getAttribute('data-icon-a');
+      /* ROOT CAUSE V1.108 compass-everywhere: dataset.iconA writes the
+         data-icon-a attribute, so this loop re-matched every painted nav
+         slot, read name='a:pin', svg() fell back to compass and overwrote
+         the correct icon. Opt-in slots carry a bare icon name only. */
+      if (!name || name.indexOf('a:') === 0 || !ICONS[name]) return;
       if (slot.dataset.iconA === 'a:' + name && slot.firstElementChild) return;
       slot.dataset.iconA = 'a:' + name;
       slot.classList.add('ico-a');

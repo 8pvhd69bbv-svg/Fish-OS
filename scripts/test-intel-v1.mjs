@@ -1,4 +1,4 @@
-// V1.107 hatch/weather intel: synthetic fixtures only.
+// V1.108 hatch/weather intel: synthetic fixtures only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -87,11 +87,11 @@ test('cache: timestamps, staleness, offline fallback', async () => {
   const fresh = await I.fetchIntel({ store, lat: 45, lon: -121, usgs: '00000000', now: 2000000,
     fetchFn: url => { urls.push(url); return Promise.resolve(
       url.includes('/points/') ? { properties: { forecast: 'https://api.weather.gov/gridpoints/x' } }
-      : url.includes('waterservices') ? { value: { timeSeries: [] } }
+      : url.includes('waterdata') ? { value: { timeSeries: [] } }
       : { properties: { periods: [] } }); } });
   assert.equal(fresh.stale, false);
   assert.ok(urls.every(u => u.startsWith('https://api.weather.gov') ||
-    u.startsWith('https://waterservices.usgs.gov')));
+    u.startsWith('https://api.waterdata.usgs.gov')));
   assert.equal(I.readCache(store).fetchedAt, 2000000);
 });
 

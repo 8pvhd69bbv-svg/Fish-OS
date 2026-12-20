@@ -18,3 +18,24 @@ body .app .top #accountBtn{min-height:var(--fos-touch)!important;white-space:now
 .ico-a{width:var(--fos-icon);height:var(--fos-icon);color:var(--fos-lime-bright)}
 .ico-a svg{width:var(--fos-icon);height:var(--fos-icon)}
 body #side button.nav,body .mobilebar button{min-height:var(--fos-touch)}
+/* Drawer/sidebar scroll (Austin Dec 19, 2026: can't scroll all way down).
+   iOS Safari ignores padding-bottom in scroll overflow, so a spacer
+   pseudo-element guarantees the last item clears safe-area + mobilebar. */
+body #side{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-sizing:border-box}
+body #side::after{content:'';display:block;height:calc(96px + env(safe-area-inset-bottom,0px));flex:none}
+@media(max-width:799px){body #side{height:100dvh!important;max-height:100dvh!important;padding-bottom:0!important}}
+/* White cards / overflow zoom (Austin Dec 19, 2026 screenshot: 2027 +
+   Mexico fields white, layout zoomed/wack). Legacy form/card styles leak
+   white backgrounds and wide fields force horizontal overflow on iOS. */
+html,body{overflow-x:hidden!important;max-width:100%}
+body #main{overflow-x:hidden!important}
+body #main .card,body #main .ui68-card,body #main .door,body #main .stat,
+body #main .country,body #main .row,body #main .empty{
+  background:var(--fos-surface)!important;color:var(--fos-text)!important;
+  max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+body #main input,body #main select,body #main textarea{
+  background:var(--fos-panel)!important;color:var(--fos-text)!important;
+  border:1px solid var(--fos-line)!important;max-width:100%!important;
+  width:100%;box-sizing:border-box;font-size:16px}
+body #main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
+body #main img,body #main canvas,body #main table{max-width:100%}

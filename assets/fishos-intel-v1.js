@@ -110,6 +110,17 @@
   }
   /* USGS instantaneous values: parameterCd 00060 flow cfs, 00010 temp C. */
   function parseUsgsIv(json) {
+    /* Modern Water Data API GeoJSON (legacy WaterServices degrading). */
+    if (json && Array.isArray(json.features)) {
+      var out2 = { flowCfs: null, tempC: null, flowTrend: null, at: null };
+      json.features.forEach(function (f) {
+        var pr = f.properties || {}, v = Number(pr.value);
+        if (!Number.isFinite(v)) return;
+        if (pr.parameter_code === '00060') { out2.flowCfs = v; out2.at = pr.time; }
+        if (pr.parameter_code === '00010') { out2.tempC = v; out2.at = out2.at || pr.time; }
+      });
+      return out2;
+    }
     var series = json && json.value && json.value.timeSeries;
     var out = { flowCfs: null, tempC: null, flowTrend: null, at: null };
     asArray(series).forEach(function (s) {
@@ -219,8 +230,8 @@
         .then(function (f) { return { periods: parseNwsPeriods(f) }; }));
     }
     if (opts.usgs) {
-      jobs.push(fetchFn('https://waterservices.usgs.gov/nwis/iv/?format=json&sites=' +
-        encodeURIComponent(opts.usgs) + '&parameterCd=00060,00010&siteStatus=all')
+      jobs.push(fetchFn('https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-' +
+        encodeURIComponent(opts.usgs))
         .then(function (j) { return { flow: parseUsgsIv(j) }; }));
     }
     if (!jobs.length) {

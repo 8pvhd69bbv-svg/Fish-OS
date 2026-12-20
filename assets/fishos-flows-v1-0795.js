@@ -101,22 +101,32 @@ async function load(i,id,token){
  if(!value||!canvas)return;const owner=identity();const current=()=>sameAccount(owner,identity())&&token===serial&&canvas.isConnected&&document.getElementById('f59-select-'+i)?.value===id;link.href='https://waterdata.usgs.gov/monitoring-location/USGS-'+id+'/';value.textContent='Loading USGS…';note.textContent='';
  if(id==='kilchis'){value.textContent='No USGS discharge station found';note.textContent='Kilchis is not measured by the Wilson gauge. Check the Oregon fishing report; select Wilson separately for nearby measured conditions.';link.href='https://myodfw.com/recreation-report/fishing-report/northwest-zone';link.textContent='OPEN OREGON FISHING REPORT';plot(canvas,[]);return}
  link.textContent='OPEN USGS STATION';
- const url='https://waterservices.usgs.gov/nwis/iv/?format=json&sites='+id+'&parameterCd=00060&period=P30D';
+ /* USGS WaterServices degrading/decommissioned Feb 2027 (intentional
+    delays from Nov 2026) — primary is the modern Water Data API,
+    legacy kept only as fallback. */
+ const start=new Date(Date.now()-30*864e5).toISOString();
+ const url='https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-'+id+'&parameter_code=00060&datetime='+encodeURIComponent(start+'/..')+'&limit=10000';
+ const legacyUrl='https://waterservices.usgs.gov/nwis/iv/?format=json&sites='+id+'&parameterCd=00060&period=P30D';
  const retry=document.getElementById('f59-retry-'+i);if(retry)retry.style.display='none';
  try{
  let json,lastError;
  for(let attempt=0;attempt<=FETCH_RETRIES;attempt++){
    try{
      const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),FETCH_TIMEOUT_MS);
-     let res;try{res=await fetch(url,{signal:ctl.signal,mode:'cors',cache:'no-store'})}finally{clearTimeout(timeout)}
+     let res;try{res=await fetch(attempt?legacyUrl:url,{signal:ctl.signal,mode:'cors',cache:'no-store'})}finally{clearTimeout(timeout)}
      if(!res.ok)throw Error('USGS HTTP '+res.status);
      json=await res.json();lastError=null;break;
    }catch(e){lastError=e;if(attempt<FETCH_RETRIES&&current()){value.textContent='Retrying USGS…';await new Promise(r=>setTimeout(r,900))}}
  }
  if(lastError)throw lastError;
- const raw=[];(json.value?.timeSeries||[]).filter(x=>x.variable?.variableCode?.some(y=>y.value==='00060')).forEach(x=>(x.values||[]).forEach(o=>(o.value||[]).forEach(v=>raw.push(v))));
- const series=raw
- .map(x=>({time:Date.parse(x.dateTime),v:Number(x.value)})).filter(x=>Number.isFinite(x.time)&&Number.isFinite(x.v)&&x.v>=0).sort((a,b)=>a.time-b.time);
+ let series;
+ if(Array.isArray(json.features)){ /* modern GeoJSON */
+   series=json.features.map(f=>({time:Date.parse(f.properties?.time),v:Number(f.properties?.value)}));
+ }else{ /* legacy NWIS */
+   const raw=[];(json.value?.timeSeries||[]).filter(x=>x.variable?.variableCode?.some(y=>y.value==='00060')).forEach(x=>(x.values||[]).forEach(o=>(o.value||[]).forEach(v=>raw.push(v))));
+   series=raw.map(x=>({time:Date.parse(x.dateTime),v:Number(x.value)}));
+ }
+ series=series.filter(x=>Number.isFinite(x.time)&&Number.isFinite(x.v)&&x.v>=0).sort((a,b)=>a.time-b.time);
  if(!current())return;
  if(!series.length){value.textContent='No recent discharge readings';note.textContent='USGS returned no usable cfs observations for this station in the last 30 days.';plot(canvas,[]);return}
  const latest=lastOf(series),age=(Date.now()-latest.time)/3600000,stale=age>48;

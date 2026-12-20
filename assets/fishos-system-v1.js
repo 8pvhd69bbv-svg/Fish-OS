@@ -5,7 +5,7 @@
 (function(global){'use strict';
   var TOKENS={bg:'#070e0d',surface:'#101a12',lime:'#79c900',limeBright:'#c6f542',gold:'#e8b64c',text:'#eef5e4',muted:'#b7c9a4',danger:'#e5484d',touch:44,icon:22};
   function icons(){return global.FishIconsA||null;}
-  var api={version:'V1.107',tokens:TOKENS,
+  var api={version:'V1.108',tokens:TOKENS,
     icon:function(name){var i=icons();return i?i.svg(name):'';},
     iconForRoute:function(r){var i=icons();return i?i.iconForRoute(r):null;},
     paintIcons:function(){var i=icons();if(i&&i.paint)i.paint();},

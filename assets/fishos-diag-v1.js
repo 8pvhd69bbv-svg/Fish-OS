@@ -3,8 +3,8 @@
    present Y/N, last error). No tokens/secrets ever displayed. */
 (function (global) {
   'use strict';
-  var BUILD = 'V1.107';
-  var SW_BUILD = 'SW48'; // internal only: debug panel, not chip
+  var BUILD = 'V1.108';
+  var SW_BUILD = 'SW49'; // internal only: debug panel, not chip
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';

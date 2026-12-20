@@ -3,8 +3,8 @@
    present Y/N, last error). No tokens/secrets ever displayed. */
 (function (global) {
   'use strict';
-  var BUILD = 'V1.098';
-  var SW_BUILD = 'SW32'; // internal only: debug panel, not chip
+  var BUILD = 'V1.099';
+  var SW_BUILD = 'SW40'; // internal only: debug panel, not chip
   function authLabel(state) {
     if (state && state.authRestoring) return 'AUTH RESTORING';
     if (state && state.profile && state.profile.loggedIn) return 'AUTH IN';
@@ -99,8 +99,9 @@
       el.onclick = function () { open = !open; paintPanel(); };
       document.body.appendChild(el);
     }
-    el.textContent = 'FISH OS ' + BUILD + ' · ' + authLabel(global.state) +
+    var label = 'FISH OS ' + BUILD + ' · ' + authLabel(global.state) +
       ' · ' + modeLabel(global.navigator, global) + ' ⓘ';
+    if (el.textContent !== label) el.textContent = label; /* no-op writes churn observers */
     if (open) paintPanel();
   }
   if (document.readyState === 'loading') {

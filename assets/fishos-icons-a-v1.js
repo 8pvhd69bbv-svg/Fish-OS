@@ -191,7 +191,13 @@
   /* Sidebar/mobile bar are rebuilt by legacy renderers; repaint set A.
      paintButton no-ops when already correct, so this cannot loop. */
   if (typeof MutationObserver !== 'undefined') {
-    var observer = new MutationObserver(function () { paint(); });
+    var observer = new MutationObserver(function (muts) {
+      /* Perf (V1.099): ignore mutations inside our own .ico slots. */
+      var relevant = muts.some(function (m) {
+        return !(m.target.closest && m.target.closest('.ico'));
+      });
+      if (relevant) paint();
+    });
     ['side', 'mobilebar'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) observer.observe(el, { childList: true, subtree: true });

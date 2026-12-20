@@ -114,8 +114,18 @@
       document.addEventListener('DOMContentLoaded', schedule);
     } else schedule();
     if (window.MutationObserver && document.body) {
-      new MutationObserver(schedule).observe(document.body,
-        { childList: true, subtree: true });
+      /* Perf (V1.099): scope to #main, ignore our own img inserts. */
+      var root = document.getElementById('main') || document.body;
+      new MutationObserver(function (muts) {
+        var relevant = muts.some(function (m) {
+          return Array.prototype.some.call(m.addedNodes, function (n) {
+            return !(n.classList && (n.classList.contains('fish-art-thumb') ||
+              n.classList.contains('fish-art-hero') ||
+              n.classList.contains('fish-art-img')));
+          });
+        });
+        if (relevant) schedule();
+      }).observe(root, { childList: true, subtree: true });
     }
   }
 })();

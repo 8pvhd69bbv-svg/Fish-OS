@@ -1,4 +1,4 @@
-/* Fish-OS V1.098: auto-link catch <-> pins <-> flies <-> gear <->
+/* Fish-OS V1.099: auto-link catch <-> pins <-> flies <-> gear <->
    trips <-> journal <-> locations.
    Additive layer only: records gain a `links` array of
    {coll,id,kind,via,at}; nothing is merged, renamed or deleted.
@@ -19,9 +19,19 @@
   var ID_BACKFILL = ['flies', 'locations', 'fish', 'journal', 'fly_recipes'];
 
   function asArray(x) { return Array.isArray(x) ? x : []; }
+  /* Perf (V1.099): norm() was re-run per pair in proposeLinks
+     (journal x 1,397 pins) with regexes — seconds of main-thread
+     block per render on iPhone, page never settled. Memoize. */
+  var normCache = new Map();
   function norm(s) {
-    return String(s == null ? '' : s).toLowerCase()
+    var raw = String(s == null ? '' : s);
+    var hit = normCache.get(raw);
+    if (hit !== undefined) return hit;
+    var out = raw.toLowerCase()
       .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    if (normCache.size > 8000) normCache.clear();
+    normCache.set(raw, out);
+    return out;
   }
   function uuid() {
     if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
@@ -60,10 +70,17 @@
   }
   /* Whole-phrase mention: normalized needle inside normalized haystack
      on word boundaries, needle at least 3 chars to avoid noise. */
+  var hayCache = new Map();
   function mentions(haystack, needle) {
     var n = norm(needle);
     if (n.length < 3) return false;
-    return (' ' + norm(haystack) + ' ').indexOf(' ' + n + ' ') >= 0;
+    var hay = hayCache.get(haystack);
+    if (hay === undefined) {
+      hay = ' ' + norm(haystack) + ' ';
+      if (hayCache.size > 4000) hayCache.clear();
+      hayCache.set(haystack, hay);
+    }
+    return hay.indexOf(' ' + n + ' ') >= 0;
   }
   function dateOf(row) {
     var raw = row && (row.date || row.caught_on || row.start_date || row.start || row.day);
@@ -422,7 +439,6 @@
     if (!main || document.getElementById('fl-entry')) return;
     if (['journal', 'trips', 'locations', 'maps', 'fly-patterns', 'home']
         .indexOf(global.state.page) < 0) return;
-    var proposals = proposeLinks(global.DATA || {});
     var counts = linkCounts(global.DATA || {});
     var card = document.createElement('section');
     card.id = 'fl-entry';
@@ -430,10 +446,31 @@
     card.style.cssText = 'margin:14px 0;border:1px solid rgba(232,182,76,.65)';
     card.innerHTML = '<div class="toolbar"><h3 style="margin:0">Linked Records</h3>' +
       '<button class="btn gold fl-btn" id="fl-entry-btn" type="button">OPEN LINK REVIEW</button></div>' +
-      '<p class="muted small">' + counts.totalLinks + ' link(s) applied · ' +
-      proposals.length + ' suggestion(s) waiting for your approval. ' +
+      '<p class="muted small" id="fl-entry-counts">' + counts.totalLinks +
+      ' link(s) applied · counting suggestions… ' +
       'Catch, pins, flies, gear, trips, journal and locations cross-link only when you confirm.</p>';
     main.appendChild(card);
+    /* Perf (V1.099): proposal scan is O(journal x pins); never run it
+       synchronously in render. Idle-defer + fingerprint cache. */
+    var fp = ['journal','map_pins','flies','rods','trips','locations',
+      'fly_recipes','fish'].map(function (c) {
+        return asArray((global.DATA || {})[c]).length; }).join('/') +
+      ':' + counts.totalLinks + ':' +
+      dismissedKeys(global.DATA || {}).length;
+    var fill = function () {
+      var el = document.getElementById('fl-entry-counts');
+      if (!el) return;
+      var n;
+      if (after._fp === fp && after._n != null) n = after._n;
+      else { n = proposeLinks(global.DATA || {}).length;
+        after._fp = fp; after._n = n; }
+      el.textContent = counts.totalLinks + ' link(s) applied · ' + n +
+        ' suggestion(s) waiting for your approval. Catch, pins, flies, ' +
+        'gear, trips, journal and locations cross-link only when you confirm.';
+    };
+    if (typeof global.requestIdleCallback === 'function') {
+      global.requestIdleCallback(fill, { timeout: 2000 });
+    } else setTimeout(fill, 50);
     document.getElementById('fl-entry-btn').onclick = function () { global.go('link-review'); };
   }
 

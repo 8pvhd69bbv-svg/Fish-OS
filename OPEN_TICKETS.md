@@ -2,7 +2,7 @@
 
 Version rule (Austin, Dec 18, 2026): every live push bumps version (V1.08 cut Dec 18; patch per push after). Tickets below remain awaiting owner review — version tracks live builds, acceptance closes tickets.
 
-**Open count Dec 19, 2026 audit: 27 tickets** (was 40; FISH-037+030 combined −1, acceptance backlog FISH-078–089 archived for restart −12; see TICKET_HISTORY.md). Largest to smallest within each group. Accepted work remains current for three published releases, then moves to [ticket history](TICKET_HISTORY.md). Descriptions explain the expected behavior and verification limits.
+**Open count Dec 19, 2026 audit: 46 tickets** (27 after audit; +19 game-expansion tickets FISH-094–112 added Dec 19, 2026 per Austin: game is not all Stillwater. Was 40; FISH-037+030 combined −1, acceptance backlog FISH-078–089 archived for restart −12; see TICKET_HISTORY.md). Largest to smallest within each group. Accepted work remains current for three published releases, then moves to [ticket history](TICKET_HISTORY.md). Descriptions explain the expected behavior and verification limits.
 
 ## Pending
 
@@ -12,7 +12,7 @@ Version rule (Austin, Dec 18, 2026): every live push bumps version (V1.08 cut De
 | FISH-034 | Integrated photo/video library, viewer and upload | Large | PARTIAL — V1.073 protects attached files during deletion; full media library remains planned |
 | FISH-037 | Friend sharing + second-user tester (combined FISH-037+FISH-030, Austin Dec 19, 2026) | Large | NEW/PREP DONE — friend-code invites, messaging, permission-controlled sharing; isolation harness + live checklist ready Dec 18; REQUIRES TESTER (Wyatt) for live second-account sign-in/upload/isolation run |
 | FISH-038 | Installable FishOS app (PWA first) | Large | IMPLEMENTED on V1.0795 base Dec 18, 2026; text files published to main, 4 PNG icons pending manual GitHub web upload into icons/; awaiting owner review — not accepted |
-| FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — current fishing game; PS2 pass Dec 18, 2026 (SW v13): 5 species (cutthroat/steelhead), XP/levels, pond growth+breeding, feeding AI, drag/jumps/wind, parallax/particles/day-cycle; awaiting owner review |
+| FISH-039 | Stillwater fishing adventure, collection and growth | Large | ACTIVE — Stillwater is ONE mode of the game, not the whole game (Austin Dec 19, 2026; see FISH-094–112); PS2 pass Dec 18, 2026 (SW v13): 5 species (cutthroat/steelhead), XP/levels, pond growth+breeding, feeding AI, drag/jumps/wind, parallax/particles/day-cycle; awaiting owner review |
 | FISH-093 | Map pins: Personal/Wishlist layers + KML/KMZ/GPX/CSV import | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v14); awaiting owner review — not accepted. In-app import only (owner imports his own files signed in; counts preview + confirm, dedupe same set+rounded coords+name, stable IDs), pins/tracks in account payload (map_pins/map_tracks), layer toggles + clustering/viewport filter + search + detail/directions on Maps & Locations, Tracks layer off by default. Parser validated locally against owner's two files (counts only, no pin data in repo). Same commit: mobile sidebar drawer (tap-outside/swipe/close/Esc), FISH-067 visibility (sidebar Fly Recipes item + banner on Fly Patterns/Tying/Materials), private/secret UI wording sweep (identifiers + security warnings unchanged) |
 | FISH-092 | Fish artwork asset library + Rio favicon | Large | IMPLEMENTED v1 Dec 18, 2026 on V1.0795 base (SW v7); awaiting owner review — not accepted. Registry for 195 species, Brown Trout (Rio) + Giant Trevally (owner-approved GT hub art, Dec 18) ready (2/195), resolver on species rows/detail, favicon/apple-touch embedded real Rio; home-screen icon still needs manual PNG upload; batches continue under this ticket |
 | FISH-091 | Duplicates major fix + signed-out read-only + app-feel (extends FISH-079) | Large | IMPLEMENTED Dec 18, 2026 on V1.0795 base (SW v6); awaiting owner review — not accepted. Signed-out read-only (Option A), stable source IDs, dedupe-on-save/import merge, dedupe report + cleanup PREVIEW tooling Dec 19 (in-app preview panel + backup export, no apply/delete path; cleanup of existing data still needs backup + preview review + owner approval), no pinch-zoom/glass-off/login-button app-feel fixes |
@@ -27,6 +27,32 @@ Version rule (Austin, Dec 18, 2026): every live push bumps version (V1.08 cut De
 | FISH-063 | Journal-linked editable catches | Medium | Implemented — automatic reported catches; editable in Tracking |
 | FISH-066 | Private research note organization | Medium | Mixed source notes reorganized privately; original text retained; ambiguous Oregon pins pending |
 | FISH-025 | Upload-page resource-link shortcut | Small | Drop/picker and URL review implemented; synthetic checks pass; live upload verification pending |
+
+## Game expansion — not all Stillwater (Austin, Dec 19, 2026)
+
+Inspired by Wade: Fly Fishing evolution reel (@playwadevr, shared Dec 19, 2026) — mechanics only, no copied assets/IP. Stillwater (FISH-039) becomes one mode among many. Beta first, not full launch. QA gate applies to every build: live render + click check iOS/desktop, regression test per bug, verify before done.
+
+| Ticket | Feature | Size | Status |
+|---|---|---|---|
+| FISH-094 | Game rebrand + mode select (Stillwater / River / Stream / Salt / Steelhead) | Large | NEW Dec 19, 2026 — name options for Austin to pick (A/B/C/D); Stillwater kept as a mode, save migration, no data loss |
+| FISH-095 | River mode: current seams, mending, drag-free drift meter | Large | NEW — lanes at different speeds, mend timing, presentation score drives eats |
+| FISH-096 | Cast system v2: loop quality, accuracy, splash/spook radius | Medium | NEW — tight/wide loop from timing, false-cast count, wind effect |
+| FISH-097 | Fish behavior AI + refusal feedback | Large | NEW — holding/rising/refusing/spooked states; feedback: too big, dragging, lined it, wrong depth |
+| FISH-098 | Saltwater flats mode: tide, wind, sight-cast, strip-set, backing runs | Large | NEW — permit/tarpon/bonefish/GT; tailing fish, nervous water, long runs |
+| FISH-099 | Steelhead/salmon mode: swing, step-down, holding lies | Large | NEW — run timing, water temp/flow windows, grab vs eat |
+| FISH-100 | Stream trout mode: pocket water, dry/dropper, hatch matching | Medium | NEW — short casts, high-stick nymphing, hatch size/color match |
+| FISH-101 | Locations/pools progression: pins become spots, unlocks, map hub | Large | NEW — personal/wishlist pins as game spots (account-only), pool-by-pool unlocks, cabin/map hub |
+| FISH-102 | Conditions engine: time, weather, flow, tide, hatch windows | Large | NEW — day cycle + real conditions where available, best-window hints |
+| FISH-103 | Fly box + presentation: size/sink/color, tying tie-in | Medium | NEW — fly choice matters per mode/species; recipes/materials link (FISH-067) |
+| FISH-104 | Gear system: rods/lines/leaders, shop, XP/money, hardcore owned-gear mode | Large | NEW — brand gear not linked to owned gear by default; hardcore mode maybe |
+| FISH-105 | Fight system v2: rod angle, tension, structure, jumps, net/land | Medium | NEW — fish uses current/structure, slack loses fish, drag management |
+| FISH-106 | Challenges/quests board + species collection (195 tie-in) | Medium | NEW — daily/seasonal challenges, dry-only, no-spook, collection rewards |
+| FISH-107 | Tanks/aquarium: display, feed, breed collected fish | Medium | NEW — extends FISH-039 pond growth/breeding across modes/species |
+| FISH-108 | Lodge hub, NPCs, friend challenges/leaderboard (Wyatt) | Large | NEW — depends on FISH-037 sharing; no public leaderboard without Austin go |
+| FISH-109 | Build timeline/devlog + shareable catch card | Small | NEW — evolution view (prototype to now); catch card with no face, no spot burn (general region only) |
+| FISH-110 | Sound/ambience, haptics, controls + accessibility | Medium | NEW — iOS/desktop controls, mute, reduced motion, readable text |
+| FISH-111 | Game save/cloud sync hardening + migration | Medium | NEW — account save, offline queue, no silent loss, versioned migrations with tests |
+| FISH-112 | Seasons/events: Pyramid Feb, salmon runs, hatch seasons | Medium | NEW — timed waters/species, event challenges, no FOMO purchases |
 
 ## Issues
 

@@ -494,3 +494,13 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - SW v31 internal, cache-busters ?v=31.
 
 - Dec 19, 2026 (V1.093): Stillwater Pyramid scene now uses Austin-approved art as the full background (720x1280 WebP embedded as data URI in assets/stillwater-pyramid-art.js, ~102KB, because snapshot push is UTF-8 only); baked rod/reel/ladder/cutty stay aligned, canvas adds line/fly/splash overlays only. Portrait stage centered on desktop, full-bleed iOS.
+
+## QA gate (Dec 19, 2026, Austin)
+- No push without live render + click check iOS/desktop
+- Regression test every bug
+- Smaller verified batches for UI, mega only game
+- Verify before saying done, not after Austin finds it
+- Accuracy first-go has been low; recurring breaks unacceptable
+
+## V1.099 perf hang fix (Dec 19, 2026)
+- Root cause: proposeLinks O(journal x pins) regex norm per pair, synchronous in every home/journal render — seconds main-thread block, page never settled. Memoized norm/haystack (3639ms -> 358ms synthetic owner scale), entry-card scan idle-deferred + fingerprint cache, diag no-op write guard, fish-art observer scoped to #main ignoring own inserts, icons observer ignores own slots, game tick pauses when hidden. Regression: scripts/test-perf-v1099.mjs. FISH-094-112 preserved.

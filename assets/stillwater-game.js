@@ -832,7 +832,7 @@ $('howBtn').onclick=()=>{openPanel('how')};
 
 /* ----- main loop ----- */
 let last=performance.now();
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+function tick(now){if(document.hidden){last=now;requestAnimationFrame(tick);return}const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
  pollPad();
  if(state!=='menu'&&!panel)step(dt,t);
  else if(tankSim)stepTank(dt,t);

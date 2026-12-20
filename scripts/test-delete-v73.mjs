@@ -39,3 +39,8 @@ for(const options of [{fail:'delete'},{emptyDelete:true}])test('catalog failure 
 test('unrelated references and legacy string records remain deletable',async()=>{const x=setup({local:{flies:['Legacy fly',{photo_file_ids:['other']}],locations:['Legacy lake'],field_settings:{section_photos:{journal:null}}}});assert.equal(await x.run(),true)});
 for(const patch of [{path:'bob/research/photo.jpg'},{path:'alice/../bob/photo.jpg'},{path:'alice//photo.jpg'},{bucket_id:'another-bucket'}])test('untrusted storage target is refused '+JSON.stringify(patch),async()=>{const x=setup();Object.assign(x.file,patch);await x.run();assert.ok(!x.calls.includes('storage'));assert.match(x.alerts[0],/storage ownership/)});
 test('catalog path changed since the library was loaded is refused',async()=>{const x=setup({hook:(stage,c)=>{if(stage==='catalog')c.fileRows[0].notes='unrelated UI mutation'},catalog:{id:'photo',user_id:'alice',path:'alice/research/different.jpg',bucket_id:'fishos-private'}});await x.run();assert.ok(!x.calls.includes('storage'));assert.match(x.alerts[0],/File changed/)});
+
+for(const location of ['local','cloud'])test('media library '+location+' attachment blocks file deletion',async()=>{
+ const x=setup({[location]:{field_settings:{media_links:{photo:{species:'Trout'}}}}});
+ await x.run();assert.ok(!x.calls.includes('storage'));assert.match(x.alerts[0],/CLEAR LINKS/);
+});

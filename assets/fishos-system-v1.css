@@ -68,3 +68,37 @@ body #side [data-fos-group] .ico{flex:none;margin:0}
   body #main :is(button,a,input,select,textarea){scroll-margin-block:76px 150px}
   body #main :is(button.btn,a.btn){min-height:var(--fos-touch);overflow-wrap:anywhere;white-space:normal}
 }
+
+#fish-media [hidden]{display:none!important}
+#fish-media :is(input,select,button),#fishos-country-sources :is(button,select),#catch-evidence button{
+  box-sizing:border-box;min-width:0;max-width:100%;min-height:var(--fos-touch);white-space:normal;overflow-wrap:anywhere
+}
+#fish-media :is(label,section,.toolbar),#fishos-country-sources,#catch-evidence{min-width:0;overflow-wrap:anywhere}
+#fish-media label{display:grid;gap:6px;flex:1 1 180px}
+#fish-media summary{padding:14px 0;cursor:pointer;color:var(--fos-lime-bright)}
+#fish-media :is(select,input){width:100%;font-size:16px}
+#fish-media [data-m="viewer"] .form{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#fishos-country-sources{margin-block:16px}
+/* Keep the viewer, its close control and save feedback clear of the fixed bars. */
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin){
+  z-index:2147483647!important;inset:0!important;
+  padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;
+  box-sizing:border-box;background:rgba(4,10,7,.82)!important
+}
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalbox{
+  display:flex;flex-direction:column;max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  width:min(760px,100%)!important;overflow:hidden!important;background:var(--fos-panel)!important
+}
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalhead{
+  flex:none;align-items:center;background:var(--fos-surface)!important;color:var(--fos-lime-soft)!important;
+  border-bottom:1px solid var(--fos-line)
+}
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalhead :is(span,button){color:var(--fos-text)!important}
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalbody{min-height:0;overflow:auto;overscroll-behavior:contain}
+body #fish-media [data-m="grid"] button.card{
+  background:var(--fos-surface-2)!important;color:var(--fos-text)!important;border:1px solid var(--fos-line);
+  padding:12px;border-radius:var(--fos-radius);display:grid;gap:10px
+}
+body #fish-media [data-m="grid"] button.card:hover{border-color:var(--fos-lime-bright)}
+body #fish-media [data-m="grid"] strong{color:var(--fos-text)!important}
+body #fish-media [data-m="message"]:not(:empty){padding:10px;background:var(--fos-surface-2);color:var(--fos-lime-soft)}

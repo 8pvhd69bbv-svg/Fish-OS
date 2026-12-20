@@ -5,7 +5,7 @@
 (function(global){'use strict';
   var TOKENS={bg:'#070e0d',surface:'#101a12',lime:'#79c900',limeBright:'#c6f542',gold:'#e8b64c',text:'#eef5e4',muted:'#b7c9a4',danger:'#e5484d',touch:44,icon:22};
   function icons(){return global.FishIconsA||null;}
-  var api={version:'V1.111',tokens:TOKENS,
+  var api={version:'V1.112',tokens:TOKENS,
     icon:function(name){var i=icons();return i?i.svg(name):'';},
     iconForRoute:function(r){var i=icons();return i?i.iconForRoute(r):null;},
     paintIcons:function(){var i=icons();if(i&&i.paint)i.paint();},
@@ -17,7 +17,7 @@
     ['Plan a trip',['Trips','Calendar','Destinations','Packing','Pre-trip Check']],
     ['Flies & skills',['Fly Tying','Fly Pattern Index','Fly Recipes','Knots','Casting']],
     ['Equipment',['Gear','Gear Health','Inventory']],
-    ['Library',['Resources','Research','Wyatt the Wizard','Stillwater Game']],
+    ['Library',['Media Library','Resources','Research','Wyatt the Wizard','Stillwater Game']],
     ['System',['Upload','Link Review','Owner Tools','Account']]
   ];
   // Reuse the actual controls, including account-specific and dynamic actions.
@@ -25,6 +25,14 @@
   api.organizeNav=function(){
     const side=document.getElementById('side');
     if(!side || !side.querySelectorAll)return;
+    if(global.FishMedia && !side.querySelector('#media-library-nav')){
+      const media=document.createElement('button');
+      media.type='button';media.id='media-library-nav';media.className='nav';
+      media.setAttribute('aria-haspopup','dialog');
+      media.innerHTML='<span>Media Library</span>';
+      media.onclick=()=>global.FishMedia.open();
+      side.append(media);
+    }
     const buttons=Array.from(side.querySelectorAll('button.nav'));
     if(!buttons.length || buttons.every(b=>b.closest('[data-fos-group]')))return;
     const byLabel=b=>(b.querySelector('span:not(.ico)')||b).textContent.trim();

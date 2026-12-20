@@ -587,3 +587,7 @@ Verified with synthetic records, isolated Node tests, script and dependency chec
 ## V1.111 · December 20, 2026
 Organized the sidebar by task. Kept all routes and bottom shortcuts. New trip, pattern, casting, game and recap icons. Drawer clears mobile controls, keyboard focus is visible, and Tracking reuses its Review gear action. Tested all 28 destinations. Account initially intercepted at mobile width and passed after the fix.
 Verified with synthetic records, isolated Node tests, script and dependency checks, desktop Chromium and iPhone-sized Chromium emulation. Physical iOS, real accounts and private cloud writes untested. Owner acceptance pending.
+
+## V1.112 · December 20, 2026
+Tracking and Journal now show catch evidence with measured and estimated lengths, conservative journal counts and connected entries. Species Tracker opens catch details. Library → Media Library supports private photo and video browsing, uploads and links to trips, catches and species. Linked files are protected at deletion. Resources supports editable categories and Destination pages support owner reviews. Account reset clears the active dialog. Confirmed synthetic export, reset and restore. No production data edits, source verification, duplicate cleanup or schema migrations. Full video downloads depend on browser codec support.
+Verified with synthetic records, isolated Node tests, script and dependency checks, desktop Chromium and iPhone-sized Chromium emulation. Physical iOS, real accounts and private cloud writes untested. Owner acceptance pending.

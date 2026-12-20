@@ -452,7 +452,7 @@
       'Catch, pins, flies, gear, trips, journal and locations cross-link only when you confirm.</p>';
     main.appendChild(card);
     /* Perf (V1.101): proposal scan is O(journal x pins); never run it
-       synchronously in render. Idle-defer + fingerprint cache. */
+       synchronously in render. Skip queued scans for detached cards. */
     // Counts alone cannot identify an account or a same-length edit.
     var target = card.querySelector('#fl-entry-counts');
     var fill = function () {

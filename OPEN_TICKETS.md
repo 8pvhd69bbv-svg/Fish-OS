@@ -232,3 +232,6 @@ FISH-038 install assets, FISH-013 scoped station restoration, FISH-091 cross-pag
 
 ### V1.111 review pending
 FISH-033 and FISH-056 navigation and icon review. No dashboard metric changes.
+
+### V1.112 review pending
+FISH-011/063 evidence and links, FISH-034/035 media, FISH-009/021/024 categories and personal source review ready for owner review. Research remains unverified until reviewed. FISH-037 social features and game work deferred.

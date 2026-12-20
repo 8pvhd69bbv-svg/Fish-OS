@@ -10,8 +10,32 @@ test('quest reward is once-only and exploration gates on catches',()=>{const {g}
 test('dinner awards stars, then sleep advances the day',()=>{const {g,nodes}=harness();g.lodge();g.startService();const first=g.customers[0];g.serve(first.id);assert.equal(g.save.coins,0);for(let i=0;i<5;i++){const c=g.customers[0];g.cook(c.id,-1);g.serviceTick(4);g.serve(c.id);}assert.equal(g.phase,'summary');assert.equal(g.save.day,1);assert.equal(g.save.stars,3);nodes.get('next-day').onclick();assert.equal(g.save.day,2);assert.ok(g.save.coins>40);assert.equal(g.save.minutes,0);assert.equal(g.save.energy,100);});
 test('service pauses and resumes without losing customers',()=>{const {g}=harness();g.lodge();g.startService();g.togglePause();assert.equal(g.paused,true);assert.equal(g.modal,'pause');g.togglePause();assert.equal(g.paused,false);assert.equal(g.modal,'service');assert.equal(g.customers.length,2);});
 test('game save survives reload independently of account records',()=>{const {g,memory}=harness();g.save.coins=123;g.save.caught=4;g.save.creel.push({kind:2,size:43,quality:1});g.persist();const {g:next}=harness(JSON.parse(memory.get('fishos-stillwater-adventure-v2')));assert.equal(next.save.coins,123);assert.equal(next.save.creel[0].size,43);assert.equal(memory.size,1);assert.doesNotMatch(source,/supabase|parent\.|fetch\(/);});
-test('Stillwater replaces the legacy game in the existing route',()=>{const app=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.match(app,/iframe id="stillwater-game"[^>]+src="assets\/stillwater-game.html"/);assert.match(app,/function pond\(\)\{\s*if\(document.getElementById\('stillwater-game'\)\)return/);});
+test('Stillwater replaces the legacy game in the existing route',()=>{const app=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.match(app,/iframe id="stillwater-game"[^>]+src="assets\/stillwater-game.html(?:\?v=\d+)?"/);assert.match(app,/function pond\(\)\{\s*if\(document.getElementById\('stillwater-game'\)\)return/);});
 test('ten-minute day produces an optional event and ends at the lodge',()=>{const {g,nodes}=harness();g.save.minutes=179;g.step(1.1);assert.equal(g.modal,'event');nodes.get('event-accept').onclick();assert.ok(g.save.hatchUntil>g.save.minutes);g.save.minutes=599.9;g.step(.2);assert.equal(g.phase,'lodge');assert.equal(g.save.minutes,600);});
 test('night summary reload preserves stars and requires sleep before a new day',()=>{const {g,memory}=harness();g.lodge();g.startService();for(let i=0;i<5;i++){const c=g.customers[0];g.cook(c.id,-1);g.serviceTick(4);g.serve(c.id);}g.persist();const {g:next,nodes}=harness(JSON.parse(memory.get('fishos-stillwater-adventure-v2')));assert.equal(next.phase,'summary');assert.equal(next.save.stars,3);assert.equal(next.save.day,1);nodes.get('next-day').onclick();assert.equal(next.save.day,2);assert.equal(next.save.stars,3);});
 test('menu recipes and fly patterns respect upgrades',()=>{const {g}=harness();g.save.creel=[{kind:2,size:40,quality:1}];g.lodge();g.startService();g.cook(g.customers[0].id,2);assert.equal(g.save.creel.length,1);assert.equal(g.customers[0].stage,'order');g.save.menu=3;g.cook(g.customers[0].id,2);assert.equal(g.save.creel.length,0);assert.equal(g.customers[0].stage,'cooking');});
 test('keyboard aims, casts from the focused action, and leaves other buttons native',()=>{const {g}=harness();const key=(code,target={tagName:'CANVAS'})=>({code,target,preventDefault(){},repeat:false});const x=g.aim.x;g.handleKeyDown(key('ArrowRight'));assert.ok(g.aim.x>x);g.handleKeyDown(key('Space',{tagName:'BUTTON',id:'help'}));assert.equal(g.phase,'ready');g.handleKeyDown(key('Space',{tagName:'BUTTON',id:'action'}));assert.equal(g.phase,'charge');g.set('power',.74);g.handleKeyUp(key('Space'));assert.equal(g.phase,'cast')});
+test('iOS touch stopgap: no selection/callout on UI+game, fields selectable, 44px targets, safe areas',()=>{
+  const appFeel=readFileSync(new URL('../assets/fishos-app-feel-v1.css',import.meta.url),'utf8');
+  const gameCss=readFileSync(new URL('../assets/stillwater-game.css',import.meta.url),'utf8');
+  const gameHtml=readFileSync(new URL('../assets/stillwater-game.html',import.meta.url),'utf8');
+  for(const css of [appFeel,gameCss]){
+    assert.match(css,/-webkit-user-select:none/);
+    assert.match(css,/(?<!-webkit-)user-select:none/);
+    assert.match(css,/-webkit-touch-callout:none/);
+    // inputs/textarea stay selectable for typing/paste
+    assert.match(css,/input,textarea,\[contenteditable="true"\]\{[^}]*-webkit-user-select:text;[^}]*user-select:text;/);
+    assert.match(css,/touch-action:manipulation/);
+    assert.match(css,/min-height:44px/);
+    for(const side of ['top','right','bottom','left'])assert.match(css,new RegExp('env\\(safe-area-inset-'+side));
+  }
+  // game hold/drag surfaces take no browser gesture
+  assert.match(appFeel,/#stillwater-game,canvas\{touch-action:none\}/);
+  assert.match(gameCss,/\.scene,\.scene canvas,\.action,\.river-tools button\{touch-action:none\}/);
+  assert.match(gameCss,/#pause\{width:44px;height:44px/);
+  assert.match(gameHtml,/viewport-fit=cover/);
+  // JS belt-and-braces against iOS long-press selection/callout
+  assert.match(source,/addEventListener\('contextmenu'[^\n]*preventDefault/);
+  assert.match(source,/addEventListener\('selectstart'[^\n]*preventDefault/);
+  assert.match(source,/canvas\.addEventListener\('pointerdown',e=>\{e\.preventDefault\(\)/);
+});

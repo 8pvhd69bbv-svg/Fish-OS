@@ -1,16 +1,17 @@
-// FISH-014 session 1 regression: signed-out notice wrapper consolidated
+// FISH-014 sessions 1-3 regression: legacy wrappers consolidated
 // onto shared dispatcher; zero visible change.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.087.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.088.html', import.meta.url), 'utf8');
 
-test('legacy inline render wrapper count drops 25 -> 23 (sessions 1+2)', () => {
-  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 23);
+test('legacy inline render wrapper count drops 25 -> 22 (sessions 1+2+3)', () => {
+  assert.equal((html.match(/window\.render\s*=\s*function/g) || []).length, 22);
   assert.match(html, /FISH-014 session 1/);
   assert.match(html, /FISH-014 session 2/);
+  assert.match(html, /FISH-014 session 3/);
   assert.equal(html, versioned);
 });
 
@@ -47,4 +48,63 @@ test('notice hook registers on shared dispatcher, same conditions/text', () => {
   c.state.page = 'fishing-game';
   hook.after(); // game page excluded, as before
   assert.equal(children.length, 0);
+});
+
+test('session 3: V33 mapLinks hook keeps setTimeout(0) append ordering', () => {
+  const start = html.indexOf('<script id="fishos-v33-focused-map-import">');
+  assert.ok(start >= 0);
+  const block = html.slice(html.indexOf('>', start) + 1, html.indexOf('</script>', start));
+  let hook = null;
+  const timers = [];
+  const children = [];
+  const main = {
+    appendChild: (el) => children.push(el),
+    querySelector: (sel) => children.find(x => '#' + x.id === sel) || null
+  };
+  const c = vm.createContext({
+    console,
+    state: { page: 'trip-test' },
+    DATA: { locations: [{ name: 'Test Lake', lat: 1.5, lon: -2.5 }] },
+    setTimeout: (fn, ms) => { timers.push({ fn, ms }); },
+    document: {
+      readyState: 'complete',
+      getElementById: (id) => id === 'main' ? main : null,
+      createElement: () => ({ style: {} }),
+      addEventListener: () => {}
+    }
+  });
+  c.window = c; c.globalThis = c;
+  c.fishosRender725 = { register: (h) => { hook = h; } };
+  vm.runInContext(block, c);
+  assert.ok(hook && typeof hook.after === 'function');
+  // Initial 100ms startup call retained, as before.
+  assert.deepEqual(timers.map(t => t.ms), [100]);
+  timers.length = 0;
+  hook.after();
+  // Deferred, not synchronous: outer wrappers (e.g. workspace-v66 trip
+  // research box) still append first, links card lands after them.
+  assert.equal(children.length, 0);
+  assert.deepEqual(timers.map(t => t.ms), [0]);
+  children.push({ id: 'trip-research-box' });
+  timers[0].fn();
+  assert.deepEqual(children.map(x => x.id), ['trip-research-box', 'fishos33-links']);
+  assert.match(children[1].innerHTML, /MAPS & FIELD DATA/);
+  assert.match(children[1].innerHTML, /GOOGLE MAPS/);
+  assert.match(children[1].innerHTML, /query=fishing%20locations/);
+  timers.length = 0;
+  hook.after(); timers[0].fn(); // idempotent: no duplicate card
+  assert.equal(children.filter(x => x.id === 'fishos33-links').length, 1);
+  // Location detail uses saved coords, as before.
+  children.length = 0; timers.length = 0;
+  c.state.page = 'location-testlake';
+  hook.after(); timers[0].fn();
+  assert.equal(children.length, 1);
+  assert.match(children[0].innerHTML, /query=1\.5%2C-2\.5/);
+  // Other pages untouched; addImport stays dead on account.
+  for (const page of ['home', 'account']) {
+    children.length = 0; timers.length = 0;
+    c.state.page = page;
+    hook.after(); timers[0].fn();
+    assert.equal(children.length, 0, page);
+  }
 });

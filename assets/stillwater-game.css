@@ -16,3 +16,69 @@ body,button{font-family:'Trebuchet MS','Segoe UI',sans-serif}
 .river-tools{flex-wrap:nowrap}.river-tools .key-guide{white-space:nowrap}.game{grid-template-rows:36px 34px minmax(120px,1fr) 25px 80px 70px 34px}
 @media(max-width:760px){.game{grid-template-rows:32px 52px minmax(110px,1fr) 26px 98px 86px 54px}.river-tools{flex-wrap:wrap}.key-guide{flex-basis:100%;text-align:center;font-size:8px}.river-tools button{min-width:0;flex:1;padding:5px 3px}.expedition button{font-size:8px}.fly span{overflow-wrap:anywhere}}
 @media(max-width:760px){.game{grid-template-rows:30px 48px minmax(80px,1fr) 22px 90px 72px 48px}.location p{max-width:140px}.console .status h2{font-size:14px}.console .status p{font-size:8px}.tackle .fly{padding:3px 5px}.river-tools .key-guide{font-size:7px}}
+
+/* iOS touch stopgap (Dec 19, 2026): no text highlighting / callout bubble
+   anywhere in the game — long-press holds (cast/reel/wade) were selecting
+   labels instead of playing. Fields (none today) stay selectable. */
+html,body,.game,.game *{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.game img{-webkit-user-drag:none}
+input,textarea,[contenteditable="true"]{
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+html,body{overscroll-behavior:none}
+/* Click-only controls: manipulation (no double-tap zoom).
+   Hold/drag surfaces: none, so the browser never steals the gesture. */
+.game button{touch-action:manipulation}
+.scene,.scene canvas,.action,.river-tools button{touch-action:none}
+/* Modal panels still scroll by touch, without chaining to the shell. */
+.overlay{touch-action:pan-y;overscroll-behavior:contain}
+/* Safe-area insets: shell padding + overlay clear notch/home indicator. */
+.game{
+  padding:calc(8px + env(safe-area-inset-top,0px))
+          calc(10px + env(safe-area-inset-right,0px))
+          calc(8px + env(safe-area-inset-bottom,0px))
+          calc(10px + env(safe-area-inset-left,0px));
+}
+.overlay{
+  inset:calc(55px + env(safe-area-inset-top,0px))
+        calc(10px + env(safe-area-inset-right,0px))
+        calc(10px + env(safe-area-inset-bottom,0px))
+        calc(10px + env(safe-area-inset-left,0px));
+}
+/* 44px touch targets. Grid rows grow to fit them; the scene (1fr) gives
+   up the space. Expedition/river-tool strips scroll sideways in one row
+   on narrow screens instead of wrapping into the scene. */
+.game{grid-template-rows:44px 44px minmax(110px,1fr) 25px 84px 78px 44px}
+.game button{min-height:44px}
+#pause{width:44px;height:44px;flex:none}
+.action{min-height:48px}
+.expedition{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.expedition::-webkit-scrollbar{display:none}
+.expedition>div{flex-wrap:nowrap;flex:none}
+.expedition button{white-space:nowrap}
+.river-tools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.river-tools::-webkit-scrollbar{display:none}
+.river-tools button{flex:1 0 auto;min-width:44px;white-space:nowrap}
+.tackle .fly{min-height:44px}
+.creel button{min-height:44px;padding:6px 4px}
+.card button,.shop-grid button,.customer button{min-height:44px}
+@media(max-width:760px){
+  .game{grid-template-rows:44px 44px minmax(80px,1fr) 22px 98px 92px 44px}
+  .game{
+    padding:calc(6px + env(safe-area-inset-top,0px))
+            calc(8px + env(safe-area-inset-right,0px))
+            calc(6px + env(safe-area-inset-bottom,0px))
+            calc(8px + env(safe-area-inset-left,0px));
+  }
+  #pause{width:44px;height:44px}
+  .action{min-height:48px}
+  .expedition button,.river-tools button{padding:6px 9px}
+  .key-guide{display:none}
+}

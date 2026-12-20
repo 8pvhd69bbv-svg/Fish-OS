@@ -360,6 +360,7 @@
     html += '<input type="search" id="pins-search" placeholder="Search pins by name or note…" ' +
       'aria-label="Search pins"><div id="pins-results"></div>' +
       '<div id="pins-detail"></div>' +
+      '<p class="muted small" id="pins-save-status" role="status"></p>' +
       '<div id="pins-import"></div></section>';
     return html;
   }
@@ -552,12 +553,26 @@
         if (typeof global.persistData === 'function') global.persistData();
         pendingImport = null;
         if (typeof global.render === 'function') global.render();
-        setTimeout(function () {
-          var el = document.getElementById('pins-import-status');
-          if (el) el.textContent = 'Saved ' + pinResult.added + ' pins' +
-            (trackResult.added ? ' and ' + trackResult.added + ' tracks' : '') +
-            ' to your account.';
-        }, 60);
+        // Cloud is authoritative on next load: await the actual sync
+        // instead of claiming success while the debounced save is
+        // still pending (or silently blocked pre-hydration), which
+        // could reload back to 0 pins.
+        var done = function (cloudOk) {
+          // Status lives in the panel, not the import box: render()
+          // above closes the import box, which used to swallow the
+          // success message entirely.
+          var el = document.getElementById('pins-save-status');
+          if (el) el.textContent = cloudOk
+            ? 'Saved ' + pinResult.added + ' pins' +
+              (trackResult.added ? ' and ' + trackResult.added + ' tracks' : '') +
+              ' to your account.'
+            : 'Pins are on this device but cloud save did not confirm — ' +
+              'stay signed in, keep the app open a few seconds, then ' +
+              'check Account for a save error before closing.';
+        };
+        if (typeof global.syncCloud === 'function') {
+          global.syncCloud().then(done, function () { done(false); });
+        } else done(false);
       };
     }
     fileInput.onchange = function () {

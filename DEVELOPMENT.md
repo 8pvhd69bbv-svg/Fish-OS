@@ -1,3 +1,23 @@
+# Fish OS — FISH-014 renderer consolidation session 3 (local, unpushed)
+
+December 19, 2026 (Pacific). ONE more legacy wrapper consolidated,
+23 -> 22: the V33 mapLinks/addImport setTimeout wrapper now registers
+{after} on the shared fishosRender725 dispatcher (deferred registration;
+partial-v1-0725 loads later in the page). The after-hook keeps the same
+setTimeout(0) deferral and the initial 100ms startup call, so the
+#fishos33-links card still appends after the synchronous render stack
+(incl. workspace-v66 trip research box) with the same pages, links,
+coords query, and idempotence; addImport remains dead code. Zero visible
+change. Remaining 22 stay incremental: next candidate V46 addStats once
+its ordering vs the V46/V47 dashboard-stats decorators is
+regression-covered; route-owning wrappers remain higher risk.
+Local only: no version bump, no push (parent batches with the V1.088
+pins fix); index.html and Fish_OS_V1.087.html edited identically to
+keep entry parity until the batch creates the next versioned file.
+Verification: scripts/test-renderer-v14.mjs 3 pass (incl. session-3
+append-ordering regression), check 89 scripts 0 issues, audit
+legacyInlineRenderWrappers 22, failures [].
+
 # Fish OS — V1.08 release (Dec 18, 2026)
 
 **NEW VERSION RULE (Austin, Dec 18, 2026): every live push bumps the
@@ -418,3 +438,14 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
   V1.086[34]). SW v29 internal, cache-busters ?v=29.
 - Prepared locally only; NOT pushed — awaiting Austin approval tap.
   Tickets not closed.
+
+## V1.088 (Dec 19, 2026) — pins cloud-save fix + legacy session 3 + iOS touch
+- FISH-093: pin SAVE awaits cloud confirmation; status line visible
+  (cloud-confirmed vs device-only warning), not swallowed by render.
+- FISH-014 session 3: V33 mapLinks wrapper -> shared dispatcher
+  after-hook; 23 -> 22 wrappers, zero visible change.
+- iOS: user-select/touch-callout off UI+game (fields selectable),
+  touch-action manipulation/none, safe-area insets, 44px targets.
+  Stillwater mobile text-highlight stopgap; ground-up rebuild
+  pending Austin answers + art/UI approval (not rebuilt).
+- SW v30 internal, cache-busters ?v=30. 285 tests.

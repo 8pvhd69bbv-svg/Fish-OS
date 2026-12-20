@@ -38,7 +38,7 @@ Largest to smallest within each group. Accepted work remains current for three p
 
 | Ticket | Feature | Size | Status |
 |---|---|---|---|
-| FISH-014 | Safely consolidate legacy renderers | Large | PARTIAL — current renderer isolated; new page hooks share one dispatcher; legacy inline chain remains (23 wrappers after Dec 18, 2026 sessions 1-2: signed-out notice + backup/export card wrappers consolidated onto shared dispatcher, zero visible change, SW v20; awaiting owner review) |
+| FISH-014 | Safely consolidate legacy renderers | Large | PARTIAL — current renderer isolated; new page hooks share one dispatcher; legacy inline chain remains (22 wrappers after Dec 18-19, 2026 sessions 1-3: signed-out notice + backup/export card + V33 mapLinks wrappers consolidated onto shared dispatcher, zero visible change; session 3 local/unpushed awaiting batch, awaiting owner review) |
 | FISH-015 | Automatic current master and future updates | Large | Implemented; master/revision triggers and live snapshot/manifest parity rechecked October 25; awaiting acceptance |
 | FISH-017 | Historical record reconciliation | Large | Available historical sources reconciled; ambiguous source records retained; awaiting acceptance |
 | FISH-005 | Hosting portability | Medium | Public-only hosting bundle and migration runbook implemented; alternate-host sign-in verification pending |

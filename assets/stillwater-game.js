@@ -55,7 +55,7 @@ $('action').addEventListener('pointerdown',e=>{e.preventDefault();$('action').se
 function bindMove(id,dir){$(id).addEventListener('pointerdown',e=>{e.preventDefault();$(id).setPointerCapture(e.pointerId);move=dir;});$(id).addEventListener('pointerup',()=>move=0);$(id).addEventListener('pointercancel',()=>move=0);}bindMove('left',-1);bindMove('right',1);
 function mend(){if(phase==='drift'&&!modal&&mendCooldown<=0){drag=Math.max(0,drag-.7);mendCooldown=1.8;tone(320);toast('Line mended. Let it drift.');}}
 $('mend').onclick=mend;if($('dragbtn'))$('dragbtn').onclick=()=>{dragLevel=(dragLevel+1)%3;update();};$('depth').onclick=()=>{if(['ready','drift'].includes(phase)&&!modal){depth=(depth+1)%3;update();}};$('retrieve').onclick=()=>{if(['cast','drift'].includes(phase)&&!modal)ready('Pick another seam.');};document.querySelectorAll('.fly').forEach(b=>b.onclick=()=>choose(Number(b.dataset.fly)));
-canvas.addEventListener('pointerdown',e=>{if(phase!=='ready'||modal)return;const r=canvas.getBoundingClientRect();aim.x=Math.max(230,Math.min(910,(e.clientX-r.left)*960/r.width));aim.y=Math.max(355,Math.min(490,(e.clientY-r.top)*540/r.height));depth=Math.max(0,Math.min(2,Math.round((aim.y-355)/53)));canvas.focus();update();});
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(phase!=='ready'||modal)return;const r=canvas.getBoundingClientRect();aim.x=Math.max(230,Math.min(910,(e.clientX-r.left)*960/r.width));aim.y=Math.max(355,Math.min(490,(e.clientY-r.top)*540/r.height));depth=Math.max(0,Math.min(2,Math.round((aim.y-355)/53)));canvas.focus();update();});
 function handleKeyDown(e){
 const nativeButton=e.target?.tagName==='BUTTON'&&e.target.id!=='action';
 if(e.code==='Tab'&&modal){const buttons=[...$('overlay').querySelectorAll('button:not(:disabled)')];if(buttons.length){const at=buttons.indexOf(document.activeElement);if(at<0||(e.shiftKey&&at===0)||(!e.shiftKey&&at===buttons.length-1)){e.preventDefault();buttons[e.shiftKey?buttons.length-1:0].focus();}}return;}
@@ -71,6 +71,10 @@ if(e.code==='BracketLeft')dragLevel=Math.max(0,dragLevel-1);if(e.code==='Bracket
 if(['ready','drift'].includes(phase)){if(['KeyQ','KeyE','ArrowUp','ArrowDown'].includes(e.code)){depth=(depth+(['KeyQ','ArrowUp'].includes(e.code)?2:1))%3;update();}if(['ArrowLeft','ArrowRight'].includes(e.code))aim.x=Math.max(230,Math.min(910,aim.x+(e.code==='ArrowLeft'?-20:20)));}}
 function handleKeyUp(e){keys.delete(e.code);if(e.code==='Space'&&held)up();}
 document.addEventListener('keydown',handleKeyDown);document.addEventListener('keyup',handleKeyUp);
+/* iOS stopgap: long-press must never select text or raise the callout /
+   context menu mid-hold. Form fields keep native selection. */
+document.addEventListener('contextmenu',e=>{if(!e.target.closest?.('input,textarea,[contenteditable="true"]'))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!e.target.closest?.('input,textarea,[contenteditable="true"]'))e.preventDefault();});
 function suspend(){held=false;keys.clear();move=0;if(!paused&&(!modal||modal==='service'))togglePause();}window.addEventListener('blur',suspend);document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('pagehide',()=>{persist();cancelAnimationFrame(raf);});
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
 function poly(points,c){ctx.fillStyle=c;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}

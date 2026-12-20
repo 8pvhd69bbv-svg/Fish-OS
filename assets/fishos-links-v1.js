@@ -431,6 +431,7 @@
       item.id = 'fl-nav';
       item.className = 'nav' + (global.state.page === 'link-review' ? ' active' : '');
       item.type = 'button';
+      item.dataset.route = 'link-review';
       item.innerHTML = '<span>Link Review</span>';
       item.onclick = function () { global.go('link-review'); };
       side.appendChild(item);

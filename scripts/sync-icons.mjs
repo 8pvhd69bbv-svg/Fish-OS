@@ -4,7 +4,7 @@ import {writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {ICONS}=require('../assets/fishos-icons-a-v1.js');
-const names=['compass','fish','pin','wizard','weather','log','rod','fly','calendar','backpack','map','trophy','camera'];
+const names=['compass','fish','pin','wizard','weather','log','rod','fly','calendar','backpack','map','trophy','camera','recipe','link','search','library','book','globe','user','gear','box','knot','pulse','upload','check','weather'];
 for(const n of names){
   const body=ICONS[n].replaceAll('currentColor','#c6f542');
   writeFileSync(new URL('../icons/'+n+'.svg',import.meta.url),

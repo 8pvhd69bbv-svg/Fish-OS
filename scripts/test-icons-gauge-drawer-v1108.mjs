@@ -5,7 +5,7 @@ const intel=require('../assets/fishos-intel-v1.js');
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
 /* Real live markup fixture (index.html window.side/window.mobile builders,
-   signed-in nav Austin screenshotted V1.108): route onclick + .ico + span. */
+   signed-in nav Austin screenshotted V1.109): route onclick + .ico + span. */
 const LIVE_SIDEBAR=[['home','Dashboard'],['trips','Trips'],['journal','Journal'],
  ['locations','Locations'],['calendar','Calendar'],['maps','Maps'],
  ['tracking','Tracking'],['fish-tracker','Fish Tracker'],['fly-tying','Fly Tying'],
@@ -64,7 +64,7 @@ test('no white cards / horizontal overflow iOS',()=>{
  assert.match(css,/body #main input,body #main select,body #main textarea/);
  assert.match(css,/font-size:16px/); /* stops iOS focus zoom */
 });
-test('V1.108 parity',()=>{
- assert.ok(read('index.html').includes('V1.108'));
- assert.equal(read('index.html'),read('Fish_OS_V1.108.html'));
+test('V1.109 parity',()=>{
+ assert.ok(read('index.html').includes('V1.109'));
+ assert.equal(read('index.html'),read('Fish_OS_V1.109.html'));
 });

@@ -39,3 +39,17 @@ body #main input,body #main select,body #main textarea{
   width:100%;box-sizing:border-box;font-size:16px}
 body #main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
 body #main img,body #main canvas,body #main table{max-width:100%}
+/* Ask Wyatt inset (V1.109 QA: clipped at right edge on iPhone).
+   Final contract owns it: safe-area right inset + never wider
+   than viewport, panel likewise. */
+body #fishAIBar{right:max(12px,env(safe-area-inset-right,0px))!important;max-width:calc(100vw - 24px);box-sizing:border-box}
+body #fishAIBar button{max-width:100%;box-sizing:border-box}
+body #fishAIPanel{right:max(8px,env(safe-area-inset-right,0px))!important;max-width:calc(100vw - 16px);box-sizing:border-box}
+@media(min-width:800px){body #fishAIBar{right:max(20px,env(safe-area-inset-right,0px))!important}}
+/* Root cause: artwork-072 button{display:block!important} stacks
+   figure over nowrap label, label overflows/clips at right edge. */
+body #fishAIBar button{display:flex!important;align-items:center;gap:8px;width:auto;overflow:visible;padding:6px 14px 6px 8px!important;border-radius:999px!important}
+body #fishAIBar .wyatt-figure{width:26px;height:40px;object-fit:contain;flex:none}
+body #fishAIBar .wizard-label{white-space:nowrap}
+body #fishAIBar button{color:var(--fos-text)!important;background:#12211a!important;border:1px solid var(--fos-line)!important}
+body #fishAIBar .wizard-label{color:var(--fos-text)}

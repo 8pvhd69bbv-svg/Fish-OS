@@ -35,7 +35,15 @@
     check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>',
     knot: '<path d="M7 5c3 0 7 7 10 7M17 5c-3 0-7 7-10 7"/><path d="M7 12c0 3.5 2.2 6 5 6s5-2.5 5-6"/><circle cx="7" cy="5" r="1.6"/><circle cx="17" cy="5" r="1.6"/>',
     pulse: '<path d="M3 12h4l2.5-6 4 11 2.5-5H21"/>',
-    camera: '<path d="M3.5 7.5h3l2-3h7l2 3h3v12h-17z"/><circle cx="12" cy="13" r="3.8"/>'
+    camera: '<path d="M3.5 7.5h3l2-3h7l2 3h3v12h-17z"/><circle cx="12" cy="13" r="3.8"/>',
+    /* Recipe card: tying recipe sheet with a small fly. */
+    recipe: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 20.5v-3h7v3"/><path d="M15.5 11c-1.8-2-4-2.8-6.2-2.4.5 2.2 1.9 3.8 4 4.7M15.5 11l2.6-.5M13.8 13.6l-2.4 1.8c-.8.8-.7 2 .2 2.6.8.5 1.8.1 2.1-.8"/>',
+    /* Link Review: chain links. */
+    link: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 1 0-5.7-5.7L11.8 6.5"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0L5 13.3a4 4 0 1 0 5.7 5.7l1.5-1.5"/>',
+    /* Research: magnifier (was same book as Resources). */
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/>',
+    /* Resources: library shelf of saved references. */
+    library: '<path d="M4 21h16M5.5 21V5.5h3.5V21M10.5 21V5.5H14V21M15.5 21l1.8-13.8 3.4.9L18.9 21"/>'
   };
 
   /* Sidebar / mobile-bar label -> set A icon (+ legacy custom-icon key). */
@@ -53,7 +61,8 @@
     'Fly Pattern Index': ['fly', 'fly'], 'Fly Patterns': ['fly', 'fly'],
     'Gear': ['rod', 'gear'], 'Gear Health': ['pulse', 'gear'],
     'Inventory': ['box', 'box'],
-    'Research': ['book', 'book'], 'Resources': ['book', 'book'],
+    'Research': ['search', 'book'], 'Resources': ['library', 'book'],
+    'Fly Recipes': ['recipe', 'fly'], 'Link Review': ['link', null],
     'Destinations': ['globe', 'globe'],
     'Knots': ['knot', 'fly'], 'Casting': ['rod', 'trip'],
     'Packing': ['backpack', 'box'],
@@ -72,14 +81,15 @@
 
   /* Route (onclick go('...') / data-route) is the stable key: legacy
      label markup varies and label matching painted compass everywhere
-     live (V1.108). Route first, label fallback. */
+     live (V1.109). Route first, label fallback. */
   var ROUTES = {
     'home': 'compass', 'dashboard': 'compass', 'trip': 'pin', 'trips': 'pin',
     'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
     'species-tracker': 'fish', 'fly-patterns': 'fly', 'fly-tying': 'fly',
     'gear': 'rod', 'account': 'user', 'locations': 'pin', 'maps': 'map',
     'calendar': 'calendar', 'tracking': 'trophy', 'inventory': 'box',
-    'research': 'book', 'destinations': 'globe', 'resources': 'book',
+    'research': 'search', 'destinations': 'globe', 'resources': 'library',
+    'fly-recipes': 'recipe', 'link-review': 'link',
     'knots': 'knot', 'casting': 'rod', 'packing': 'backpack',
     'fishing-game': 'fish', 'fishos-ai': 'wizard', 'upload': 'upload',
     'custom-icons': 'gear', 'gear-health': 'pulse'
@@ -126,7 +136,7 @@
     }
     var byRoute = iconForRoute(route);
     var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
-    if (!hit) { /* V1.108: legacy markup varies; match known label in text */
+    if (!hit) { /* V1.109: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {
@@ -170,7 +180,7 @@
     /* Any in-page slot that opts in with data-icon-a. */
     document.querySelectorAll('[data-icon-a]').forEach(function (slot) {
       var name = slot.getAttribute('data-icon-a');
-      /* ROOT CAUSE V1.108 compass-everywhere: dataset.iconA writes the
+      /* ROOT CAUSE V1.109 compass-everywhere: dataset.iconA writes the
          data-icon-a attribute, so this loop re-matched every painted nav
          slot, read name='a:pin', svg() fell back to compass and overwrote
          the correct icon. Opt-in slots carry a bare icon name only. */

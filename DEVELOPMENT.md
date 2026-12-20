@@ -555,3 +555,27 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - scripts/sync-icons.mjs regenerates icons/*.svg from registry;
   scripts/release.mjs one-command version+SW+cache-bust+archive.
 - V1.107/SW48 via release script; ?v= unified. No features removed.
+
+## V1.108 (Dec 19, 2026) icons root cause + drawer + gauge + overflow
+- Icons compass-everywhere ROOT CAUSE: dataset.iconA writes data-icon-a
+  attribute; generic [data-icon-a] painter re-matched painted nav slots,
+  read name "a:pin", svg() fell back to compass, overwrote correct icons
+  (menu too). Guard: skip a:-prefixed/unknown names. DOM-verified distinct.
+- Drawer scroll: #side overflow + ::after safe-area spacer.
+- USGS migrated to api.waterdata.usgs.gov continuous/latest-continuous,
+  legacy fallback. Wilson verified 4,230 cfs.
+- White cards/overflow: dark cards/inputs, overflow-x hidden, 16px inputs.
+- 385/385 tests, check clean, screenshot QA drawer + home.
+
+## V1.109 (Dec 19, 2026) QA exceptions small fixes
+- Fly Recipes + Link Review sidebar icons were missing: injected nav
+  buttons had no data-route/onclick attr and labels unmapped in
+  registry. Added recipe/link icons, ROUTES+LABELS, data-route on
+  injected buttons.
+- Resources (library shelf) vs Research (magnifier) distinct; was
+  same book icon. sync-icons covers full registry (27).
+- Ask Wyatt clipped right: artwork-072 display:block!important
+  stacked figure over nowrap label. Final contract: flex pill,
+  safe-area right inset, max-width viewport. Screenshot QA
+  mobile+desktop (smallfix-verify-v1109-*).
+- 389/389 tests, check clean. No features removed.

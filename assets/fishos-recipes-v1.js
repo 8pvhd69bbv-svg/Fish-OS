@@ -405,6 +405,7 @@
       item.id = 'fr-nav';
       item.className = 'nav' + (global.state.page === 'fly-recipes' ? ' active' : '');
       item.type = 'button';
+      item.dataset.route = 'fly-recipes';
       item.innerHTML = '<span>Fly Recipes</span>';
       item.onclick = function () { global.go('fly-recipes'); };
       if (anchor && anchor.parentElement) anchor.parentElement.appendChild(item);

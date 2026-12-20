@@ -1,6 +1,6 @@
 # FISH OS — Development Queue
 
-Updated 2026-11-07. This is an **ordered planning queue for ChatGPT development sessions**, not an automatic background worker or a ChatGPT UI Queue control. Tickets and acceptance statuses remain authoritative in [OPEN_TICKETS.md](OPEN_TICKETS.md); project facts and guardrails live in [PROJECT_STATE.md](PROJECT_STATE.md).
+Updated 2026-12-20. This is an **ordered planning queue for ChatGPT development sessions**, not an automatic background worker or a ChatGPT UI Queue control. Tickets and acceptance statuses remain authoritative in [OPEN_TICKETS.md](OPEN_TICKETS.md); project facts and guardrails live in [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Operating rules
 
@@ -11,7 +11,16 @@ Updated 2026-11-07. This is an **ordered planning queue for ChatGPT development 
 5. Update this queue with evidence, and update corresponding ticket and project documentation in the same commit. Never close a ticket without owner acceptance.
 6. User messages can reorder the queue. ChatGPT's native **Steer** applies only to an active compatible run; writing here does not activate it. New conversations normally use **Send**. No automatic cross-chat execution or background progression is implied.
 
-## Backend-first queue
+## Current review priorities
+
+- FISH-037 includes the former FISH-030 live two-account isolation test. Blocked on a second tester.
+- FISH-014 remains incremental legacy renderer consolidation. Review current code and regression evidence before further changes.
+- FISH-005 and FISH-013 require alternate-host or live-account verification.
+- FISH-011/063, FISH-034/035 and FISH-009/021/024 have V1.112 review work. Consult OPEN_TICKETS.md and DEVELOPMENT.md for limits and obtain owner acceptance.
+
+The earlier queue below is historical. Consult the active ticket ledger before selecting work.
+
+## Historical backend-first queue
 
 | Priority | Ticket | Scope / next action | Queue state |
 |---|---|---|---|

@@ -1,5 +1,9 @@
 # Design implementation and verification
 
+## V1.112 review context
+
+Recent releases refined navigation grouping, route-specific icons, mobile drawer clearance, header artwork and the country workspace. V1.112 adds catch evidence, private media and source review surfaces. See DEVELOPMENT.md for release verification and limitations. The V1.068 composition record below is historical and remains useful for its original acceptance contract.
+
 V1.068 implements the approved page compositions. The earlier local V1.067 candidate applied a shared theme but retained too much legacy structure. It was never published and is superseded.
 
 ## Current implementation

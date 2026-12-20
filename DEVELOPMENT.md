@@ -1,3 +1,10 @@
+# Fish OS — V1.104 markup fixes (Dec 19, 2026)
+
+- Country workspace spacing: profile form gaps, research links/buttons no overlap.
+- Wyatt chat solid backgrounds, no transparency.
+- Removed snag label, Configure Worker URL card, and chat Settings button (backend endpoint code kept).
+- Atlas copy + vision from V1.103 retained. SW45.
+
 # Fish OS — V1.103 Atlas copy + site vision (Dec 19, 2026)
 
 - World Destination Atlas description (Austin's words, grammar

@@ -66,3 +66,18 @@ body #main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!importan
   body #fishAIBar{bottom:20px;right:20px}
   body #main{padding-bottom:110px!important}
 }
+
+/* V1.104 markup: solid Wyatt chat, country spacing, no overlap */
+body #fishAIPanel{background:#0d160f!important;backdrop-filter:none!important}
+body #fishAIHistory{background:#0d160f!important}
+body #fishAIPanel header{background:#14231a!important}
+.wyatt-bubble.wyatt{background:#18281c!important}
+.wyatt-bubble.error{background:#3c1a12!important}
+body #fishAIBar button{background:#12211a!important}
+.country-workspace{gap:18px!important;align-items:start}
+.country-profile label{display:block;margin:0 0 14px}
+.country-profile textarea,.country-profile input,.country-profile select{margin-top:6px}
+.country-profile .btn{margin-top:4px}
+.country-research .btn{display:inline-flex;margin:0 8px 10px 0}
+.country-research h3{margin:16px 0 8px}
+.country-research p{margin:0 0 10px;line-height:1.45;overflow-wrap:anywhere}

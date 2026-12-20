@@ -23,7 +23,7 @@
   }
   function speakerLabel(who) {
     var kind = bubbleKind(who);
-    return kind === 'you' ? 'You' : kind === 'error' ? 'Wyatt hit a snag' : 'Wyatt';
+    return kind === 'you' ? 'You' : kind === 'error' ? 'Wyatt' : 'Wyatt';
   }
   var api = { NAME: NAME, CHIPS: CHIPS, bubbleKind: bubbleKind,
     speakerLabel: speakerLabel };

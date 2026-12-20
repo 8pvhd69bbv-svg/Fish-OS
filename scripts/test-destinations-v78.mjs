@@ -13,7 +13,7 @@ function setup(notes){
 test('private countries appear once in initial atlas, text search and rating filter',()=>{
  const notes=[{country:'Sample Islands (North)',notes:'Synthetic trout research',rating:'Great'},{name:'Sample Islands (North)',notes:'duplicate'},{country:'Sample Mainland',rating:'OK'},null,{country:'  '}];
  const c=setup(notes),before=JSON.stringify(notes);
- assert.equal(c.atlasRows32().length,2);assert.match(c.dest32(),/2 country \/ territory records/);
+ assert.equal(c.atlasRows32().length,2);assert.match(c.dest32(),/2 countries \/ territories \| Rate, research, plan\./);
  c.dest32Query='trout';assert.match(c.dest32Cards(),/Sample Islands \(North\)/);assert.doesNotMatch(c.dest32Cards(),/Sample Mainland/);
  c.dest32Query='';c.dest32Rating='Great';assert.match(c.dest32Cards(),/Sample Islands/);assert.doesNotMatch(c.dest32Cards(),/Sample Mainland/);
  assert.equal(JSON.stringify(notes),before);

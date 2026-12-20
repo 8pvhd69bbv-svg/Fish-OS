@@ -2,6 +2,14 @@
 
 Last documentation update: 2026-12-18 (Pacific time). This is the first-read handoff for new development chats. See DEVELOPMENT.md for current verification and limits.
 
+## Vision
+Fish-OS is Austin's fishing operating system, not a tracker: pins,
+catches, flies, gear, trips, gauges, hatch/weather intel, and photos
+in one auto-linked brain. The game is the show-off, the data is the
+moat. It stores pins and documents information to plan the next
+destination, stay informed, and help with writing. Full vision:
+`docs/VISION.md` (Dec 19, 2026, Austin).
+
 ## Current state
 - **Release:** V1.08 (cut Dec 18, 2026). NEW RULE (Austin): every live push bumps version (patch per push, minor for feature batches); ticket closure still requires owner acceptance.
 - **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
@@ -32,7 +40,7 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 **Accepted:** FISH-058 (gear/pack health) and FISH-032 (release backups), accepted V1.071; now preserved in TICKET_HISTORY.md after the V1.074 retention boundary.
 
 **Requires attention:**
-- FISH-030: second-account sign-in, upload and isolation test; requires tester.
+- FISH-037 (combined 037+030 Dec 19, 2026): second-account sign-in, upload and isolation test; requires tester.
 - FISH-014: incremental legacy renderer consolidation (24 inherited wrappers remain after Dec 18, 2026 session 1 consolidation).
 - FISH-005: alternate-host authentication verification.
 - FISH-009: verified private research integration (blocked pending source verification).
@@ -40,15 +48,14 @@ The Oct 25 backend review verified four application tables with RLS/ownership po
 - FISH-067: fly recipes/material availability — implemented Dec 18, 2026 (SW v9), awaiting owner review.
 - FISH-036: warranty wizard — implemented Dec 18, 2026 (SW v10, personal gear), awaiting owner review.
 - FISH-038: installable PWA — implemented locally on V1.0795 Dec 18, 2026, awaiting owner review/publish.
-- FISH-037: friend-code sharing/messaging with permissions.
-- FISH-039: Stillwater — PS2 pass implemented Dec 18, 2026 (SW v13): 5 species, XP/levels, pond growth/breeding, AI/fight/presentation upgrades; awaiting owner review.
+- - FISH-039: Stillwater — PS2 pass implemented Dec 18, 2026 (SW v13): 5 species, XP/levels, pond growth/breeding, AI/fight/presentation upgrades; awaiting owner review.
 - FISH-093: map pins (Personal/Wishlist layers, KML/KMZ/GPX/CSV in-app import) + mobile drawer fix + FISH-067 visibility + private/secret wording sweep — implemented Dec 18, 2026 (SW v14), awaiting owner review. Owner imports his two pin files in-app; no pin data in repo.
 
-**Other ongoing or awaiting acceptance:** FISH-011, 013, 015, 017, 021, 024, 025, 026, 029, 033, 035, 056, 063, 066, and 078–085. For precise implementation status, see `OPEN_TICKETS.md`; some are implemented or synthetically verified but **not owner-accepted**. Automatic market-listing valuations remain unfinished (FISH-082).
+**Other ongoing or awaiting acceptance:** FISH-011, 013, 015, 017, 021, 024, 025, 026, 029, 033, 035, 056, 063, 066, (078–089 backlog archived Dec 19, 2026 for restart). For precise implementation status, see `OPEN_TICKETS.md`; some are implemented or synthetically verified but **not owner-accepted**. Automatic market-listing valuations were in archived FISH-082.
 
 **Removed:** FISH-040 must not be reinstated as another game; Stillwater work is FISH-039.
 
-**Documented priority order:** FISH-030 when a tester is available; FISH-014; FISH-005; FISH-009; FISH-034; FISH-067; FISH-036; FISH-038; FISH-037; FISH-039.
+**Documented priority order:** FISH-037 when a tester is available; FISH-014 (legacy always run next session, Austin Dec 19); FISH-005; FISH-009; FISH-034; FISH-067; FISH-036; FISH-038; FISH-039.
 
 ## Known verification gaps and risks
 - Live two-account tests and live photo/upload persistence checks are outstanding.

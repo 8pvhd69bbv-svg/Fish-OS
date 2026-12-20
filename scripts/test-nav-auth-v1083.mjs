@@ -1,4 +1,4 @@
-// V1.102 Steelhead: banner follows auth, nav taps navigate, chip version-only.
+// V1.103 Steelhead: banner follows auth, nav taps navigate, chip version-only.
 import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
@@ -31,18 +31,18 @@ test('simulation: sign-in -> banner clears, nav tap navigates', () => {
 });
 
 test('chip shows version only, SW internal to debug panel', () => {
-  assert.equal(diag.BUILD, 'V1.102');
+  assert.equal(diag.BUILD, 'V1.103');
   const src = read('assets/fishos-diag-v1.js');
-  assert.match(src, /SW_BUILD = 'SW43'/);
+  assert.match(src, /SW_BUILD = 'SW44'/);
   assert.match(src, /BUILD \+ ' ' \+ SW_BUILD \+ ' AUTH DEBUG'/);
 });
 
-test('wiring: auth sync poll, banner flip poll, delegated nav, SW43', () => {
+test('wiring: auth sync poll, banner flip poll, delegated nav, SW44', () => {
   assert.match(read('assets/fishos-auth-persist-v1.js'), /syncUi/);
   assert.match(read('assets/fishos-dedupe-v1.js'), /lastSignedIn/);
   assert.match(read('assets/fishos-shell-v1.js'), /delegated nav taps/);
-  assert.match(read('sw.js'), /fishos-pwa-v43/);
-  assert.match(read('index.html'), /V1\.102/);
+  assert.match(read('sw.js'), /fishos-pwa-v44/);
+  assert.match(read('index.html'), /V1\.103/);
 });
 
 test('diagnostics chip only on sign-in page', () => {

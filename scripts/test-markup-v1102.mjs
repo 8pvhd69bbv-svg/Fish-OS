@@ -34,6 +34,6 @@ test('wizard compact + row clearance, feature kept',()=>{
   assert.ok(index.includes('Ask Wyatt'));
 });
 test('version + markup css loaded last',()=>{
-  assert.ok(index.includes('V1.102'));
+  assert.ok(index.includes('V1.103'));
   assert.ok(index.indexOf('fishos-markup-v1102.css')>index.indexOf('fishos-intel-v1.js'));
 });

@@ -1,3 +1,17 @@
+# Fish OS — V1.103 Atlas copy + site vision (Dec 19, 2026)
+
+- World Destination Atlas description (Austin's words, grammar
+  polished): "198 countries / territories | Rate, research, plan.
+  Store pins and document information to plan your next destination
+  and stay informed." Count stays dynamic (`all.length`).
+- Site vision written into `docs/VISION.md` and summarized in
+  `PROJECT_STATE.md`: fishing operating system (pins/catches/flies/
+  gear/trips/gauges/hatch/photos), game is the show-off, data is
+  the moat, helps with writing. QA gate + never-remove-features
+  rules restated there.
+- No features or tickets removed. Version V1.102 -> V1.103,
+  SW43 -> SW44; index.html == Fish_OS_V1.103.html.
+
 # Fish OS — dedupe preview + security pass + FISH-014 session 4 (local, unpushed)
 
 December 19, 2026 (Pacific). No push, no version bump (parent batches);

@@ -1212,7 +1212,7 @@ function atlasRows32(){
  }
  return rows.map(x=>{const note=notes.find(n=>slug32(n.country||n.name)===slug32(x.country));return {...x,rating:note?.rating||x.rating||'Unrated',note:String(note?.notes||note?.description||'')}});
 }
-function dest32(){let q=String(window.dest32Query||'').toLowerCase(),rate=window.dest32Rating||'All';let all=atlasRows32();let filtered=all.filter(x=>(!q||x.country.toLowerCase().includes(q)||x.note.toLowerCase().includes(q))&&(rate==='All'||x.rating===rate));return shell('World Destination Atlas',`${all.length} country / territory records — Great / Good / OK / Bust ratings. Personal notes remain.`,`<div class="toolbar"><input placeholder="Search countries" value="${h(window.dest32Query||'')}" oninput="window.dest32Query=this.value;document.getElementById('atlas32Grid').innerHTML=dest32Cards()"><select onchange="window.dest32Rating=this.value;window.render()">${ratings.map(v=>`<option ${v===rate?'selected':''}>${v}</option>`).join('')}</select><button class="btn" onclick="destinationForm()">+ DESTINATION NOTE</button></div><div id="atlas32Grid">${cards32(filtered)}</div>`)}
+function dest32(){let q=String(window.dest32Query||'').toLowerCase(),rate=window.dest32Rating||'All';let all=atlasRows32();let filtered=all.filter(x=>(!q||x.country.toLowerCase().includes(q)||x.note.toLowerCase().includes(q))&&(rate==='All'||x.rating===rate));return shell('World Destination Atlas',`${all.length} countries / territories | Rate, research, plan. Store pins and document information to plan your next destination and stay informed.`,`<div class="toolbar"><input placeholder="Search countries" value="${h(window.dest32Query||'')}" oninput="window.dest32Query=this.value;document.getElementById('atlas32Grid').innerHTML=dest32Cards()"><select onchange="window.dest32Rating=this.value;window.render()">${ratings.map(v=>`<option ${v===rate?'selected':''}>${v}</option>`).join('')}</select><button class="btn" onclick="destinationForm()">+ DESTINATION NOTE</button></div><div id="atlas32Grid">${cards32(filtered)}</div>`)}
 function cards32(rows){return `<div class="atlas-count">${rows.length} countries / territories shown</div><div class="atlas">${rows.map(x=>`<details class="country rating-${x.rating.toLowerCase()}"><summary><span><b>${h(x.country)}</b><span class="muted small"> ${h(x.rating)}</span></span><span class="tag ${x.rating==='Great'?'good':x.rating==='Bust'?'hot':''}">${h(x.rating)}</span></summary><div class="countrybody">${countryMap32(x.country)}<p>${h(x.note||'')}</p><label>Rating <select onchange="atlas32Rate(decodeURIComponent('${encodeURIComponent(x.country).replace(/'/g,'%27')}'),this.value)">${ratings.slice(1).map(r=>`<option ${r===x.rating?'selected':''}>${r}</option>`).join('')}</select></label><button class="btn" onclick="go('destination-${slug32(x.country)}')">OPEN COUNTRY</button></div></details>`).join('')}</div>`}
 window.dest32Cards=function(){let q=String(window.dest32Query||'').toLowerCase(),rate=window.dest32Rating||'All';return cards32(atlasRows32().filter(x=>(!q||x.country.toLowerCase().includes(q)||x.note.toLowerCase().includes(q))&&(rate==='All'||x.rating===rate)))};
 // Restore original dashboard composition from V18, not the intervening replacement panels.
@@ -1993,7 +1993,7 @@ let render0=window.render;window.render=function(...a){let res=render0.apply(thi
 <script id="fishos-v53-core">
 (function(){
 'use strict';
-const VER='V1.102', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
+const VER='V1.103', SUPA_URL='https://eccdybgxdlihdowoowzs.supabase.co', PUB='sb_publishable_e9ynGOQ9Fxjf-aYCJjK8UQ_Qw1rGFoU';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const array=x=>Array.isArray(x)?x:[];
 function boot(){const old=state.supabase||{};if(old.url!==SUPA_URL||!old.key){state.supabase={url:SUPA_URL,key:PUB};fishStorage.setItem('fishos_supabase',JSON.stringify(state.supabase));}}
@@ -2048,7 +2048,7 @@ function release(){
  const main=document.getElementById('main');if(!main||state.page!=='home')return;
  let chip=document.getElementById('fishos-release-chip');
  if(!chip){chip=document.createElement('div');chip.id='fishos-release-chip';const hero=main.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',chip);else main.prepend(chip)}
- chip.textContent='FISH OS V1.102';
+ chip.textContent='FISH OS V1.103';
 }
 function pond(){
  if(document.getElementById('stillwater-game'))return;
@@ -2135,7 +2135,7 @@ setTimeout(tools,60);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',registerBackup,{once:true});else registerBackup();
  setTimeout(()=>{build();backupCard()},150);
 })();
-</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.102';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
+</script><style id="fishos-v57-release-style">#fishos-release-global{background:#dcebd5;color:#1e4938;border:2px solid #527e99;padding:5px 9px;font:900 11px Tahoma;letter-spacing:.08em;white-space:nowrap;flex:none}@media(max-width:600px){#fishos-release-global{font-size:9px;padding:3px 4px}}</style><script id="fishos-v57-release-chip">(function(){function mark(){var top=document.querySelector('.top');if(!top)return;var el=document.getElementById('fishos-release-global');if(!el){el=document.createElement('span');el.id='fishos-release-global';var brand=top.querySelector('.brand');if(brand)brand.after(el);else top.prepend(el)}el.textContent='FISH OS V1.103';}mark();setTimeout(mark,150)})();</script><script src="assets/fishos-dashboard-v60.js"></script><script src="assets/fishos-gear-health-v63.js"></script><script src="assets/fishos-destination-import-v61.js"></script><script src="assets/fishos-species-lock-v61.js"></script><script src="assets/fishos-gear-value-v59.js"></script><script src="assets/fishos-upload-merge-v59.js"></script><script src="assets/fishos-map-lifecycle-v60.js"></script><script src="assets/fishos-calendar-upcoming-v60.js"></script><script src="assets/fishos-research-bridge-v62.js"></script><script id="fishos-private-session-notice">
 (() => {
   /* FISH-014 session 1 (Dec 18, 2026): this signed-out notice was a legacy
      window.render wrapper; consolidated onto the shared fishosRender725
@@ -2179,7 +2179,7 @@ setTimeout(tools,60);
 <script src="assets/fishos-calendar-v1-0725.js"></script>
 <script src="assets/fishos-details-v1-0725.js"></script>
 <script src="assets/fishos-account-v1-0725.js"></script>
-<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.102';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.102')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
+<script id="fishos-release-v1-074">(()=>{function mark(){const el=document.getElementById('fishos-release-global');if(el)el.textContent='FISH OS V1.103';document.querySelectorAll('#main .tag').forEach(el=>{if(/^PAGE V[\d.]+ \/ /.test(el.textContent))el.textContent=el.textContent.replace(/^PAGE V[\d.]+/,'PAGE V1.103')})}window.fishosRender725.register({after:mark});document.addEventListener('DOMContentLoaded',mark,{once:true});mark();setTimeout(mark,200)})();</script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-074.css">
 <script src="assets/fishos-navigation-v1-074.js"></script>
 <link rel="stylesheet" href="assets/fishos-navigation-v1-075.css">

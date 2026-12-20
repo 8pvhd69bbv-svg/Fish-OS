@@ -102,6 +102,13 @@
     var labelEl = button.querySelector('span:not(.ico)');
     var label = (labelEl ? labelEl.textContent : button.textContent).trim();
     var hit = iconForLabel(label);
+    if (!hit) { /* V1.105: legacy markup varies; match known label in text */
+      var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
+      var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
+      for (var i = 0; i < keys.length; i++) {
+        if (text === keys[i] || text.indexOf(keys[i]) !== -1) { hit = iconForLabel(keys[i]); break; }
+      }
+    }
     if (!hit) return;
     var slot = button.querySelector('.ico');
     if (!slot) {
@@ -126,7 +133,14 @@
     }
   }
 
+  function paintMenu() {
+    var b = document.getElementById('menuBtn');
+    if (!b || b.dataset.iconA === 'a:menu') return;
+    b.dataset.iconA = 'a:menu';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  }
   function paint() {
+    paintMenu();
     document.querySelectorAll('#side button.nav, #mobilebar button')
       .forEach(paintButton);
     /* Any in-page slot that opts in with data-icon-a. */
@@ -208,7 +222,7 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wire, { once: true });
   } else wire();
-  setTimeout(wire, 250);
+  setTimeout(wire, 250); setTimeout(paint, 800); setTimeout(paint, 1800);
   api.paint = paint;
   api.scrollTopNow = scrollTopNow;
 })(typeof window !== 'undefined' ? window : globalThis);

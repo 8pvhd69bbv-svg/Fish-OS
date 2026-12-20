@@ -33,7 +33,7 @@ assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
 assert.match(html, /rel="apple-touch-icon" href="icons\/apple-touch-icon\.png"/);
 assert.match(html, /apple-mobile-web-app-capable/);
 assert.match(html, /assets\/fishos-pwa-v1-0795\.js/);
-assert.equal(html, read('Fish_OS_V1.104.html'), 'entry files stay identical');
+assert.equal(html, read('Fish_OS_V1.105.html'), 'entry files stay identical');
 
 const register = read('assets/fishos-pwa-v1-0795.js');
 assert.match(register, /serviceWorker\.register\('sw\.js', \{ updateViaCache: 'none' \}\)/);

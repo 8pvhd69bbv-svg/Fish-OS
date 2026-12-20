@@ -8,7 +8,6 @@ body .app .top .rio-mascot{width:104px;height:46px;flex:0 0 auto}
 body .app .top .rio-mascot img{
   width:100%!important;height:100%!important;
   object-fit:cover!important;object-position:center 46%!important;
-  transform:scale(1.45)!important;
 }
 @media(max-width:640px){body .app .top .rio-mascot{width:84px;height:42px}}
 
@@ -67,7 +66,7 @@ body #main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!importan
   body #main{padding-bottom:110px!important}
 }
 
-/* V1.104 markup: solid Wyatt chat, country spacing, no overlap */
+/* V1.105 markup: solid Wyatt chat, country spacing, no overlap */
 body #fishAIPanel{background:#0d160f!important;backdrop-filter:none!important}
 body #fishAIHistory{background:#0d160f!important}
 body #fishAIPanel header{background:#14231a!important}
@@ -81,3 +80,20 @@ body #fishAIBar button{background:#12211a!important}
 .country-research .btn{display:inline-flex;margin:0 8px 10px 0}
 .country-research h3{margin:16px 0 8px}
 .country-research p{margin:0 0 10px;line-height:1.45;overflow-wrap:anywhere}
+
+/* V1.105 markup (Austin confirmed Dec 19, 2026): Rio outpainted bg,
+   header fits, brand up, distinct icons, menu clean. */
+body .app .top .rio-mascot img{object-fit:cover!important;object-position:center!important;transform:none!important}
+body .app .top .brand{transform:translateY(-3px)}
+body .app .top #menuBtn{width:44px;height:44px;min-width:44px;padding:0!important;display:grid;place-items:center;color:#c6f542}
+body .app .top #menuBtn svg{width:24px;height:24px;display:block}
+@media(max-width:799px){
+  body .app .top{gap:5px!important;padding-left:8px!important;padding-right:8px!important;overflow:hidden}
+  body .app .top .rio-mascot{width:72px;height:36px;flex:0 0 72px}
+  body .app .top .brand{font-size:13px;letter-spacing:.05em;flex:0 1 auto;min-width:0}
+  body .app .top .brand small{font-size:7.5px;letter-spacing:.16em}
+  body .app .top #fishos-release-global{display:none!important}
+  body .app .top #searchBtn{flex:0 0 auto;padding:8px 6px!important;font-size:10px;letter-spacing:.02em}
+  body .app .top #accountBtn{min-width:76px!important;padding:8px 6px!important;font-size:11px!important}
+  body .app .top .topgrow{flex:1 1 0;min-width:0}
+}

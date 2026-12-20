@@ -528,3 +528,10 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 - Never remove features not requested for removal (Dec 19, 2026, Austin). Wizard incident.
 
 - V1.102 markup fixes (Dec 19, 2026): Rio cover-fill bubble bigger A, header brand nowrap, solid backgrounds sitewide replacing gradient/contour hero, country rating row colors (Bust red/Unrated grey/Great-Good-OK scale), set-A icons differentiated (A wins nav, label-from-span), wizard compact + row clearance. 356 tests.
+
+## V1.105 markup batch (Dec 19, 2026, Austin confirmed)
+- Menu clean A hamburger; Rio bubble wide art with generated/outpainted background filling whole photo, full fish A head-left/back-up, no zoom/crop (scale removed).
+- Brand moved up; Search/Log Out fit mobile header no overflow (compact, release chip hidden mobile, diag footer remains).
+- COUNTRY PROFILE banner removed (requested); country notes strip duplicate rating prefix, easy-verify research hint.
+- Icons distinct A: robust label matching for legacy nav markup + repaint timers; cache-bust v42.
+- QA: 369/369 tests, check 95 scripts 0 issues, audit failures [], local preview 200. Live render/click verify after Pages flip; owner phone check pending.

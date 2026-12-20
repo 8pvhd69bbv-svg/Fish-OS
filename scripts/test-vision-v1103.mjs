@@ -16,13 +16,13 @@ test('vision doc + handoff pointer exist',()=>{
     assert.ok(vision.toLowerCase().includes(phrase.toLowerCase()),phrase);
   assert.ok(read('PROJECT_STATE.md').includes('docs/VISION.md'));
 });
-test('version bumped V1.104 / SW45, entry parity',()=>{
-  assert.ok(index.includes('V1.104'));
+test('version bumped V1.105 / SW46, entry parity',()=>{
+  assert.ok(index.includes('V1.105'));
   assert.ok(!index.includes('V1.102'));
-  assert.equal(index,read('Fish_OS_V1.104.html'));
-  assert.ok(read('assets/fishos-diag-v1.js').includes("'V1.104'"));
-  assert.ok(read('assets/fishos-diag-v1.js').includes("'SW45'"));
-  assert.ok(read('sw.js').includes('fishos-pwa-v45'));
+  assert.equal(index,read('Fish_OS_V1.105.html'));
+  assert.ok(read('assets/fishos-diag-v1.js').includes("'V1.105'"));
+  assert.ok(read('assets/fishos-diag-v1.js').includes("'SW46'"));
+  assert.ok(read('sw.js').includes('fishos-pwa-v46'));
 });
 test('features preserved: wizard, pins import, game',()=>{
   assert.ok(index.includes('Ask Wyatt'));

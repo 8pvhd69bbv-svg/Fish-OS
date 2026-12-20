@@ -18,5 +18,5 @@ test('map labels collapse case and whitespace duplicates without changing saved 
 test('release badges update on ordinary routes without changing unrelated tags',()=>{
  const release={textContent:'FISH OS V1.068'},page={textContent:'PAGE V1.068 / JOURNAL'},ordinary={textContent:'Brown trout'};
  const document={readyState:'loading',addEventListener(){},getElementById(id){return id==='fishos-release-global'?release:null},querySelectorAll(){return [page,ordinary]}};
- review(document).arrange();assert.equal(release.textContent,'FISH OS V1.093');assert.equal(page.textContent,'PAGE V1.093 / JOURNAL');assert.equal(ordinary.textContent,'Brown trout');
+ review(document).arrange();assert.equal(release.textContent,'FISH OS V1.096');assert.equal(page.textContent,'PAGE V1.096 / JOURNAL');assert.equal(ordinary.textContent,'Brown trout');
 });

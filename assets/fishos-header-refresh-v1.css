@@ -1,0 +1,28 @@
+/* V1.096 final header contract — loaded LAST.
+   Dealio: three layers (design-pass, app-feel, icons-a) each redefined
+   .top/scroll; icons-a made header position:relative inside a 100dvh flex
+   shell, while safe-area padding lived in an earlier layer and the LOG IN
+   button's class is "Topbtn" (capital T) so .topbtn sizing never applied.
+   Any later layer could silently re-break it. This file is the single
+   contract: header always below notch, login always 44px tappable. */
+body .app .top{
+  flex:none!important;position:relative!important;z-index:950!important;
+  height:auto!important;min-height:calc(60px + env(safe-area-inset-top,0px))!important;
+  padding-top:calc(8px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:8px!important;
+  align-items:center!important;box-sizing:border-box!important;
+}
+body .app .top #accountBtn,body .app .top .Topbtn,body .app .top .topbtn{
+  min-height:44px!important;min-width:64px;padding:10px 14px!important;
+  flex:none!important;align-self:center!important;position:relative;z-index:2;
+  border-radius:10px;cursor:pointer;
+}
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body #main .loginbox{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+/* Pull-to-refresh indicator */
+#fishos-ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-64px);z-index:2000;pointer-events:none;
+  background:#152217;color:#d6ff7a;border:1px solid rgba(121,201,0,.55);
+  border-radius:999px;padding:8px 14px;font:700 12px system-ui;
+  transition:transform .18s ease;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#fishos-ptr.show{transform:translate(-50%,0)}

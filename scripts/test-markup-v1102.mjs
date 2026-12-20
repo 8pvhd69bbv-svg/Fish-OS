@@ -7,7 +7,7 @@ const iconsJs=read('assets/fishos-icons-a-v1.js');
 const index=read('index.html');
 test('Rio cover-fills bubble, bigger, A orientation',()=>{
   assert.match(css,/rio-mascot img\{[^}]*object-fit:cover!important/);
-  assert.match(css,/transform:none!important/); // V1.112 outpaint, no zoom
+  assert.match(css,/transform:none!important/); // V1.113 outpaint, no zoom
 });
 test('header brand nowrap not squeezed',()=>{
   assert.match(css,/\.brand\{[^}]*white-space:nowrap!important/);
@@ -34,6 +34,6 @@ test('wizard compact + row clearance, feature kept',()=>{
   assert.ok(index.includes('Ask Wyatt'));
 });
 test('version + markup css loaded last',()=>{
-  assert.ok(index.includes('V1.112'));
+  assert.ok(index.includes('V1.113'));
   assert.ok(index.indexOf('fishos-markup-v1102.css')>index.indexOf('fishos-intel-v1.js'));
 });

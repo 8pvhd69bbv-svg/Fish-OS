@@ -1,3 +1,16 @@
+# Fish OS — V1.113 Pixi game graphics + Rio thumbnail (Dec 20, 2026, Rio branch)
+
+- PixiJS 8.24 vendored locally (MIT, no CDN): parallax mist, water
+  sparkle, splash particles, fight wake/jump, glowing loaded-rod arc.
+  Canvas game/features unchanged, fallback if WebGL fails.
+- Rod loads visibly: bend doubled, tension-driven, faster response.
+- iOS thumbnail: single apple-touch-icon, embedded Rio A head-left/
+  back-up exact; duplicate file link removed.
+- Blender sprite pipeline briefed: docs/BLENDER_SPRITE_PIPELINE.md
+  (no Blender on Rio machine; sprites drop into Pixi layer next).
+- Tests 419/419, check.mjs clean, iOS+desktop render screenshots QA.
+- Branch only (Codex main); ticket closure needs Austin acceptance.
+
 # Fish OS — V1.104 markup fixes (Dec 19, 2026)
 
 - Country workspace spacing: profile form gaps, research links/buttons no overlap.

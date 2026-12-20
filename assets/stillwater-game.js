@@ -330,7 +330,7 @@ function rodGeometry(t){
  const ang=-2.25+charge*.55-sweep*.75-rodBend*.35+Math.sin(t*1.3)*.008; /* tip up-left, casts forward */
  const len=Math.min(W,H)*1.02;
  const tip={x:butt.x+Math.cos(ang)*len,y:butt.y+Math.sin(ang)*len};
- const bendAmt=rodBend*len*.16+charge*len*.05;
+ const bendAmt=rodBend*len*.32+charge*len*.08; /* V1.113 rod visibly loads under tension */
  const mid={x:(butt.x+tip.x)/2+Math.cos(ang+1.35)*bendAmt,
             y:(butt.y+tip.y)/2+Math.sin(ang+1.35)*bendAmt};
  const pts=[];for(let i=0;i<=20;i++){const u=i/20;
@@ -507,7 +507,7 @@ function step(dt,t){
  const hh=String(Math.floor(hour)).padStart(2,'0'),
        mm=String(Math.floor(save.clockMin%60)).padStart(2,'0');
  $('clock').textContent=`${hh}:${mm} · ${phaseName(hour)} · ${save.weather} · ${fly().name}`;
- rodBend+=(((state==='fight'?tension/130:state==='charge'?power/260:0))-rodBend)*Math.min(1,dt*7);
+ rodBend+=(((state==='fight'?Math.min(1.15,tension/92):state==='charge'?power/220:0))-rodBend)*Math.min(1,dt*9);
  lineSlack+=(((state==='fight')?.06:state==='present'?(fly().tech==='swing'?.15:.8):1)-lineSlack)*Math.min(1,dt*4);
  if(state==='charge'){power+=dir*92*dt;if(power>100){power=100;dir=-1}if(power<0){power=0;dir=1}
   $('powerFill').style.height=power+'%'}
@@ -558,6 +558,7 @@ function step(dt,t){
   cc.moveTo(c.width/2-lenPx/2,c.height-26);cc.lineTo(c.width/2+lenPx/2,c.height-26);cc.stroke()}
  if(tankSim)stepTank(dt,t)}
 function draw(t){
+ window.__SW={state,tension,rodBend,power,holding};
  drawScene(t);
  let flyPos=null;const fy=flyTargetY(),fx=W*aimX;
  if(state==='cast'){const p=Math.min(1,castT/.85),tip=rodGeometry(t).tip;

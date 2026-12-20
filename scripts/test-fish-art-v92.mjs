@@ -16,7 +16,7 @@ function load() {
 }
 const c = load();
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.112.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../Fish_OS_V1.113.html', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 test('registry covers every unique catalog species once', () => {
@@ -58,7 +58,7 @@ test('embedded artwork payload stays sane', () => {
 test('real Rio favicon + apple-touch embeds present, files identical', () => {
   assert.match(html, /<link rel="icon" type="image\/png" sizes="64x64" href="data:image\/png;base64,/);
   assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="data:image\/png;base64,/);
-  assert.match(html, /href="icons\/apple-touch-icon\.png"/); // file ref kept
+  assert.equal((html.match(/rel="apple-touch-icon"/g)||[]).length,1); // V1.113 single embedded Rio A, duplicate removed
   assert.equal(html, versioned);
 });
 

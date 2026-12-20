@@ -9,8 +9,8 @@ test('header contract loaded last with safe-area + login 44px',()=>{
 test('pull-to-refresh threshold + SW update + reload',()=>{
   assert.match(js,/THRESH=84/);assert.match(js,/scrollTop>0/);
   assert.match(js,/serviceWorker/);assert.match(js,/location\.reload/);});
-test('version V1.112 everywhere',()=>{assert.ok(!idx.includes('V1.095'));assert.ok(idx.includes('V1.112'));});
-test('V1.112 clicks: closed drawer/scrim never eat taps, login uncompressed, Rio fills bubble',()=>{
+test('version V1.113 everywhere',()=>{assert.ok(!idx.includes('V1.095'));assert.ok(idx.includes('V1.113'));});
+test('V1.113 clicks: closed drawer/scrim never eat taps, login uncompressed, Rio fills bubble',()=>{
   assert.match(css,/body:not\(\.side-open\) #side\{pointer-events:none/);
   assert.match(css,/body:not\(\.side-open\) #side-scrim\{pointer-events:none/);
   assert.match(css,/#main,body \.mobilebar\{pointer-events:auto/);

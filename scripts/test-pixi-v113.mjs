@@ -1,0 +1,16 @@
+import{readFileSync,existsSync}from'node:fs';import assert from'node:assert';
+const idx=readFileSync('index.html','utf8');
+assert.equal((idx.match(/rel="apple-touch-icon"/g)||[]).length,1,'single apple-touch-icon');
+assert.ok(idx.includes('apple-touch-icon" sizes="180x180" href="data:image/png;base64,'),'embedded Rio A icon');
+const html=readFileSync('assets/stillwater-game.html','utf8');
+assert.ok(html.includes('stillwater-pixi.js'),'pixi layer loaded');
+assert.ok(!/https?:\/\/[^"]*pixi/.test(html),'no pixi CDN');
+assert.ok(existsSync('assets/vendor/pixi.min.mjs'),'pixi vendored');
+assert.ok(readFileSync('assets/vendor/PIXI-LICENSE.txt','utf8').includes('MIT'),'pixi MIT license');
+const pixi=readFileSync('assets/stillwater-pixi.js','utf8');
+for(const k of['rodBend','tension','splash','mist','__SW_PIXI_OK'])assert.ok(pixi.includes(k),'pixi '+k);
+const game=readFileSync('assets/stillwater-game.js','utf8');
+assert.ok(game.includes('rodBend*len*.32'),'rod loads visibly');
+assert.ok(game.includes('window.__SW='),'state exposed to pixi');
+assert.ok(existsSync('docs/BLENDER_SPRITE_PIPELINE.md'),'blender pipeline doc');
+console.log('pixi v113 ok');

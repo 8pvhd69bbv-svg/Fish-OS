@@ -4,4 +4,4 @@ const index=read('index.html'),css=read('assets/fishos-markup-v1102.css');
 test('country spacing no overlap',()=>{assert.ok(index.includes('country-workspace'));assert.match(css,/country-research p\{margin:0 0 10px/);assert.match(css,/country-profile label\{display:block;margin:0 0 14px\}/)});
 test('wyatt chat solid',()=>{assert.match(css,/#fishAIPanel\{background:#0d160f!important/);assert.match(css,/backdrop-filter:none/);assert.ok(index.includes('Ask Wyatt'))});
 test('no snag/configure/settings UI, backend kept',()=>{assert.ok(!index.includes('CONFIGURE WYATT WORKER'));assert.ok(!index.includes('FishOSAI.settings()">SETTINGS'));assert.ok(!read('assets/fishos-wyatt-v1.js').includes('hit a snag'));assert.ok(index.includes('fishos_ai_worker_url'))});
-test('version V1.112 parity',()=>{assert.ok(index.includes('V1.112'));assert.equal(index,read('Fish_OS_V1.112.html'))});
+test('version V1.113 parity',()=>{assert.ok(index.includes('V1.113'));assert.equal(index,read('Fish_OS_V1.113.html'))});

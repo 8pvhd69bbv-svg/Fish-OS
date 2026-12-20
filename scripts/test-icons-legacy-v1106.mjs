@@ -27,7 +27,7 @@ test('legacy wrappers consolidated 21->18',()=>{
  assert.equal((index.match(/window\.render=function/g)||[]).length,18);
  for(const n of ['registerV46','registerV47','registerV51'])assert.ok(index.includes(n),n);
 });
-test('V1.112 parity',()=>{assert.ok(read('index.html').includes('V1.112'));assert.equal(read('index.html'),read('Fish_OS_V1.112.html'))});
+test('V1.113 parity',()=>{assert.ok(read('index.html').includes('V1.113'));assert.equal(read('index.html'),read('Fish_OS_V1.113.html'))});
 
 test('every default sidebar destination has a distinct registered icon and group',()=>{
  const system=require('../assets/fishos-system-v1.js');

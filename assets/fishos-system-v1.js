@@ -5,7 +5,7 @@
 (function(global){'use strict';
   var TOKENS={bg:'#070e0d',surface:'#101a12',lime:'#79c900',limeBright:'#c6f542',gold:'#e8b64c',text:'#eef5e4',muted:'#b7c9a4',danger:'#e5484d',touch:44,icon:22};
   function icons(){return global.FishIconsA||null;}
-  var api={version:'V1.112',tokens:TOKENS,
+  var api={version:'V1.113',tokens:TOKENS,
     icon:function(name){var i=icons();return i?i.svg(name):'';},
     iconForRoute:function(r){var i=icons();return i?i.iconForRoute(r):null;},
     paintIcons:function(){var i=icons();if(i&&i.paint)i.paint();},
@@ -15,9 +15,9 @@
     ['Logbook',['Journal','Tracking','Species Tracker','Year Recap']],
     ['Waters',['Map','Maps','Locations','Water Profile']],
     ['Plan a trip',['Trips','Calendar','Destinations','Packing','Pre-trip Check']],
-    ['Flies & skills',['Fly Tying','Fly Pattern Index','Fly Recipes','Knots','Casting']],
+    ['Bench',['Fly Tying','Fly Pattern Index','Fly Recipes','Knots','Casting']],
     ['Equipment',['Gear','Gear Health','Inventory']],
-    ['Library',['Media Library','Resources','Research','Wyatt the Wizard','Stillwater Game']],
+    ['Library',['Portfolio','Media Library','Resources','Research','Wyatt the Wizard','Stillwater Game']],
     ['System',['Upload','Link Review','Owner Tools','Account']]
   ];
   // Reuse the actual controls, including account-specific and dynamic actions.

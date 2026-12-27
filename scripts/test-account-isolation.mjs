@@ -6,7 +6,8 @@ import test from 'node:test';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 test('Dashboard sidebar, legacy bookmark, and direct navigation resolve to home',()=>{
   const routes=vm.createContext({location:{hash:'#dashboard'},state:{page:'trips',stack:[]},history:{pushState(){}},render(){},window:{scrollTo(){}}});
-  for(const name of ['routeKey','currentHash','go'])vm.runInContext(html.match(new RegExp('^function '+name+'\\([^\\n]+','m'))[0],routes);
+  for(const name of ['routeKey','canonicalPage','currentHash'])vm.runInContext(html.match(new RegExp('^function '+name+'\\([^\\n]+','m'))[0],routes);
+  vm.runInContext(html.match(/^function go\(p\)[\s\S]*?^\}/m)[0],routes);
   assert.equal(routes.routeKey('Dashboard'),'home');assert.equal(routes.currentHash(),'home');
   routes.go('dashboard');assert.equal(routes.state.page,'home');
   routes.location.hash='#maps';assert.equal(routes.currentHash(),'maps');

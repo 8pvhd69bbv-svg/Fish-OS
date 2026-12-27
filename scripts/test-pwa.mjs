@@ -1,3 +1,4 @@
+import { archiveName } from './release-info.mjs';
 // FISH-038 synthetic PWA checks: manifest validity, icon presence,
 // service-worker safety contract, and index wiring. No network, no live data.
 import { readFileSync, existsSync } from 'node:fs';
@@ -13,7 +14,7 @@ assert.equal(manifest.start_url, './');
 assert.equal(manifest.scope, './');
 assert.ok(manifest.icons.some((i) => i.sizes === '192x192'));
 assert.ok(manifest.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'));
-assert.ok(manifest.icons.some((i) => i.src === 'icons/fish.svg' && i.purpose === 'any'), 'SVG icon fallback until PNGs upload');
+assert.ok(manifest.icons.some((i) => i.src === 'icons/brown-trout-favicon.svg' && i.purpose === 'any'), 'SVG fallback matches brown trout artwork');
 for (const icon of manifest.icons) {
   assert.ok(existsSync(new URL(icon.src, root)), 'missing icon ' + icon.src);
 }
@@ -33,7 +34,7 @@ assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
 assert.match(html, /rel="apple-touch-icon" href="icons\/apple-touch-icon\.png"/);
 assert.match(html, /apple-mobile-web-app-capable/);
 assert.match(html, /assets\/fishos-pwa-v1-0795\.js/);
-assert.equal(html, read('Fish_OS_V1.112.html'), 'entry files stay identical');
+assert.equal(html, read(archiveName), 'entry files stay identical');
 
 const register = read('assets/fishos-pwa-v1-0795.js');
 assert.match(register, /serviceWorker\.register\('sw\.js', \{ updateViaCache: 'none' \}\)/);

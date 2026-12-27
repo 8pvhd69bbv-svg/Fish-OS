@@ -23,6 +23,14 @@ body #side button.nav,body .mobilebar button{min-height:var(--fos-touch)}
    pseudo-element guarantees the last item clears safe-area + mobilebar. */
 body #side{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-sizing:border-box}
 body #side::after{content:'';display:block;height:calc(96px + env(safe-area-inset-bottom,0px));flex:none}
+/* Size both desktop scroll panes to the space left by the wrapping header.
+   An unconstrained main pane can grow past the viewport inside the locked body. */
+@media(min-width:800px){
+  body #shell{grid-template-rows:minmax(0,1fr)}
+  body #shell > :is(#side,#main){height:100%;min-height:0;overflow-y:auto}
+  /* organizeNav restores scrollTop when late controls arrive. */
+  body #side{overflow-anchor:none}
+}
 @media(max-width:799px){body #side{height:100dvh!important;max-height:calc(100dvh - var(--fos-header-h) - 68px - env(safe-area-inset-bottom))!important;padding-bottom:0!important}}
 /* White cards / overflow zoom (Austin Dec 19, 2026 screenshot: 2027 +
    Mexico fields white, layout zoomed/wack). Legacy form/card styles leak
@@ -80,21 +88,21 @@ body #side [data-fos-group] .ico{flex:none;margin:0}
 #fish-media [data-m="viewer"] .form{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 #fishos-country-sources{margin-block:16px}
 /* Keep the viewer, its close control and save feedback clear of the fixed bars. */
-body #fishModal:has(#fish-media,#catch-evidence,.media-signin){
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin,#species79-detail){
   z-index:2147483647!important;inset:0!important;
   padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;
   box-sizing:border-box;background:rgba(4,10,7,.82)!important
 }
-body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalbox{
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin,#species79-detail) .modalbox{
   display:flex;flex-direction:column;max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
   width:min(760px,100%)!important;overflow:hidden!important;background:var(--fos-panel)!important
 }
-body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalhead{
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin,#species79-detail) .modalhead{
   flex:none;align-items:center;background:var(--fos-surface)!important;color:var(--fos-lime-soft)!important;
   border-bottom:1px solid var(--fos-line)
 }
-body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalhead :is(span,button){color:var(--fos-text)!important}
-body #fishModal:has(#fish-media,#catch-evidence,.media-signin) .modalbody{min-height:0;overflow:auto;overscroll-behavior:contain}
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin,#species79-detail) .modalhead :is(span,button){color:var(--fos-text)!important}
+body #fishModal:has(#fish-media,#catch-evidence,.media-signin,#species79-detail) .modalbody{min-height:0;overflow:auto;overscroll-behavior:contain}
 body #fish-media [data-m="grid"] button.card{
   background:var(--fos-surface-2)!important;color:var(--fos-text)!important;border:1px solid var(--fos-line);
   padding:12px;border-radius:var(--fos-radius);display:grid;gap:10px
@@ -102,3 +110,44 @@ body #fish-media [data-m="grid"] button.card{
 body #fish-media [data-m="grid"] button.card:hover{border-color:var(--fos-lime-bright)}
 body #fish-media [data-m="grid"] strong{color:var(--fos-text)!important}
 body #fish-media [data-m="message"]:not(:empty){padding:10px;background:var(--fos-surface-2);color:var(--fos-lime-soft)}
+/* Keep the existing header controls and use the available width for both names. */
+body .app .top .brand{display:flex!important;align-items:center!important;flex-flow:row nowrap!important;gap:6px!important;white-space:nowrap!important;line-height:1.2!important}
+body .app .top .brand small{display:inline!important;position:static!important;margin:0!important;white-space:nowrap!important;letter-spacing:.05em!important}
+body .app .top .brand .rio-mascot{position:static!important;margin:0!important;flex:none;transform:none!important}
+@media(max-width:520px){
+ body .app .top .brand{font-size:clamp(10px,3.3vw,14px)!important;gap:4px!important;padding:0!important}
+ body .app .top .brand small{font-size:clamp(8px,2.2vw,10px)!important}
+ body .app .top .brand .rio-mascot{width:clamp(38px,12vw,62px)!important;height:32px!important}
+}
+body #main #species79-groups .fishgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}
+body #main #species79-groups .fishrow{min-width:0;align-items:center}
+
+body #main #species79-groups .fishrow button{min-width:0;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.35;min-height:var(--fos-touch);height:auto!important}
+body #main .ui68-progress{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;align-items:start}
+body #main .ui68-progress>span{white-space:normal;word-break:normal!important;overflow-wrap:normal!important;min-width:0}
+body #main .ui68-progress>span:nth-child(2){text-align:right}
+@media(max-width:600px){
+ body #main .ui68-progress{grid-template-columns:minmax(0,1fr)!important}
+ body #main .ui68-progress>span:nth-child(2){text-align:left}
+}
+body .app .top .brand small::before{content:"/";padding-inline:5px;color:var(--fos-muted)}
+@media(max-width:374px){
+ body .app .top .brand{font-size:10px!important;gap:2px!important;letter-spacing:0!important}
+ body .app .top .brand small{font-size:8px!important;letter-spacing:0!important}
+ body .app .top .brand small::before{padding-inline:2px}
+ body .app .top .brand .rio-mascot{width:32px!important;height:28px!important}
+}
+@media(max-width:359px){
+ body .app .top{gap:3px!important;padding-inline:4px!important}
+ body .app .top #accountBtn{min-width:62px!important;width:62px!important;flex:0 0 62px!important;padding-inline:3px!important;font-size:11px!important}
+}
+body #species79-detail .fish-art-hero{grid-column:1/-1;justify-self:center;object-fit:contain}
+body #species79-detail :is(p,.toolbar,textarea){min-width:0;max-width:100%;overflow-wrap:anywhere}
+body #species79-detail button{min-height:var(--fos-touch);white-space:normal}
+body #main #species79-groups .species-check{
+  width:var(--fos-touch);height:var(--fos-touch);display:grid;place-items:center;
+  margin:0;padding:0;flex:none;cursor:pointer
+}
+body #main #species79-groups .species-check input[type=checkbox]{width:18px!important;min-width:18px!important;height:18px!important;margin:0;accent-color:var(--fos-lime-bright)}
+/* Keep the floating helper clear of the sign-in and recovery controls. */
+body:has(#main #loginWyatt) #fishAIBar{display:none!important}

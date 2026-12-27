@@ -1,8 +1,6 @@
-# Fish-OS Update System — best path (Dec 19, 2026, Austin)
+# Fish OS technical reference
 
-Austin: "Make sure we have the best path possible to do future
-update on icons and really everything." This is that path. Every
-agent follows it; recurring breaks came from competing layers.
+[AGENTS.md](../AGENTS.md) governs development, the QA gate and publication.
 
 ## Single sources of truth
 | Thing | ONE source | Never |
@@ -13,7 +11,7 @@ agent follows it; recurring breaks came from competing layers.
 | Header/nav contract | `fishos-system-v1.css` loaded LAST + header-refresh | another layer redefining `.top`/nav |
 | Namespace/version | `window.FishOS` (`fishos-system-v1.js`) | scattered version strings |
 | Version/cache | `node scripts/release.mjs V1.xxx --apply` | hand-bumping chip/SW/?v= separately |
-| Vision/rules | `docs/VISION.md` + this file + DEVELOPMENT.md | tribal knowledge |
+| Development instructions | AGENTS.md | duplicate workflow rules |
 
 ## CSS layer order (load order = override order, last wins)
 1. Legacy/base styles (index inline, ui68, design-pass)
@@ -32,23 +30,3 @@ Adding a 7th competing layer requires Austin's go.
 4. `FishIconsA` is the ONLY nav painter. Legacy painters
    (navigation-074/075, artwork nav, iconAdd) stay removed/no-op.
 5. Test asserts bottom+sidebar SVG paths are all distinct.
-
-## Everything: how to ship
-1. Read VISION + PROJECT_STATE + OPEN_TICKETS + DEVELOPMENT.
-2. Implement in owning layer; preserve features (never remove
-   unrequested); legacy wrapper session when safe (FISH-014).
-3. Regression test for every bug fixed.
-4. `node scripts/release.mjs V1.xxx --apply` (version+SW+cache-bust
-   +archive copy, one command). Every live push bumps version.
-5. `node scripts/check.mjs` + full tests + audit green.
-6. **QA gate:** live render + click check iOS/desktop + screenshot
-   proof BEFORE saying done. Verify chip shows new version.
-7. Push via GitHub connector snapshot (UTF-8 text only), Austin
-   approval tap; record commit; Pages flip verified, not assumed.
-8. Docs same commit: DEVELOPMENT entry, ticket status, handoff.
-
-## Screenshot markup loop (Austin)
-Austin marks a screenshot -> agent reads marks back -> Austin
-confirms -> fix batch -> screenshot proof. Visual choices A/B/C/D,
-Austin picks. Approved art ships exactly; Rio head-left/back-up,
-background extended, never zoom-cropped.

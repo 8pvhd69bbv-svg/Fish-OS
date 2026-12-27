@@ -1,17 +1,12 @@
 # FISH OS — Development Queue
 
-Updated 2026-11-07. This is an **ordered planning queue for ChatGPT development sessions**, not an automatic background worker or a ChatGPT UI Queue control. Tickets and acceptance statuses remain authoritative in [OPEN_TICKETS.md](OPEN_TICKETS.md); project facts and guardrails live in [PROJECT_STATE.md](PROJECT_STATE.md).
+Historical planning notes from November 2026. See [AGENTS.md](AGENTS.md) for instructions and [OPEN_TICKETS.md](OPEN_TICKETS.md) for current work.
 
-## Operating rules
+## Current review priorities
 
-1. Begin each development session by reading PROJECT_STATE.md, OPEN_TICKETS.md, DEVELOPMENT.md and this queue; inspect current code.
-2. Select the highest-priority **unblocked** entry. Only implement a ticket when instructed in an active ChatGPT conversation; adding it here does not schedule or execute work.
-3. If blocked, record the blocker, skip to the next ready item, and do **not** mark it completed.
-4. Work on one focused ticket/subtask at a time. Before calling it complete, run relevant checks and report code changes, tests, gaps, and required owner acceptance.
-5. Update this queue with evidence, and update corresponding ticket and project documentation in the same commit. Never close a ticket without owner acceptance.
-6. User messages can reorder the queue. ChatGPT's native **Steer** applies only to an active compatible run; writing here does not activate it. New conversations normally use **Send**. No automatic cross-chat execution or background progression is implied.
+FISH-037 includes the former FISH-030 two-account test pending a second tester. FISH-014 covers ongoing renderer consolidation. FISH-005 and FISH-013 require alternate-host or live-account verification. See the ledger for pending V1.112 and V1.113 review.
 
-## Backend-first queue
+## Historical backend-first queue
 
 | Priority | Ticket | Scope / next action | Queue state |
 |---|---|---|---|
@@ -44,26 +39,6 @@ Promoted for V1.077 by the November 1 request to execute queued items. Preserve 
 | 2 | FISH-087 | Fix Add Trip location search: matching locations appear but cannot be selected | IMPLEMENTED V1.077 — awaiting owner review |
 | 3 | FISH-088 | Move Research navigation to References, immediately below Resources | IMPLEMENTED V1.077 — awaiting owner review |
 | 4 | FISH-089 | Global search result click does not open selected location/record | IMPLEMENTED V1.077 — awaiting owner review |
-
-## Task template
-
-**Ticket:** FISH-###  
-**Goal:** specific bounded change  
-**Prerequisites/blockers:** ...  
-**Files/systems affected:** ...  
-**Acceptance checks:** ...  
-**Actual verification:** Not started / tested with evidence / live verified  
-**Owner decision:** Pending / accepted / rejected  
-**Next action:** ...
-
-## Conversation commands (plain-language conventions, not native app controls)
-
-- **Queue FISH-### after FISH-###** — request an ordered update to this file.
-- **Prioritize backend** — keep reliability/security/data integrity above optional features.
-- **Work on next ready ticket** — inspect the queue and implement the first safe, unblocked subtask in the active session.
-- **Skip FISH-### because ...** — record a blocker; retain the ticket.
-- **Show queue status** — read the committed queue and authoritative tickets, then summarize.
-- **Steer: ...** — change instructions for the current conversation/task only when a compatible running task exists; otherwise send as a normal message.
 
 ## Change log
 

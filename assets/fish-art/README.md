@@ -24,19 +24,7 @@ the style anchor. Related: FISH-033 (icon pack), FISH-035 (section photos).
 
 ## Current state (v1)
 
-- **Ready: 2 / 195** — Brown Trout (Rio) and Giant Trevally (owner-approved
-  GT hub artwork, Dec 18, 2026), embedded 256px WebP card + 128px thumb
-  as data URIs in the registry, because the GitHub connector push is
-  UTF-8 text only. No other species art is generated without owner
-  approval of each species. The same rendering is the favicon (64px PNG
-  data URI), apple-touch-icon (180px PNG data URI), and header mascot.
-- **Home-screen app icon is separate:** the PWA manifest still points at
-  `icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`,
-  `apple-touch-icon.png`, which need the owner's manual upload via the
-  GitHub web UI (binary). Favicon/header/cards show real Rio regardless.
-- When binary upload lands, move artwork to files
-  (`assets/fish-art/<key>.webp`) and point registry `asset`/`thumb` at
-  the paths; resolver and surfaces need no change.
+- Six species have artwork. Brown Trout uses the first left-facing sprite from the transparent Stillwater sheet (192 × 88 at x=0, y=106). The header, species cards and legacy navigation share icons/brown-trout.png. The favicon, touch and installation icons use the same frame. Stillwater draws the first six poses directly from the sheet.
 
 ## Style guide (every species, like Rio)
 
@@ -63,7 +51,7 @@ the style anchor. Related: FISH-033 (icon pack), FISH-035 (section photos).
   Coho Salmon, Sockeye Salmon, Arctic Char, Permit, Tarpon.
 - Batch loop: generate in Rio style → owner approves/rejects each →
   compress to card+thumb → flip registry entry to `ready` with
-  style/source notes → tests → push. Owner acceptance closes FISH-092;
+  style/source notes → tests. See AGENTS.md for publication rules. Owner acceptance closes FISH-092;
   batches continue under it until the library is filled or reprioritized.
 - How the owner references/adds art: name the species; Rio generates or
   the owner supplies an image, it gets compressed, registered under the

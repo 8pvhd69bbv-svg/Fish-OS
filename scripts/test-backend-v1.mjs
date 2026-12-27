@@ -1,3 +1,4 @@
+import { cacheGeneration } from './release-info.mjs';
 // Backend hardening v1: FISH-009 country sources, FISH-030 isolation
 // harness, schema guard, backup round-trip, header Rio orientation.
 import test from 'node:test';
@@ -77,6 +78,6 @@ test('header Rio A head-left back-up, never rotated', () => {
   assert.match(js, /RIO_A/);
   assert.doesNotMatch(js, /icons\/icon-192\.png/);
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /fishos-backend-v1\.js\?v=53/);
+  assert.ok(html.includes('fishos-backend-v1.js?v=' + cacheGeneration));
   assert.match(html, /FISH-014 session 2/);
 });

@@ -21,9 +21,7 @@ system** — one brain for his whole fishing life:
   territories: rate, research, plan), budgets, and research notes
   with sources.
 - **Gauges** — live USGS flow and temperature where he fishes.
-- **Hatch / weather intel** — which bugs emerge by water and
-  season, plus weather, flow, and temperature bite windows, so he
-  fishes the right fly with the right technique at the right time.
+- Keep USGS river charts. Austin removed the dashboard hatch and weather panel from scope on Dec 20.
 - **Photos** — media library tied to catches, trips, and species.
 - **Species** — life list with real artwork he approves species by
   species; approved art ships exactly as approved.
@@ -49,23 +47,6 @@ trip notes, destination research, journal entries, and captions
 all draw from the same linked record instead of scattered files.
 Copy on the site should read like that: plain, useful, his voice.
 
-## How we build it
+## Implementation
 
-- Preserve existing functionality and data. **Never remove
-  features that were not requested for removal** (Dec 19, 2026).
-- **QA gate (Dec 19, 2026):** no push without live render + click
-  check on iOS and desktop; regression test every bug; verify
-  before saying done, not after Austin finds it. Batch size is
-  flexible, not a hard rule.
-- Every live push bumps the version. Ticket closure still needs
-  Austin's acceptance.
-- Checks and balances: for visual/orientation choices, present
-  labeled options (A/B/C/D) and let Austin pick.
-- Approved artwork ships exactly as approved — no redraws, no
-  approximations. Rio is the real rendering, head left, back up.
-- Legacy wrapping consolidation runs every session, one wrapper
-  at a time, zero visible change.
-- Never invent catches, coordinates, prices, or provenance.
-  Estimates are labeled estimates.
-- Update path: docs/UPDATE_SYSTEM.md is canonical for icons,
-  tokens, layers, releases, and the QA screenshot gate.
+[AGENTS.md](../AGENTS.md) defines the QA gate and feature preservation policy (“Never remove features without approval”). [UPDATE_SYSTEM.md](UPDATE_SYSTEM.md) describes the icon registry and CSS layers.

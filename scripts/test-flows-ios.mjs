@@ -1,3 +1,4 @@
+import { cacheGeneration } from './release-info.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -82,6 +83,6 @@ test('box re-mounts after hydration/resume and script is cache-busted',()=>{
   assert.match(source,/pageshow/);
   assert.match(source,/visibilitychange/);
   assert.match(source,/scheduleEnsure/);
-  assert.ok(index.includes('assets/fishos-flows-v1-0795.js?v=53'),
-    'flows script needs ?v=53 so the iOS SW cache cannot serve the stale copy');
+  assert.ok(index.includes('assets/fishos-flows-v1-0795.js?v=' + cacheGeneration),
+    'flows script needs the current cache generation so the iOS SW cache cannot serve the stale copy');
 });

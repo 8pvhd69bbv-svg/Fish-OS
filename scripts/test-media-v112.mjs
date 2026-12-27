@@ -158,3 +158,15 @@ test('catalog and local references are checked again before editing',async()=>{
   assert.match(ui.message.textContent,/File or links changed/);
   assert.equal(ctx.DATA.field_settings.media_links,undefined);
 });
+
+test('Portfolio uses only the current account photos and invalidates asynchronous downloads', async()=>{
+  const {ctx,storage} = app([file,movie,{...file,id:'other',user_id:'b'}]);
+  const session = ctx.FishMedia.connect({isConnected:true},{});
+  const rows = await session.list();
+  assert.equal(rows.length,1);
+  await assert.rejects(session.load({...file,path:'b/private'}));
+  storage.download = async()=>{ctx.fishStorage.scope='project:b';return {data:{}};};
+  await assert.rejects(session.load(rows[0]));
+  assert.equal(session.active(),false);
+  assert.equal(ctx.FishMedia.connect({isConnected:true},{}),null);
+});

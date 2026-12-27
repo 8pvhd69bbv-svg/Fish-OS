@@ -73,6 +73,7 @@
     document.body.classList.add('side-open');
     var b = menuBtn(); if (b) b.setAttribute('aria-expanded', 'true');
   }
+  api.closeDrawer = closeDrawer;
   function closeDrawer() {
     document.body.classList.remove('side-open');
     var b = menuBtn(); if (b) b.setAttribute('aria-expanded', 'false');
@@ -138,7 +139,25 @@
     if (!isDrawerWidth(window.innerWidth)) closeDrawer();
   });
   if (global.fishosRender725 && typeof global.fishosRender725.register === 'function') {
-    global.fishosRender725.register({ after: wire });
+    // Same-page redraws temporarily shorten the sidebar before the groups
+    // are restored. Preserve its position without overriding route changes.
+    var lastPage, savedTop;
+    global.fishosRender725.register({
+      before: function () {
+        var page = typeof state !== 'undefined' && state.page;
+        var side = document.getElementById('side');
+        savedTop = side && page && page === lastPage && !isDrawerWidth(global.innerWidth)
+          ? side.scrollTop : 0;
+        lastPage = page;
+      },
+      after: function () {
+        wire();
+        var side = document.getElementById('side');
+        if (side && savedTop) queueMicrotask(function () {
+          if (state.page === lastPage && side.scrollTop < savedTop) side.scrollTop = savedTop;
+        });
+      }
+    });
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wire, { once: true });

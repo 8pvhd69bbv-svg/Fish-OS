@@ -1,3 +1,4 @@
+import { releaseVersion } from './release-info.mjs';
 import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
 const css=fs.readFileSync('assets/fishos-header-refresh-v1.css','utf8');
 const js=fs.readFileSync('assets/fishos-pull-refresh-v1.js','utf8');
@@ -9,8 +10,8 @@ test('header contract loaded last with safe-area + login 44px',()=>{
 test('pull-to-refresh threshold + SW update + reload',()=>{
   assert.match(js,/THRESH=84/);assert.match(js,/scrollTop>0/);
   assert.match(js,/serviceWorker/);assert.match(js,/location\.reload/);});
-test('version V1.112 everywhere',()=>{assert.ok(!idx.includes('V1.095'));assert.ok(idx.includes('V1.112'));});
-test('V1.112 clicks: closed drawer/scrim never eat taps, login uncompressed, Rio fills bubble',()=>{
+test('current header version',()=>{assert.ok(!idx.includes('V1.095'));assert.ok(idx.includes(releaseVersion));});
+test('clicks: closed drawer/scrim never eat taps, login uncompressed, Rio fills bubble',()=>{
   assert.match(css,/body:not\(\.side-open\) #side\{pointer-events:none/);
   assert.match(css,/body:not\(\.side-open\) #side-scrim\{pointer-events:none/);
   assert.match(css,/#main,body \.mobilebar\{pointer-events:auto/);

@@ -81,9 +81,9 @@ body #fishAIBar button{background:#12211a!important}
 .country-research h3{margin:16px 0 8px}
 .country-research p{margin:0 0 10px;line-height:1.45;overflow-wrap:anywhere}
 
-/* V1.105 markup (Austin confirmed Dec 19, 2026): Rio outpainted bg,
+/* V1.105 markup (Austin confirmed Dec 19, 2026): Rio profile,
    header fits, brand up, distinct icons, menu clean. */
-body .app .top .rio-mascot img{object-fit:cover!important;object-position:center!important;transform:none!important}
+body .app .top .rio-mascot img{object-fit:contain!important;object-position:center!important;transform:none!important}
 body .app .top .brand{transform:translateY(-3px)}
 body .app .top #menuBtn{width:44px;height:44px;min-width:44px;padding:0!important;display:grid;place-items:center;color:#c6f542}
 body .app .top #menuBtn svg{width:24px;height:24px;display:block}

@@ -1,4 +1,6 @@
-// V1.112 Steelhead: lexical-globals root cause + drawer/chip/trips.
+import vm from 'node:vm';
+import { releaseVersion, cacheGeneration } from './release-info.mjs';
+// Steelhead: lexical-globals root cause + drawer/chip/trips.
 import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
@@ -24,18 +26,24 @@ test('drawer above scrim; scrim physically cannot cover drawer', () => {
   assert.match(shell, /#side-scrim\{display:block;position:fixed;top:0;right:0;bottom:0;left:min\(300px,86vw\)/);
 });
 
-test('chip visible on sign-in via state or hash, version V1.112', () => {
+test('chip visible on sign-in via state or hash, current version', () => {
   const diag = read('assets/fishos-diag-v1.js');
-  assert.match(diag, /BUILD = 'V1\.112'/);
+  assert.ok(diag.includes(`BUILD = '${releaseVersion}'`));
   assert.match(diag, /location\.hash === '#account'/);
 });
 
 test('trips renders: safe() defined, same-page go() re-renders', () => {
   assert.match(index, /window\.safe=x=>/);
-  assert.match(index, /if\(p===state\.page\)\{render\(\);window\.scrollTo\(0,0\);return\}/);
+  const html=index, drawer={style:{}};
+  let renders=0;
+  const c={state:{page:'trips'},render(){renders++},window:{scrollTo(){},innerWidth:390},document:{getElementById:()=>drawer}};
+  vm.runInNewContext(html.match(/^function canonicalPage.*$/m)[0]+'\n'+html.match(/^function go\(p\)[\s\S]*?^\}/m)[0],c);
+  c.go('trips');
+  assert.equal(renders,1);
+  assert.equal(drawer.style.display,'none');
 });
 
 test('version + SW bumped', () => {
-  assert.match(read('sw.js'), /fishos-pwa-v53/);
-  assert.match(index, /FISH OS V1\.112/);
+  assert.ok(read('assets/fishos-diag-v1.js').includes(`SW_BUILD = 'SW${cacheGeneration}'`));
+  assert.ok(index.includes('FISH OS ' + releaseVersion));
 });

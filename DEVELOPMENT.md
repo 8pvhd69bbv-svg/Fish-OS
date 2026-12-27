@@ -1,3 +1,28 @@
+# V1.113 · Photo Portfolio and desktop scrolling
+
+Library → Portfolio (#portfolio) displays private catalog images. Upload within a collection to assign photos automatically. Open a card to edit its title, tags and collection memberships. Metadata uses account field_settings.photo_portfolio. Share Portfolio exports every filtered result, including results beyond Show more. The standalone HTML contains captions, tags and re-encoded JPEGs up to 1600 pixels. Anyone holding the file can view it. The export limit is 32 MiB. No public storage access or schema change.
+
+Desktop scroll panes use the remaining shell height. Same-page redraws preserve sidebar position. Chrome wheel checks covered Dashboard, Journal and Species Tracker at 800×600, 1366×720 and 1920×1080. Local Chrome desktop and iPhone 13 emulation exercised navigation, synthetic uploads, collection creation, tag editing, filtering, sorting, HTML export and session teardown. Production writes, native share targets and physical iOS remain unverified. No ticket closures.
+
+## Earlier stabilization notes
+
+# Fish OS V1.113 stabilization · December 20, 2026
+
+Local candidate on the published V1.112 baseline (573b616). Publication held. [AGENTS.md](AGENTS.md) is the sole source of development instructions. Older entries below record earlier decisions and test runs.
+
+- One go function resolves route aliases, increments browser history once per change and closes the drawer. V34–55 share a route dispatcher. Calendar, details, pins and read-only state use the shared render hooks. One ticket page reflects all 46 open ledger rows.
+- The source audit covers 62 local external scripts. It found 9 inline and 26 external render assignments, down from 9 and 31 in the earlier candidate. Navigation overrides fell from nine to zero. Counts describe source locations. FISH-014 remains open.
+- Signed-out access is read-only. Session recovery suppresses the banner until resolved. Worker generation 54 uses an explicit public file list, network-first requests and generation-scoped offline fallback. Account services require network access.
+- Regression tests read release metadata without release-time edits. 431 tests passed, 96 scripts checked, dependency audit clean. Desktop Chrome and iPhone 13 emulation exercised 29 sidebar controls each with synthetic records and external traffic blocked. Header checks covered 320, 375, 390 and 430 CSS pixels. Each run found 46 disabled ticket checkboxes and no page errors. Local evidence in .local/verify113.log and .local/V1.113-*.png.
+- A separate V1.114 simulation passed the same 431 tests with unchanged test hashes. Login screenshots exposed a floating help overlap. The login form now includes Ask Wyatt below the controls. At 320, 375, 390, 430 and 1366 pixels all seven controls were enabled and clear of the floating button. The help panel opened on desktop and mobile.
+- Physical iOS, installation on device, production authentication, cloud writes and second-account behavior remain unverified. No tickets closed.
+
+## Brown Trout artwork · queued with V1.113
+
+The supplied sheet matches the existing higher-resolution transparent sheet. The first left-facing pose supplies the site and install icons, header and Brown Trout cards. Stillwater uses the first six frames for Brown Trout. The general navigation glyph and other species are unchanged. No publication.
+
+## Historical release notes
+
 # Fish OS — V1.104 markup fixes (Dec 19, 2026)
 
 - Country workspace spacing: profile form gaps, research links/buttons no overlap.
@@ -77,16 +102,6 @@ legacyInlineRenderWrappers 22, failures [].
 
 # Fish OS — V1.08 release (Dec 18, 2026)
 
-**NEW VERSION RULE (Austin, Dec 18, 2026): every live push bumps the
-version.** Live build = new version, like games/apps. Patch bumps per
-push (V1.081, V1.082, ...); minor bump for feature batches at
-Rio/Austin call. This replaces the old acceptance-gates-version
-handoff rule. Ticket closure still requires Austin's acceptance —
-version now tracks live builds, acceptance tracks tickets.
-index.html and the current versioned HTML stay byte-identical;
-archive keeps oldest + 10 previous + current (V1.0795 archived
-unchanged as Fish_OS_V1.0795.html; Fish_OS_V1.08.html is current).
-
 ## V1.08 release notes — Dec 18, 2026 stack
 - FISH-038 installable PWA: manifest, service worker (network-first
   assets, forced updates), offline shell, safe-area login fix,
@@ -119,21 +134,6 @@ unchanged as Fish_OS_V1.0795.html; Fish_OS_V1.08.html is current).
 - FISH-014 legacy consolidation sessions 1-2: 25 -> 23 wrappers.
 - FISH-009 country pages list owner sources by stable source_id.
 All tickets awaiting owner review; none closed by this release.
-
-## Release workflow (Austin, Dec 18, 2026)
-- Push LARGER updates: batch features/fixes into one substantial
-  release instead of many tiny pushes. Progress matters; don't
-  break things to get it.
-- Test on the backend as much as possible BEFORE publishing:
-  full test suite + check.mjs + audit green locally first.
-- Then push and publish live (GitHub Pages), verify deployment.
-- Every live push bumps the version: patch per push
-  (V1.081, V1.082, ...), minor for larger feature batches at
-  Rio/Austin call. Live build = new version.
-- Ticket closure still requires Austin's acceptance; version
-  tracks live builds, acceptance tracks tickets.
-- index.html == current Fish_OS_V<version>.html byte-identical;
-  archive oldest + 10 previous + current. Chip shows version + SW.
 
 ## V1.082 (Dec 18, 2026)
 Header Rio framing fix: contain + zoomed-out pill (104x48 desktop, 88x42 mobile) so full trout visible horizontal facing left; was mega-cropped by cover. iOS home-screen icon still pending manual PNG upload (note only).
@@ -516,13 +516,6 @@ Verification: 203 Node tests pass with --test-isolation=none; 77 scripts parse; 
 
 - Dec 19, 2026 (V1.093): Stillwater Pyramid scene now uses Austin-approved art as the full background (720x1280 WebP embedded as data URI in assets/stillwater-pyramid-art.js, ~102KB, because snapshot push is UTF-8 only); baked rod/reel/ladder/cutty stay aligned, canvas adds line/fly/splash overlays only. Portrait stage centered on desktop, full-bleed iOS.
 
-## QA gate (Dec 19, 2026, Austin)
-- No push without live render + click check iOS/desktop
-- Regression test every bug
-- Smaller verified batches for UI, mega only game
-- Verify before saying done, not after Austin finds it
-- Accuracy first-go has been low; recurring breaks unacceptable
-
 ## V1.101 perf hang fix (Dec 19, 2026)
 - Root cause: proposeLinks O(journal x pins) regex norm per pair, synchronous in every home/journal render — seconds main-thread block, page never settled. Memoized norm/haystack (3639ms -> 358ms synthetic owner scale), entry-card scan idle-deferred + fingerprint cache, diag no-op write guard, fish-art observer scoped to #main ignoring own inserts, icons observer ignores own slots, game tick pauses when hidden. Regression: scripts/test-perf-v1099.mjs. FISH-094-112 preserved.
 - Never remove features not requested for removal (Dec 19, 2026, Austin). Wizard incident.
@@ -591,3 +584,23 @@ Verified with synthetic records, isolated Node tests, script and dependency chec
 ## V1.112 · December 20, 2026
 Tracking and Journal now show catch evidence with measured and estimated lengths, conservative journal counts and connected entries. Species Tracker opens catch details. Library → Media Library supports private photo and video browsing, uploads and links to trips, catches and species. Linked files are protected at deletion. Resources supports editable categories and Destination pages support owner reviews. Account reset clears the active dialog. Confirmed synthetic export, reset and restore. No production data edits, source verification, duplicate cleanup or schema migrations. Full video downloads depend on browser codec support.
 Verified with synthetic records, isolated Node tests, script and dependency checks, desktop Chromium and iPhone-sized Chromium emulation. Physical iOS, real accounts and private cloud writes untested. Owner acceptance pending.
+
+## V1.113 local review · December 20, 2026
+
+Push held by Austin until explicitly lifted. Published baseline V1.112 at 573b616. Codex owns main, Rio owns separate branch work. No separate Rio patch or pictured Set A reference available. Changes reconstructed from the brief. See docs/COLLABORATION.md.
+
+- FISH-014 session 6 consolidated V40–55 via a shared route table. Wrapper count 18 to 13. Kept route priority, Locations fallback, decorator order and game functions.
+- Removed the dashboard hatch/weather script and precache entry, retained the historical module and unchanged USGS charts. Bench group, one-line brand, species and travel label layout, note title matching, simpler media wording and Rio install PNGs from the embedded Apple icon. Larger PNGs scale the 180px source.
+- 423 synthetic checks pass. 97 scripts parse. Dependency audit clean. Local index and V1.113 archive match. Desktop and phone-sized Chromium screenshots in .local/V1.113-*.png. External network requests blocked in the browser fixture. Verified header widths 320, 375, 390 and 430. First pass clipped Log In at 320, fixed and retested.
+- Pending physical iOS, pictured icon comparison, separate Rio work and owner acceptance. No accounts, imports, gear seeds, merges or production edits.
+
+### Rio patch comparison · V1.113 local
+Compared the 65-file V1.110 patch against main and the local candidate. Ported alphabetical, normalized trip research labels with title-only matching and grouped distinct bodies. Original notes stay intact. Retained newer flow, gear, account, media and navigation behavior. The patch includes five changed standalone SVGs but lacks the source registry and a separate pictured Set A reference. The proposed fish faces right. No icon swap, personal gear seed, data writes or push. Review image in .local/Rio-icon-comparison.png.
+
+### V1.113 local · Option A and FISH-014 session 7
+
+Austin selected the existing head-left fish with Rio’s fly, rod, compass and calendar. Regenerated from the registry and checked the four SVGs against the supplied patch. Species Tracker and details now use the horizontal Rio artwork from the embedded touch icon. Checklist targets measure 44 × 44 CSS pixels.
+
+Consolidated V34, V36, V38 and V39 into the shared dispatcher. Nine inline render wrappers remain, down from 13 locally and 18 in the published build. Tests cover country exclusions, fly aliases, fallback, decorator order and image reuse. The deletion test now finds the handlers independently of the following comment.
+
+427 tests passed, 97 scripts checked, dependency audit clean. Synthetic desktop and phone-sized Chrome checks verified 29 distinct navigation icons, route clicks and Rio artwork. Screenshots in .local/V1.113-{desktop,phone}-{Bench,Rio-card,sidebar}.png. Physical iOS and signed-in production behavior unverified. Push hold continues. No tickets closed.

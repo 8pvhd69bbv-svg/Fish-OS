@@ -441,15 +441,15 @@
   }
 
   function paint() {
-    var ro = !signedIn() && !(global.state && global.state.authRestoring);
+    var ro = !signedIn();
+    var restoring = global.state && global.state.authRestoring;
     document.body.classList.toggle('fishos-readonly', ro);
     var main = document.getElementById('main');
     if (!main) return;
-    var old = document.getElementById('privateSessionNotice');
-    if (old) old.remove();
+
     var banner = document.getElementById('fishos91-banner');
     if (banner) banner.remove();
-    if (ro && !(global.state && global.state.page === 'fishing-game')) {
+    if (ro && !restoring && !(global.state && global.state.page === 'fishing-game')) {
       banner = document.createElement('div');
       banner.id = 'fishos91-banner';
       banner.className = 'notice fishos91-banner';
@@ -463,6 +463,13 @@
       var btn = document.getElementById('fishos91-export-local');
       if (btn) btn.onclick = api.exportLocalCopy;
     }
+    if (!ro) {
+      main.querySelectorAll('[data-readonly91]').forEach(function (el) {
+        el.disabled = false;
+        el.removeAttribute('aria-disabled');
+        el.removeAttribute('data-readonly91');
+      });
+    }
     if (ro) {
       /* Disable editing affordances; keep navigation, search and the
          login form usable. */
@@ -474,6 +481,8 @@
         var oc = el.getAttribute('onclick') || '';
         if (/^(go\(|window\.f53category|window\.f53search)/.test(oc)) return;
         if (el.tagName === 'BUTTON' && !/save|add|edit|delete|del|remove|new|import|upload|quick/i.test(oc + ' ' + el.textContent)) return;
+        if (el.disabled) return;
+        el.setAttribute('data-readonly91', '');
         el.disabled = true;
         el.setAttribute('aria-disabled', 'true');
       });
@@ -502,15 +511,7 @@
 
   if (global.fishosRender725 && typeof global.fishosRender725.register === 'function') {
     global.fishosRender725.register({ after: paint });
-  } else if (typeof global.render === 'function' && !global.render.__fishos91) {
-    var priorRender = global.render;
-    var wrappedRender = function () {
-      var r = priorRender.apply(this, arguments);
-      paint();
-      return r;
-    };
-    wrappedRender.__fishos91 = true;
-    global.render = wrappedRender;
+
   }
   document.addEventListener('DOMContentLoaded', paint);
   paint();

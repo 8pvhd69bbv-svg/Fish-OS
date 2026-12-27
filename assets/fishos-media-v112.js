@@ -29,7 +29,7 @@
       && s.scope === encodeURIComponent(state.supabase?.url || '') + ':' + encodeURIComponent(s.uid);
   }
   function active(s) {
-    return session === s && s.host.isConnected && account(s);
+    return (session === s || s.portfolio) && s.host.isConnected && account(s);
   }
   function guard(s) {
     if (!active(s)) throw Error('Reopen Media after your account finishes loading.');
@@ -82,7 +82,7 @@
       if (id) q = q.eq('id', id);
       const page = await q.order('created_at', {ascending:false}).order('id').range(offset, offset + 199);
       guard(s);
-      if (page.error || !Array.isArray(page.data)) throw Error('Could not load your private files. Refresh to retry.');
+      if (page.error || !Array.isArray(page.data)) throw Error('Could not load your files. Refresh to retry.');
       result.push(...page.data.filter(row => owned(row, s.uid)));
       if (id || page.data.length < 200) return result;
     }
@@ -236,7 +236,7 @@
   }
 
   // Use the Upload page's private bucket and catalog format, with guards across awaits.
-  async function upload(s, files) {
+  async function upload(s, files, added = []) {
     const key = file => String(file.name).toLowerCase() + '|' + file.size;
     const known = new Set(s.rows.filter(row => row.category === 'Media')
       .map(row => key({name:row.original_name, size:row.size_bytes})));
@@ -258,6 +258,7 @@
         const result = await storage.remove([path]);
         throw Error(result.error ? 'Catalog save failed. Storage cleanup is unconfirmed.' : 'Catalog save failed. Upload rolled back.');
       }
+      added.push(path);
       known.add(key(file));
       done++;
     }
@@ -267,7 +268,7 @@
     if (!active(s)) return;
     s.refresh.disabled = s.upload.disabled = s.files.disabled = true;
     s.grid.inert = true;
-    s.status.textContent = 'Loading private files…';
+    s.status.textContent = 'Loading your files…';
     try {
       const notice = files ? await upload(s, files) : '';
       guard(s);
@@ -287,7 +288,7 @@
     dispose();
     const s = {uid:state.profile?.userId, scope:fishStorage.scope, client:window.supabaseClient, rows:[], urls:new Set(), page:0};
     if (!account(s)) {
-      openModal('MEDIA LIBRARY', '<p class="media-signin">Sign in and wait for your private records to load before opening Media.</p>');
+      openModal('MEDIA LIBRARY', '<p class="media-signin">Sign in and wait for your records to load before opening Media.</p>');
       return;
     }
     openModal('MEDIA LIBRARY', `
@@ -303,7 +304,7 @@
           </div>
           <details><summary>Upload photos &amp; videos</summary>
             <p class="small muted">JPEG, PNG, WebP, GIF, AVIF, MP4, MOV, WebM and Ogg. Open an uploaded file to link it.</p>
-            <label>Private files<input type="file" data-m="files" multiple style="max-width:100%"
+            <label>Choose files<input type="file" data-m="files" multiple style="max-width:100%"
               accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime,video/ogg"></label>
             <button class="btn gold" data-m="upload">UPLOAD MEDIA</button>
           </details>
@@ -342,5 +343,30 @@
     s.back.onclick = () => gallery(s, s.start);
     return refresh(s);
   }
-  window.FishMedia = {open};
+  // Portfolio uses the same guarded catalog and upload path as Media Library.
+  function connect(host, status) {
+    const s = {host, status, portfolio:true, uid:state.profile?.userId, scope:fishStorage.scope,
+      client:window.supabaseClient, rows:[]};
+    if (!account(s)) return null;
+    return {
+      active: () => active(s),
+      close: () => { s.portfolio = false; },
+      async list() {
+        s.rows = (await catalog(s)).filter(row => image(row.mime_type));
+        return s.rows;
+      },
+      async upload(files, added) {
+        return upload(s, files.filter(file => image(file.type)), added);
+      },
+      async load(row) {
+        guard(s);
+        if (!s.rows.includes(row) || !owned(row, s.uid)) throw Error('Refresh your portfolio.');
+        const file = await s.client.storage.from(bucket).download(row.path);
+        guard(s);
+        if (file.error || !file.data) throw Error('Could not load photo.');
+        return file.data;
+      }
+    };
+  }
+  window.FishMedia = {open, connect};
 })();

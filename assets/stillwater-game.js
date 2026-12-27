@@ -186,8 +186,18 @@ function cycleFly(step=1){const owned=FLIES.filter(f=>save.ownedFlies.includes(f
  save.fly=owned[i].id;persist();sfx.click();sync();msg(`${owned[i].name} — ${owned[i].sub}`)}
 
 /* ----- fish illustration, sized by weight (no emoji, ever) ----- */
+const brownTrout=typeof Image==='function'?new Image():null;
+if(brownTrout)brownTrout.src='stillwater-brown-trout.png';
 function drawFish(c,x,y,lenPx,spec,flop=0,flip=1){
  const h=lenPx*.30;c.save();c.translate(x,y);c.scale(flip,1);c.rotate(Math.sin(flop)*.10);
+ if(spec.name==='Brown Trout'&&brownTrout?.complete&&brownTrout.naturalWidth){
+  // The first row contains six left-facing swimming poses.
+  const frame=Math.floor(Math.abs(flop)*1.6)%6;
+  const width=lenPx*1.2,height=width*88/192;
+  c.scale(-1,1);
+  c.drawImage(brownTrout,frame*192,106,192,88,-lenPx/2,-height/2,width,height);
+  c.restore();return
+ }
  const bend=Math.sin(flop*1.7)*lenPx*.05;
  const grad=c.createLinearGradient(0,-h/2,0,h/2);
  grad.addColorStop(0,spec.body);grad.addColorStop(.55,spec.body);grad.addColorStop(1,spec.belly);

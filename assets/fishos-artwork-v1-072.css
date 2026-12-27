@@ -1,5 +1,5 @@
 #side .nav-art72{width:34px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.nav-brown72{display:inline-block;width:34px;height:20px;background:url('stillwater-brown-trout.png') no-repeat 0 -18px;background-size:272px 405.17px}
+.nav-brown72{display:inline-block;width:34px;height:20px;background:url('../icons/brown-trout.png') no-repeat center/contain}
 .nav-fly72{display:inline-block;width:30px;height:30px;border-radius:50%;background:#fff url('fishing-icon-pack.png') no-repeat -11px -60px;background-size:264px 144px}
 #main .rodscene .rod-anatomy72{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:12px}
 #fishAIBar{background:transparent!important;border:0!important;box-shadow:none!important}

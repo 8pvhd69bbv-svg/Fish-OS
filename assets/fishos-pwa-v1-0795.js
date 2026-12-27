@@ -5,13 +5,11 @@
   if ('serviceWorker' in navigator) {
     // v19: force update checks. iOS standalone otherwise sits on an old
     // worker (and its stale cache-first assets) across relaunches.
+    const hadController = !!navigator.serviceWorker.controller;
     let reloading = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (reloading) return;
-      try {
-        if (sessionStorage.getItem('fishos-sw-reloaded') === 'v19') return;
-        sessionStorage.setItem('fishos-sw-reloaded', 'v19');
-      } catch (e) {}
+      if (!hadController) return;
       reloading = true;
       window.location.reload();
     });

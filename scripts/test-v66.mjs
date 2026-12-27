@@ -8,3 +8,31 @@ test('deleting a rod shifts its indexed specs, photos and health; snapshots rema
 test('gear metadata survives category moves and rod renames without stale keys',()=>{const c=setup(),gear={id:'gear63-one',name:'Pack',custom:{keep:true}};c.DATA.field_settings={gear_health:{'packs|gear63-one':{condition:'Fair',last_serviced:'2026-01-02',notes:'Keep me'}},gear_brands:{'packs|gear63-one':'Brand A'}};const carried=c.fishosWorkspace66.takeGearMetadata('packs',0,gear);const moved={...gear,name:'Net'};c.fishosWorkspace66.putGearMetadata('nets',0,moved,{...moved,brand:'Brand B',condition:'Good'},carried);assert.equal(c.DATA.field_settings.gear_health['packs|gear63-one'],undefined);const health=c.DATA.field_settings.gear_health['nets|gear63-one'];assert.equal(health.condition,'Good');assert.equal(health.last_serviced,'2026-01-02');assert.equal(health.notes,'Keep me');assert.equal(health.brand,'Brand B');assert.equal(c.DATA.field_settings.gear_brands['nets|gear63-one'],'Brand B');const rod=['Old','5','Rod Brand'];c.DATA.field_settings.gear_health['rods|0|old-5-rod-brand']={condition:'Fair',next_review:'2027-01-01'};const rodMeta=c.fishosWorkspace66.takeGearMetadata('rods',0,rod);rod[0]='New';c.fishosWorkspace66.putGearMetadata('rods',0,rod,{brand:'Rod Brand',condition:'Excellent'},rodMeta);assert.equal(c.DATA.field_settings.gear_health['rods|0|old-5-rod-brand'],undefined);assert.equal(c.DATA.field_settings.gear_health['rods|0|new-5-rod-brand'].next_review,'2027-01-01')});
 test('trip map links use selected trip coordinates and research is matched by trip name',()=>{const c=setup();const t={id:'Katmai 2026',place:'Katmai',lat:58.73,lon:-156.99};assert.match(c.fishosWorkspace66.tripMaps(t)[0][1],/58.73%2C-156.99/);c.DATA.section_notes=[{title:'Katmai lodge',body:'notes'},{title:'Other',body:'different'}];assert.equal(c.fishosWorkspace66.tripResearch(t).length,1)});
 test('account changes and hydration block inventory mutations',()=>{const c=setup();c.state.profile={loggedIn:true,userId:'A'};assert.throws(()=>c.fishosWorkspace66.guard('A'),/loading/);c.state.privateHydrated=true;assert.doesNotThrow(()=>c.fishosWorkspace66.guard('A'));assert.throws(()=>c.fishosWorkspace66.guard('B'),/Account changed/)});
+
+test('trip research uses note titles only and keeps original note bodies',()=>{
+ const c=setup();
+ c.DATA.section_notes=[{title:'Katmai lodge',body:'First'},{title:'Reading list',body:'Katmai lodge'},null];
+ const rows=c.fishosWorkspace66.tripResearch({title:'Katmai trip'});
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].body,'First');
+ assert.equal(c.DATA.section_notes[1].body,'Katmai lodge');
+});
+
+test('trip labels sort and combine formatting variants without hiding different notes',()=>{
+ const c=setup(),notes=[
+  {title:' Katmai   travel — ',body:'First'},
+  {title:'katmai travel:',body:'Second'},
+  {title:'Katmai travel -',body:'First'},
+  {title:'Katmai access',body:'Road'},
+  {title:'Elsewhere',body:'Katmai travel'},
+  null
+ ];
+ const before=JSON.stringify(notes);
+ c.DATA.section_notes=notes;
+ const view=c.fishosWorkspace66.tripResearch({name:'Katmai'});
+ assert.deepEqual(JSON.parse(JSON.stringify(view)),[
+  {title:'Katmai access',body:'Road'},
+  {title:'Katmai travel',body:'First\n\nSecond'}
+ ]);
+ assert.equal(JSON.stringify(notes),before);
+});

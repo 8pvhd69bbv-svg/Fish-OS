@@ -1,4 +1,4 @@
-// V1.112 hatch/weather intel: synthetic fixtures only.
+// hatch/weather intel: synthetic fixtures only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -95,9 +95,10 @@ test('cache: timestamps, staleness, offline fallback', async () => {
   assert.equal(I.readCache(store).fetchedAt, 2000000);
 });
 
-test('wiring: script tag, SW shell, no new CSP host, touch targets', () => {
-  assert.ok(html.includes('assets/fishos-intel-v1.js'));
-  assert.ok(sw.includes('fishos-intel-v1.js'));
+test('retired intel stays out of current shell while USGS charts remain', () => {
+  assert.ok(!html.includes('assets/fishos-intel-v1.js'));
+  assert.ok(html.includes('assets/fishos-flows-v1-0795.js'));
+  assert.ok(!sw.includes('fishos-intel-v1.js'));
   const csp = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
   assert.ok(csp.includes('https://api.weather.gov'));
   assert.ok(csp.includes('https://waterservices.usgs.gov'));

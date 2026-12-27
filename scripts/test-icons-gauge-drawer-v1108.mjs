@@ -1,3 +1,4 @@
+import { releaseVersion, archiveName } from './release-info.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {createRequire} from 'node:module';const require=createRequire(import.meta.url);
 const icons=require('../assets/fishos-icons-a-v1.js');
@@ -5,7 +6,7 @@ const intel=require('../assets/fishos-intel-v1.js');
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
 /* Real live markup fixture (index.html window.side/window.mobile builders,
-   signed-in nav Austin screenshotted V1.112): route onclick + .ico + span. */
+   signed-in nav Austin screenshotted): route onclick + .ico + span. */
 const LIVE_SIDEBAR=[['home','Dashboard'],['trips','Trips'],['journal','Journal'],
  ['locations','Locations'],['calendar','Calendar'],['maps','Maps'],
  ['tracking','Tracking'],['fish-tracker','Fish Tracker'],['fly-tying','Fly Tying'],
@@ -31,6 +32,14 @@ test('ROOT CAUSE guard: data-icon-a painter cannot overwrite painted nav slots',
  /* Simulate the collision: painted slot attr value fed back as icon name */
  const paintedAttr='a:'+icons.iconForRoute('trips'); // "a:pin"
  assert.equal(icons.ICONS[paintedAttr],undefined,'would fall back to compass without guard');
+});
+
+test('desktop scroll panes stay within the available shell height',()=>{
+ const css=read('assets/fishos-system-v1.css');
+ const desktop=css.match(/@media\(min-width:800px\)\{([\s\S]*?)\n\}/)?.[1]||'';
+ assert.match(desktop,/#shell\{grid-template-rows:minmax\(0,1fr\)/);
+ assert.match(desktop,/#shell > :is\(#side,#main\)\{height:100%;min-height:0;overflow-y:auto/);
+ assert.match(desktop,/#side\{overflow-anchor:none/);
 });
 
 test('drawer scrolls full list with safe-area spacer',()=>{
@@ -64,7 +73,7 @@ test('no white cards / horizontal overflow iOS',()=>{
  assert.match(css,/body #main input,body #main select,body #main textarea/);
  assert.match(css,/font-size:16px/); /* stops iOS focus zoom */
 });
-test('V1.112 parity',()=>{
- assert.ok(read('index.html').includes('V1.112'));
- assert.equal(read('index.html'),read('Fish_OS_V1.112.html'));
+test('archive parity',()=>{
+ assert.ok(read('index.html').includes(releaseVersion));
+ assert.equal(read('index.html'),read(archiveName));
 });

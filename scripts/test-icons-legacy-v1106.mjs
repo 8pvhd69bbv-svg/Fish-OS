@@ -1,3 +1,4 @@
+import { releaseVersion, archiveName } from './release-info.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {createRequire} from 'node:module';const require=createRequire(import.meta.url);
 const icons=require('../assets/fishos-icons-a-v1.js');
@@ -22,12 +23,12 @@ test('legacy nav painters gone, route-first + guard repaint',()=>{
  assert.match(js,/iconForRoute/);assert.match(js,/setInterval\(paint, 1000\)/);
  assert.match(read('assets/fishos-artwork-v1-072.js'),/legacy nav painter removed/);
 });
-test('legacy wrappers consolidated 21->18',()=>{
+test('legacy wrappers consolidated 21->9',()=>{
  const index=read('index.html');
- assert.equal((index.match(/window\.render=function/g)||[]).length,18);
+ assert.equal((index.match(/window\.render=function/g)||[]).length,9);
  for(const n of ['registerV46','registerV47','registerV51'])assert.ok(index.includes(n),n);
 });
-test('V1.112 parity',()=>{assert.ok(read('index.html').includes('V1.112'));assert.equal(read('index.html'),read('Fish_OS_V1.112.html'))});
+test('archive parity',()=>{assert.ok(read('index.html').includes(releaseVersion));assert.equal(read('index.html'),read(archiveName))});
 
 test('every default sidebar destination has a distinct registered icon and group',()=>{
  const system=require('../assets/fishos-system-v1.js');

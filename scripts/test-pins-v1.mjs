@@ -1,3 +1,4 @@
+import { archiveName } from './release-info.mjs';
 // Map pins + shell drawer + wording: synthetic fixtures only.
 // No owner pin data, names or coordinates in this file.
 import test from 'node:test';
@@ -11,7 +12,7 @@ vm.runInContext(fs.readFileSync(new URL('../assets/fishos-pins-v1.js', import.me
 vm.runInContext(fs.readFileSync(new URL('../assets/fishos-shell-v1.js', import.meta.url), 'utf8'), c);
 const P = c.FishPins, S = c.FishShell;
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.112.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../' + archiveName, import.meta.url), 'utf8');
 const pinsJs = fs.readFileSync(new URL('../assets/fishos-pins-v1.js', import.meta.url), 'utf8');
 const appCss = fs.readFileSync(new URL('../assets/fishos-app-feel-v1.css', import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');

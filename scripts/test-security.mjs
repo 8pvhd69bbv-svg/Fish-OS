@@ -1,9 +1,10 @@
+import { archiveName } from './release-info.mjs';
 // Security regression checks (Dec 18, 2026 review). Static, synthetic.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.112.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../' + archiveName, import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 test('no privileged secrets in entry; publishable key only', () => {

@@ -4,7 +4,8 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const source=html.slice(html.indexOf('window.fishos73DeletePrivateFile='),html.indexOf('// Patch only requested routes'));
+// Bound the fixture to the two actual functions, independent of following page code.
+const source=html.match(/window\.fishos73DeletePrivateFile=[\s\S]*?\nwindow\.v34DeleteFile=async function\(id\)\{[^\n]+/)[0];
 const modern=html.match(/window\.v35DeleteFile=async function\(id\)\{[^\n]+/)[0];
 function setup(options={}){
  const file={id:'photo',user_id:'alice',path:'alice/research/photo.jpg',bucket_id:'fishos-private',original_name:'Synthetic photo.jpg'};

@@ -1,3 +1,4 @@
+import { archiveName } from './release-info.mjs';
 // FISH-092 synthetic checks: fish artwork registry + resolver, Rio
 // favicon/apple-touch embeds, wiring. No network, no live data.
 import test from 'node:test';
@@ -16,7 +17,7 @@ function load() {
 }
 const c = load();
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const versioned = fs.readFileSync(new URL('../Fish_OS_V1.112.html', import.meta.url), 'utf8');
+const versioned = fs.readFileSync(new URL('../' + archiveName, import.meta.url), 'utf8');
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 test('registry covers every unique catalog species once', () => {
@@ -36,8 +37,8 @@ test('brown trout resolves to ready Rio artwork by name, key and alias', () => {
     const entry = c.FishArt.resolve(name);
     assert.ok(entry, name);
     assert.equal(entry.key, 'brown-trout');
-    assert.match(entry.asset, /^data:image\/webp;base64,/);
-    assert.match(entry.thumb, /^data:image\/webp;base64,/);
+    assert.equal(entry.asset,'icons/brown-trout.png');
+    assert.equal(entry.thumb,entry.asset);
   }
 });
 
@@ -84,4 +85,18 @@ test('giant trevally resolves to owner-approved GT hub artwork', () => {
   }
   const ready = c.FISH_ART_REGISTRY.species.filter((s) => s.status === 'ready').map((s) => s.key).sort();
   assert.equal(ready.join(','), 'brown-trout,giant-trevally,lahontan-cutthroat-trout,permit,rainbow-trout,steelhead');
+});
+
+test('Rio uses the same horizontal artwork in checklist and species detail',()=>{
+ const ctx=load(),nodes=[],hero=[],button={textContent:'Brown Trout'};
+ const rio='icons/brown-trout.png';
+ const row={querySelector:selector=>selector==='button'?button:nodes[0],insertBefore:node=>nodes.push(node)};
+ const detail={getAttribute:()=>button.textContent,querySelector:()=>hero[0],insertBefore:node=>hero.push(node)};
+ ctx.document={createElement:()=>({style:{}}),querySelector:()=>null};
+ const scope={querySelectorAll:s=>s==='.fishrow'?[row]:[],querySelector:s=>s==='#species79-detail'?detail:null};
+ assert.equal(ctx.FishArt.decorate(scope),2);
+ assert.equal(nodes[0].src,rio);
+ assert.equal(hero[0].src,rio);
+ assert.equal(nodes[0].style.objectFit,'contain');
+ assert.equal(ctx.FishArt.decorate(scope),0);
 });

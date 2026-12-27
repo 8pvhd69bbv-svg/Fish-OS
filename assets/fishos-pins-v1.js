@@ -647,8 +647,5 @@
 
   if (global.fishosRender725 && typeof global.fishosRender725.register === 'function') {
     global.fishosRender725.register({ after: after });
-  } else if (typeof global.render === 'function') {
-    var prior = global.render;
-    global.render = function () { var r = prior.apply(this, arguments); after(); return r; };
   }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,3 +1,4 @@
+import { releaseVersion, archiveName, cacheGeneration } from './release-info.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,13 +17,13 @@ test('vision doc + handoff pointer exist',()=>{
     assert.ok(vision.toLowerCase().includes(phrase.toLowerCase()),phrase);
   assert.ok(read('PROJECT_STATE.md').includes('docs/VISION.md'));
 });
-test('version bumped V1.112 / SW53, entry parity',()=>{
-  assert.ok(index.includes('V1.112'));
+test('release and worker versions, entry parity',()=>{
+  assert.ok(index.includes(releaseVersion));
   assert.ok(!index.includes('V1.102'));
-  assert.equal(index,read('Fish_OS_V1.112.html'));
-  assert.ok(read('assets/fishos-diag-v1.js').includes("'V1.112'"));
-  assert.ok(read('assets/fishos-diag-v1.js').includes("'SW53'"));
-  assert.ok(read('sw.js').includes('fishos-pwa-v53'));
+  assert.equal(index,read(archiveName));
+  assert.ok(read('assets/fishos-diag-v1.js').includes(`'${releaseVersion}'`));
+  assert.ok(read('assets/fishos-diag-v1.js').includes(`'SW${cacheGeneration}'`));
+  assert.ok(read('sw.js').includes('fishos-pwa-v' + cacheGeneration));
 });
 test('features preserved: wizard, pins import, game',()=>{
   assert.ok(index.includes('Ask Wyatt'));

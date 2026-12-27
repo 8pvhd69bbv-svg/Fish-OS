@@ -17,17 +17,17 @@
     cast: '<path d="m3 21 9-13C17 1 22 5 21 9c-1 5-8 4-9 9M9 18l3 3 3-3M3 16l4 3"/>',
     game: '<path d="M8 6h8c3 0 4 2 5 7l1 4c0 3-3 4-5 1l-2-2H9l-2 2c-2 3-5 2-5-1l1-4c1-5 2-7 5-7Z M6 11h4M8 9v4m7-1h.2m2-2h.2"/>',
     recap: '<path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/>',
-    compass: '<circle cx="12" cy="12" r="9"/><path d="M12 3v1.7M12 19.3V21M3 12h1.7M19.3 12H21"/><path d="m15.9 8.1-2.4 5.4-5.4 2.4 2.4-5.4z"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/><path d="M10.3 6.4 12 5l1.7 1.4M12 5v2.4"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M12 5v1.4M12 17.6V19M5 12h1.4M17.6 12H19M7 7l1 1M16 16l1 1M17 7l-1 1M8 16l-1 1"/><path d="m16.2 7.8-2.5 5.7-5.9 2.7 2.7-5.9z"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/>',
     fish: '<path d="M2.6 11.2C5 8 8.4 6.2 12.4 6.4l7.4-1.8-1.4 6.6 1.4 6.6-7.4-1.8c-4 .2-7.4-1.6-9.8-4.8Z"/><path d="M8.4 6.6 11 4.2l2.4 2.2M7 9c.9 1.5.9 3 0 4.5M10.2 15l1.9 2.2 2-1.8"/><circle cx="5.8" cy="10.4" r=".9" fill="currentColor" stroke="none"/><path d="M3 20.4c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>',
     pin: '<path d="M12 21.6C12 21.6 5.2 15.8 5.2 10 5.2 6.2 8.2 3.2 12 3.2s6.8 3 6.8 6.8c0 5.8-6.8 11.6-6.8 11.6Z"/><circle cx="12" cy="10" r="4.3"/><circle cx="12" cy="8.4" r="1.1" fill="currentColor" stroke="none"/><path d="M8.8 12.8c1-1.7 2-2.4 3.2-2.4s2.2.7 3.2 2.4M9.2 6.6c.7 1.5.7 3.2 0 4.8M14.8 6.6c-.7 1.5-.7 3.2 0 4.8"/>',
     wizard: '<path d="M15.2 2.4c.4 3.6-.8 6-3.2 8.2l-3.4 3.1h8l-3.1-3.2c2.2-.9 3.6-2.7 4-5.3l-2.3-2.8Z"/><path d="M3 16.6c6-1.9 12-1.9 18 0-1.3 2.1-4.7 3.4-9 3.4s-7.7-1.3-9-3.4Z"/><path d="M8.2 13.7c2.5.7 5.1.7 7.6 0"/><path d="m11.4 7.4.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4z"/>',
     weather: '<circle cx="7.4" cy="7.4" r="2.7"/><path d="M7.4 1.8v1.5M1.8 7.4h1.5M3.5 3.5l1 1M11.3 3.5l-1 1"/><path d="M9.2 16.4h8.3c2 0 3.5-1.5 3.5-3.4 0-1.7-1.2-3.1-2.9-3.4-.7-2.3-2.8-3.8-5.2-3.8-2.7 0-5 1.9-5.5 4.5-1.4.3-2.4 1.5-2.4 3 0 1.7 1.4 3.1 3.1 3.1h1.1Z"/><path d="m8.6 18.8-1 2.4M12.6 18.8l-1 2.4M16.6 18.8l-1 2.4"/>',
     log: '<path d="M6.2 3.4h12.3v17.2H6.2z"/><path d="M6.2 3.4c-1.5 0-2.7 1.1-2.7 2.6v12c0 1.5 1.2 2.6 2.7 2.6M9.2 8h5.2M9.2 11.2h5.2"/><path d="m16.6 7.4 1.3 1.3 2.3-2.7"/><path d="M9.4 17.4c1.3-1.7 3.1-2.4 4.9-2l2.1-1-.5 2.1.5 2.1-2.1-1c-1.8.4-3.6-.3-4.9-2Z"/><circle cx="11.2" cy="16.8" r=".6" fill="currentColor" stroke="none"/>',
     /* Rod: one continuous line — grip, blank, drooping fly line to the fly. */
-    rod: '<path d="M4.4 20.6 13.6 7.4c2.1-3 5.4-4.4 8.5-3.6-2.9.6-5.6 2.5-7.7 5.4L7 18.4"/><path d="M4.4 20.6 7 18.4M5.9 17.3l2.5 1.7"/><circle cx="10.3" cy="18" r="2.6"/><circle cx="10.3" cy="18" r=".7" fill="currentColor" stroke="none"/><path d="M22.1 3.8c1.7 4.6.4 10-3.5 13.9-1.9 1.9-4.4 2.7-6.9 2.3"/>',
+    rod: '<path d="M3.8 20.8 20.2 3.8"/><path d="M3.8 20.8l3.4-3.4M5.4 17.4l1.8 1.8M9 15.8l1.5 1.5M12.3 12.5l1.3 1.3M15.4 9.4l1.1 1.1M18 6.8l.9.9"/><circle cx="9.2" cy="18.2" r="2.2"/><circle cx="9.2" cy="18.2" r=".6" fill="currentColor" stroke="none"/><path d="M20.2 3.8c1.8 4.8.2 10.4-4 14.2M20.2 3.8C17.5 1.8 13.8 2 11.5 4.2c-1.5 1.5-3.8 1.7-5.5.5"/>',
     /* Fly: hook, segmented body, swept wing, hackle, tail fibers. */
-    fly: '<path d="M14.6 10.6C11.4 6.2 7.8 4.4 4 5c.8 3.8 3.2 6.6 6.8 8"/><path d="M14.6 10.6c-3-1.2-6-.8-8.8 1.2M13.2 12.9l-4.7 3.5c-1.5 1.5-1.3 3.8.4 4.9 1.5 1 3.4.2 4-1.5"/><path d="M14.6 10.6l5-.9M18.2 8.1l1.9 1.7-1.9 1.7"/><path d="M11.2 8.4 8.4 5.8M10.2 10.8 6.8 9.3M12.8 7l2.1 2.6M8.5 16.4l-3.6 3.4M10 17.6l-2.1 3.6"/>',
-    calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14.5h3M13.5 14.5h3M7.5 17.8h3"/>',
+    fly: '<path d="M15.8 9.8C13.6 5.6 9.8 3.4 5.4 4.2c.4 4.4 3 7.8 7.2 9.4"/><path d="M15.8 9.8c-3.4-.6-6.6.5-9.2 3M14.2 12.2l-5.4 4.2c-1.7 1.7-1.4 4.4.5 5.6 1.7 1.1 3.9.2 4.6-1.7"/><path d="M15.8 9.8l4.2-1.4M18.8 6.8l2 1.6-2 1.6"/><path d="M12.4 8 9.2 4.8M11.2 10.8 7.2 8.6M10.4 13.4 6.2 12.6M8.8 16.4l-4.2 3.2M10.6 17.8l-2.8 3.8M12.6 15.8l-1 4.4"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17.5h2"/><rect x="13.8" y="15.8" width="3" height="3" rx=".6"/>',
     backpack: '<path d="M6 21v-9a6 6 0 0 1 12 0v9z"/><path d="M9.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5M9 21v-5.5h6V21M6 14H3.8v5H6M18 14h2.2v5H18"/>',
     box: '<path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>',
     book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5V4.5M19 18H6.5"/>',
@@ -40,6 +40,7 @@
     check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>',
     knot: '<path d="M7 5c3 0 7 7 10 7M17 5c-3 0-7 7-10 7"/><path d="M7 12c0 3.5 2.2 6 5 6s5-2.5 5-6"/><circle cx="7" cy="5" r="1.6"/><circle cx="17" cy="5" r="1.6"/>',
     pulse: '<path d="M3 12h4l2.5-6 4 11 2.5-5H21"/>',
+    portfolio: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/>',
     camera: '<path d="M3.5 7.5h3l2-3h7l2 3h3v12h-17z"/><circle cx="12" cy="13" r="3.8"/>',
     /* Recipe card: tying recipe sheet with a small fly. */
     recipe: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 20.5v-3h7v3"/><path d="M15.5 11c-1.8-2-4-2.8-6.2-2.4.5 2.2 1.9 3.8 4 4.7M15.5 11l2.6-.5M13.8 13.6l-2.4 1.8c-.8.8-.7 2 .2 2.6.8.5 1.8.1 2.1-.8"/>',
@@ -66,7 +67,7 @@
     'Fly Pattern Index': ['patterns', 'fly'], 'Fly Patterns': ['patterns', 'fly'],
     'Gear': ['rod', 'gear'], 'Gear Health': ['pulse', 'gear'],
     'Inventory': ['box', 'box'],
-    'Research': ['search', 'book'], 'Media Library': ['camera', null], 'Resources': ['library', 'book'],
+    'Research': ['search', 'book'], 'Portfolio': ['portfolio', null], 'Media Library': ['camera', null], 'Resources': ['library', 'book'],
     'Fly Recipes': ['recipe', 'fly'], 'Link Review': ['link', null],
     'Destinations': ['globe', 'globe'],
     'Knots': ['knot', 'fly'], 'Casting': ['cast', 'trip'],
@@ -86,10 +87,10 @@
 
   /* Route (onclick go('...') / data-route) is the stable key: legacy
      label markup varies and label matching painted compass everywhere
-     live (V1.112). Route first, label fallback. */
+     live (V1.113). Route first, label fallback. */
   var ROUTES = {
     'home': 'compass', 'dashboard': 'compass', 'trip': 'trip', 'trips': 'trip',
-    'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
+    'portfolio': 'portfolio', 'journal': 'log', 'fish-tracker': 'fish', 'fish-list': 'fish',
     'species-tracker': 'fish', 'fly-patterns': 'patterns', 'fly-pattern-index': 'patterns', 'fly-tying': 'fly',
     'gear': 'rod', 'account': 'user', 'locations': 'pin', 'maps': 'map',
     'calendar': 'calendar', 'tracking': 'trophy', 'inventory': 'box',
@@ -141,7 +142,7 @@
     }
     var byRoute = iconForRoute(route);
     var hit = byRoute ? { icon: byRoute, customKey: null } : iconForLabel(label);
-    if (!hit) { /* V1.112: legacy markup varies; match known label in text */
+    if (!hit) { /* V1.113: legacy markup varies; match known label in text */
       var text = (button.textContent || '').replace(/\s+/g, ' ').trim();
       var keys = Object.keys(LABELS).sort(function(a,b){return b.length-a.length;});
       for (var i = 0; i < keys.length; i++) {
@@ -186,7 +187,7 @@
     /* Any in-page slot that opts in with data-icon-a. */
     document.querySelectorAll('[data-icon-a]').forEach(function (slot) {
       var name = slot.getAttribute('data-icon-a');
-      /* ROOT CAUSE V1.112 compass-everywhere: dataset.iconA writes the
+      /* ROOT CAUSE V1.113 compass-everywhere: dataset.iconA writes the
          data-icon-a attribute, so this loop re-matched every painted nav
          slot, read name='a:pin', svg() fell back to compass and overwrote
          the correct icon. Opt-in slots carry a bare icon name only. */

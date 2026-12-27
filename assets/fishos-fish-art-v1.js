@@ -52,6 +52,7 @@
     var src = size === 'thumb' ? (entry.thumb || entry.asset) : (entry.asset || entry.thumb);
     if (!src) return null;
     var img = document.createElement('img');
+    if (entry.key === 'brown-trout') img.style.objectFit = 'contain';
     img.src = src;
     img.alt = entry.name + ' artwork';
     img.loading = 'lazy';

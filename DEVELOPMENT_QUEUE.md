@@ -4,7 +4,12 @@ Historical planning notes from November 2026. See [AGENTS.md](AGENTS.md) for ins
 
 ## Current review priorities
 
-FISH-037 includes the former FISH-030 two-account test pending a second tester. FISH-014 covers ongoing renderer consolidation. FISH-005 and FISH-013 require alternate-host or live-account verification. See the ledger for pending V1.112 and V1.113 review.
+- FISH-037 includes the former FISH-030 live two-account isolation test. Blocked on a second tester.
+- FISH-014 remains incremental legacy renderer consolidation. Review current code and regression evidence before further changes.
+- FISH-005 and FISH-013 require alternate-host or live-account verification.
+- FISH-011/063, FISH-034/035 and FISH-009/021/024 have V1.112 review work. Consult OPEN_TICKETS.md and DEVELOPMENT.md for limits and obtain owner acceptance.
+
+The earlier queue below is historical. Consult the active ticket ledger before selecting work.
 
 ## Historical backend-first queue
 

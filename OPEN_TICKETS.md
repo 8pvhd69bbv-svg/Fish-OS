@@ -7,9 +7,13 @@ V1.113 includes Photo Portfolio and desktop scroll corrections. V1.112 catch evi
 | Work | Owner | Branch | Status |
 |---|---|---|---|
 | Library → Portfolio and desktop scrolling | Codex | main | Synthetic QA, awaiting owner review |
-| FISH-014 and dashboard panel removal | Codex | main | Local only |
+| FISH-014 and dashboard panel removal | Codex | main | Awaiting review |
 | FISH-033 and layout corrections | Codex | main | Option A selected, four matching SVGs verified locally |
 | FISH-066 trip research labels | Codex | main | Local Rio patch reconciliation |
+
+## V1.112 review update
+
+DEVELOPMENT.md records catch evidence and links (FISH-011/063), private media (FISH-034/035), and editable categories and personal country source reviews (FISH-009/021/024) for owner review. Synthetic and Chromium checks were reported. Physical iOS, real accounts and private cloud writes remain unverified. Source verification and production duplicate cleanup were not performed. No tickets are closed by this documentation update. Entries below retain their earlier status details for context.
 
 ## Pending
 

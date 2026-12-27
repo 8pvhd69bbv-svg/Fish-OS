@@ -12,6 +12,7 @@ destination, stay informed, and help with writing. Full vision:
 
 ## Current state
 - **V1.113** adds Library → Portfolio, private catalog uploads and offline sharing. Desktop scroll panes now fit the available viewport. GitHub Pages serves the main branch root.
+- V1.112 connected catch evidence, private media and country reviews after V1.105–111 navigation, icon, station and PWA changes. See DEVELOPMENT.md for verification limits.
 - **GitHub:** https://github.com/8pvhd69bbv-svg/Fish-OS — default branch `main`.
 - **Live app:** https://8pvhd69bbv-svg.github.io/Fish-OS/
 - Local index.html matches Fish_OS_V1.113.html. Prior releases preserved.

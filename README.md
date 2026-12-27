@@ -29,7 +29,7 @@ A dense, practical early-2000s desktop utility/file-browser interface with LimeW
 - [TICKET_HISTORY.md](TICKET_HISTORY.md) — previous ticket history.
 - [HOSTING.md](HOSTING.md) — deployment and hosting portability.
 
-The current entry point is `index.html`; the documented matching archive is `Fish_OS_V1.113.html`. Earlier archives remain available.
+The current entry point is `index.html`; the documented matching archive is `Fish_OS_V1.113.html`. Retention covers the oldest, ten prior and current releases. Earlier recovery copies are preserved.
 
 ### Local verification
 ```sh
